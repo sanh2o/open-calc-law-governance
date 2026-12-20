@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enforcement Lab · RTI Penalty</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Enforcement Sensitivity</div><h1>Vary violation share of appeals and annual penalties imposed</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Violation share of appeals <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="0.05" max="0.40" step="0.01" value="0.18"></div>
+<div class="ctl"><label>Penalties imposed / yr <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="50" max="1500" step="50" value="180"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Enforcement rate (%) vs. 25% deterrence benchmark</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { rtiPenaltyAudit } from './js/model.js';
+renderChrome({ brandMain: 'RTI Penalty Reality', brandSub: 'CIC funnel · Section 20', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Enforcement Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/rti.json')).json();
+const rv = document.getElementById('r-v'), rp = document.getElementById('r-p');
+function render() {
+  const vs = +rv.value, pen = +rp.value;
+  document.getElementById('l-v').textContent = `${Math.round(vs*100)}%`; document.getElementById('l-p').textContent = String(pen);
+  history.replaceState(null, '', `?${new URLSearchParams({ vs: String(vs), pen: String(pen) })}`);
+  const r = rtiPenaltyAudit(data, { violationShare: vs, penaltyOverride: pen });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi warn"><b>${Math.round(r.estViolations).toLocaleString()}</b><span>Est. violations</span></div><div class="kpi"><b>${pen}</b><span>Penalties imposed</span></div><div class="kpi ${r.penaltyRatePct>=15?'good':'bad'}"><b>${r.penaltyRatePct.toFixed(2)}%</b><span>Sanction rate</span></div><div class="kpi"><b>${r.appealsPer1000.toFixed(1)}</b><span>Appeals / 1k RTIs</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 120, sx = scale(0, Math.max(30, r.penaltyRatePct)*1.2, 165, W-55);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Actual sanction %', r.penaltyRatePct, r.penaltyRatePct>=15?COL.sage:COL.terra], ['25% benchmark', 25, COL.indigo]].forEach(([lbl, v, col], i) => { const y = 18 + i*42; text(s, 158, y+18, lbl, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:165,y:y+4,width:Math.max(3,sx(v)-165),height:22,rx:3,fill:col},s); text(s, sx(v)+6, y+19, `${v.toFixed(1)}%`, {class:'lbl'}); });
+}
+[rv, rp].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

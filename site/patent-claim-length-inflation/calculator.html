@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Patent Claim Length Inflation</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Patent Complexity Lab</div><h1>Explore decade trend &amp; claim-word growth</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Select decade index <span class="v" id="l-i"></span></label><input id="r-i" type="range" min="0" max="5" step="1" value="5"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Total claim-text index vs. 1975 (1.0×)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Patent Claim Inflation', brandSub: 'Words &amp; Claims per Filing', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/patents.json')).json();
+const ri=document.getElementById('r-i');
+function render(){const i=+ri.value,d=data.decades[i],f=data.decades[0],idx=(d.words_claim*d.claims)/(f.words_claim*f.claims);document.getElementById('l-i').textContent=`${d.yr}`;
+document.getElementById('ck').innerHTML=`<div class="kpi"><b>${d.yr}</b><span>Filing era</span></div><div class="kpi warn"><b>${d.words_claim} w</b><span>Words / claim</span></div><div class="kpi"><b>${d.claims}</b><span>Claims / patent</span></div><div class="kpi bad"><b>${idx.toFixed(1)}×</b><span>Total text vs 1975</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(0,7,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+text(g,122,48,'Text index',{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:32,width:Math.max(3,sx(idx)-130),height:24,rx:3,fill:idx>3?COL.terra:COL.teal},g);text(g,sx(idx)+6,49,`${idx.toFixed(2)}×`,{class:'lbl'});}
+ri.addEventListener('input',render);render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

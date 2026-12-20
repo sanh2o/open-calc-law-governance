@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Methods &amp; Limits · Section-Letter Inflation</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Methodology &amp; Caveats</div>
+      <h1>Exact counting rules and what this calculation cannot say</h1>
+    </section>
+
+    <div class="card panel" style="margin-bottom:16px">
+      <h3>Classification rule</h3>
+      <p>Every provision with <code>kind = 'section'</code> in the Income-tax Act, 1961 and Income-tax Act, 2025 concordance table is classified by matching <code>^(\d+)([A-Za-z]+)</code> on its section number. Sections without trailing letters have depth <code>0</code>; <code>80C</code> has depth <code>1</code>; <code>80CC</code> has depth <code>2</code>; <code>80CCD</code> has depth <code>3</code>; and four-letter tags such as <code>115ACA</code> have depth <code>4+</code>.</p>
+      <p>The refill clock is a linear extrapolation: <code>total(t) = base + startLettered + r × t</code>, where the historical average rate is <code>r = 604 / 65 = 9.29</code> net lettered sections per year (1961–2026).</p>
+    </div>
+
+    <div class="card panel" style="margin-bottom:16px">
+      <h3>What this calculation cannot say</h3>
+      <ul>
+        <li><strong>It does not measure substantive simplification.</strong> The 2025 Act cuts section numbers by 41.2%, but sub-units fall by only 10.2% (<code>3,235 → 2,904</code>).</li>
+        <li><strong>Consolidated footnotes lose historical depth.</strong> When a later Finance Act substitutes an older section, earlier insertion footnotes are often overwritten. Only 65 of 604 lettered sections carry an explicit 1961–2026 insertion year in consolidated footnotes (59 from the 2020s alone).</li>
+        <li><strong>Omitted sections inflate historical totals.</strong> Some lettered sections in the 1961 Act remain in the numbering sequence as omitted/sunset stubs.</li>
+      </ul>
+    </div>
+
+    <div class="card panel">
+      <h3>Sources</h3>
+      <ul>
+        <li>Income-tax Act, 1961 (as amended through Finance Act 2026) — official statutory text parsed into Setu concordance table.</li>
+        <li>Income-tax Act, 2025 — official statutory text parsed into Setu concordance table.</li>
+      </ul>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { renderChrome } from './js/kit.js';
+    renderChrome({
+      brandMain: 'Section-Letter Inflation',
+      brandSub: 'ITA 1961 → 2025',
+      repo: 'https://github.com/sanh2o/open-calc-law-governance',
+      tabs: [
+        ['home', 'index.html', 'Overview'],
+        ['calc', 'calculator.html', 'Refill Clock'],
+        ['meth', 'methods.html', 'Methods & limits'],
+      ],
+      active: 'meth',
+      footerHtml: '<span>MIT License</span><span>Zero-LLM deterministic statutory audit</span>',
+    });
+  </script>
+</body>
+</html>

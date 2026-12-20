@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GST Input-Credit Float Cost</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #252 · Indirect Tax · Derivative (IN)</div><h1>How much working capital gets trapped by delayed GST input-tax credits?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Cash trapped (₹ lakh) on ₹10 cr/yr SME inputs @ 18% GST</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Delay-tier table</h3><a class="small" href="calculator.html">Slide delay &amp; interest rate →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'GST Float Cost', brandSub: 'Delayed ITC Interest Tax on SMEs', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { itcFloat } from './js/model.js';
+const data = await (await fetch('./data/gstfloat.json')).json();
+const rows=data.delays.map(dy=>itcFloat(data,dy));
+document.getElementById('thesis').innerHTML = `On <strong>₹10 cr/yr inputs @ 18% GST</strong>, a <strong>60-day hold</strong> traps <strong>₹${rows[2].trappedL.toFixed(1)} L</strong>; a <strong>120-day dispute</strong> traps <strong>₹${rows[4].trappedL.toFixed(1)} L</strong> (<strong>₹${rows[4].interestCostL.toFixed(2)} L/yr</strong> interest @ 12%).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>₹${rows[0].trappedL.toFixed(1)} L</b><span>15-day hold</span></div><div class="kpi"><b>₹${rows[1].trappedL.toFixed(1)} L</b><span>30-day hold</span></div><div class="kpi warn"><b>₹${rows[2].trappedL.toFixed(1)} L</b><span>60-day hold</span></div><div class="kpi bad"><b>₹${rows[4].trappedL.toFixed(1)} L</b><span>120-day hold</span></div>`;
+const W=680,H=205,sx=scale(0,70,120,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=14+i*36;text(g,112,y+17,`${r.delayDays} days`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:120,y:y+3,width:Math.max(3,sx(r.trappedL)-120),height:20,rx:3,fill:r.delayDays>=90?COL.terra:r.delayDays>=60?COL.ochre:COL.teal},g);text(g,sx(r.trappedL)+6,y+18,`₹${r.trappedL.toFixed(1)} L (₹${r.interestCostL.toFixed(2)} L int.)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Delay</th><th class="num">Trapped Cash</th><th class="num">Interest/yr</th><th class="num">Hidden +cost</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.delayDays} d</td><td class="num">₹${r.trappedL.toFixed(1)} L</td><td class="num">₹${r.interestCostL.toFixed(2)} L</td><td class="num">+${r.effTaxAddPct.toFixed(2)}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

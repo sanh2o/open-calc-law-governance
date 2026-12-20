@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Farm Land Fragmentation Clock</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #259 · Property Scaling · Original (IN/BD/KE/NG)</div><h1>How many generations until a family farm splits below viable tractor size?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Generations until a 10 ha farm shrinks below 1.0 ha</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Subdivision table</h3><a class="small" href="calculator.html">Slide starting farm ha &amp; heirs →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Land Fragmentation Clock', brandSub: 'Equal-Split Inheritance Halving', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { gensToMicro } from './js/model.js';
+const data = await (await fetch('./data/farmland.json')).json();
+const rows=data.heirs_cases.map(c=>({...c,...gensToMicro(data.start_ha,c.k,data.min_viable_ha)}));
+document.getElementById('thesis').innerHTML = `Equal-split inheritance shrinks a <strong>10 ha farm below 1 ha</strong> in <strong>${rows[0].gens.toFixed(1)} gens (2 heirs)</strong>, <strong>${rows[2].gens.toFixed(1)} gens (3 heirs)</strong>, and <strong>${rows[3].gens.toFixed(1)} gens (4 heirs)</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].gens.toFixed(1)} gen</b><span>2 heirs (~${Math.round(rows[0].yrs)} y)</span></div><div class="kpi warn"><b>${rows[1].gens.toFixed(1)} gen</b><span>2.5 heirs (~${Math.round(rows[1].yrs)} y)</span></div><div class="kpi bad"><b>${rows[2].gens.toFixed(1)} gen</b><span>3 heirs (~${Math.round(rows[2].yrs)} y)</span></div><div class="kpi bad"><b>${rows[3].gens.toFixed(1)} gen</b><span>4 heirs (~${Math.round(rows[3].yrs)} y)</span></div>`;
+const W=680,H=190,sx=scale(0,4.2,175,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*40;text(g,166,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:175,y:y+3,width:Math.max(3,sx(r.gens)-175),height:20,rx:3,fill:r.gens<2.3?COL.terra:COL.teal},g);text(g,sx(r.gens)+6,y+18,`${r.gens.toFixed(2)} gens (~${Math.round(r.yrs)} yrs)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Split Rule</th><th class="num">Gens to 1 ha</th><th class="num">Years</th><th class="num">Plot @ Gen 3</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.gens.toFixed(2)}</td><td class="num">~${Math.round(r.yrs)}</td><td class="num">${r.after3.toFixed(2)} ha</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

@@ -1,0 +1,5 @@
+court,pending_k,filed_k,disposed_k,ccr_pct,yrs_to_clear
+"Supreme Court (India)",82,55,51,92.7,NEVER
+"All High Courts (agg.)",6100,1950,1880,96.4,NEVER
+"District & Subordinate",45000,22000,21200,96.4,NEVER
+"District (+10% disposal)",45000,22000,23320,106.0,34.1

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Patent Claim Length Inflation</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #260 · Innovation Law · Original (US/EU/GLOBAL)</div><h1>Are patents getting longer and narrower over time?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Average words per independent patent claim (1975–2025)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Decadal summary</h3><a class="small" href="calculator.html">Inspect any decade →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Patent Claim Inflation', brandSub: 'Words &amp; Claims per Filing', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { patentStats } from './js/model.js';
+const data = await (await fetch('./data/patents.json')).json(), s = patentStats(data.decades);
+document.getElementById('thesis').innerHTML = `From <strong>1975 → 2025</strong>, independent claim length grew <strong>${s.wordMult.toFixed(2)}×</strong> and claims per filing doubled <strong>${s.claimMult.toFixed(2)}×</strong> — expanding total claim text <strong>${s.totalWordsIndex.toFixed(1)}×</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>${s.wordMult.toFixed(2)}×</b><span>Words / claim growth</span></div><div class="kpi warn"><b>${s.claimMult.toFixed(2)}×</b><span>Claims / patent</span></div><div class="kpi bad"><b>${s.totalWordsIndex.toFixed(1)}×</b><span>Total claim text</span></div><div class="kpi"><b>+${s.pendDiffMo} mo</b><span>Pendency shift</span></div>`;
+const W=680,H=200,sx=scale(1970,2030,55,W-40),sy=scale(0,260,H-32,16),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('path',{d:data.decades.map((d,i)=>`${i===0?'M':'L'}${sx(d.yr).toFixed(1)},${sy(d.words_claim).toFixed(1)}`).join(' '),fill:'none',stroke:COL.indigo,'stroke-width':2.5},g);
+data.decades.forEach(d=>{svg('circle',{cx:sx(d.yr),cy:sy(d.words_claim),r:4.5,fill:COL.terra},g);text(g,sx(d.yr),H-12,`${d.yr}`,{'text-anchor':'middle','font-size':10});text(g,sx(d.yr),sy(d.words_claim)-8,`${d.words_claim}w`,{'text-anchor':'middle','font-size':10});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Year</th><th class="num">Words/claim</th><th class="num">Claims</th><th class="num">Pendency</th></tr></thead><tbody>`+data.decades.map(d=>`<tr><td>${d.yr}</td><td class="num">${d.words_claim}</td><td class="num">${d.claims}</td><td class="num">${d.pend_mo} mo</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exec Lab · Municipal Capex</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Execution Capacity Simulator</div><h1>Improve procurement &amp; engineering execution speed</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Execution speed gain (%) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="0" max="60" step="5" value="20"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Adjusted capex utilization (%)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { capexMetrics } from './js/model.js';
+renderChrome({ brandMain: 'Municipal Capex Audit', brandSub: 'BMC · PMC · BBMP · Toronto', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Exec Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/cities.json')).json();
+const re = document.getElementById('r-e');
+function render() {
+  const boost = +re.value / 100;
+  document.getElementById('l-e').textContent = `+${re.value}%`;
+  history.replaceState(null, '', `?${new URLSearchParams({ boost: re.value })}`);
+  const rows = capexMetrics(data.cities, { extraExecPct: boost });
+  document.getElementById('calc-kpis').innerHTML = rows.map((r) => `<div class="kpi ${r.utilPct>=80?'good':'warn'}"><b>${r.utilPct.toFixed(0)}%</b><span>${r.name.split(' (')[0]}</span></div>`).join('');
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 180, sx = scale(0, 105, 145, W-50);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  rows.forEach((r, i) => { const y = 16 + i*38; text(g, 138, y+18, r.name.split(' (')[0], {'text-anchor':'end','font-size':11.5}); svg('rect',{x:145,y:y+4,width:sx(r.utilPct)-145,height:22,rx:3,fill:r.utilPct>=80?COL.sage:COL.indigo},g); text(g, sx(r.utilPct)+5, y+19, `${r.utilPct.toFixed(0)}%`, {class:'lbl'}); });
+}
+re.addEventListener('input', render);
+render();
+</script></body></html>

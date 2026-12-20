@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Deadline Spike Audit · Tax Orders Around 31 March</title>
+  <meta name="description" content="Aggregate calendar distribution of 45,439 dated tax court orders showing how one single-day batch drives the 29 March spike.">
+  <meta property="og:title" content="Deadline Spike Audit · 45,439 Dated Tax Orders">
+  <meta property="og:image" content="og-card.png">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+    @media (max-width: 900px) { .split-grid { grid-template-columns: 1fr; } }
+    .section-card { margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Tier 3 Audit · #165 · Strictly Aggregate Dates Only</div>
+      <h1>Do tax orders really pile up right before 31 March?</h1>
+      <p class="thesis">On the surface, yes: <strong>29 March</strong> is the #1 date of the year with <strong>979 orders</strong> (7.9× daily average). Look closer and <strong>915 of those 979</strong> landed on a single day — <strong>BHC 2022-03-29</strong>. Remove bulk batch days (≥50/day) and March falls slightly <em>below</em> August.</p>
+    </section>
+
+    <div class="kpis" id="hero-kpis"></div>
+
+    <div class="split-grid">
+      <div class="card panel">
+        <h3>Monthly order volume: raw vs. batch-adjusted</h3>
+        <p class="sub">Dark slate: raw totals (March #1). Teal: excluding 111 bulk batch days with ≥50 orders in one court. May plunges for court summer vacation.</p>
+        <div class="legend">
+          <span><i style="background:#2A343B"></i>Raw orders</span>
+          <span><i style="background:#1A6B6D"></i>Excl. ≥50/day batches</span>
+        </div>
+        <div id="chart-months"></div>
+      </div>
+      <div class="card panel">
+        <h3>Top 10 calendar dates (raw vs. batch-adjusted)</h3>
+        <p class="sub">One single bulk-disposal day (29 March 2022, Bombay High Court) towers over the entire 76-year calendar.</p>
+        <div id="chart-topdates"></div>
+      </div>
+    </div>
+
+    <div class="callout warn" id="hero-callout"></div>
+
+    <div class="card panel section-card">
+      <div class="sec-h">
+        <h3 style="margin:0">Court &amp; deadline-window breakdown</h3>
+        <a class="small" href="calculator.html">Open interactive batch-filter explorer →</a>
+      </div>
+      <div class="tbl">
+        <table id="tbl-courts"></table>
+      </div>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+
+  <script type="module">
+    import { COL, fmt, svg, text, scale, hover, renderChrome } from './js/kit.js';
+    import { spikeMetrics, courtWindows, monthlyRates, topDays } from './js/model.js';
+
+    renderChrome({
+      brandMain: 'Deadline Spike Audit',
+      brandSub: '45,439 Dated Orders',
+      repo: 'https://github.com/sanh2o/open-calc-law-governance',
+      tabs: [
+        ['home', 'index.html', 'Overview'],
+        ['calc', 'calculator.html', 'Batch Filter'],
+        ['meth', 'methods.html', 'Methods & privacy'],
+      ],
+      active: 'home',
+      footerHtml: '<span>Strictly aggregate counts · Zero party names, case numbers, PANs, or order text</span><span><a href="methods.html">Methods &amp; limits</a> · MIT</span>',
+    });
+
+    const data = await (await fetch('./data/deadlines.json')).json();
+    const rawAll = spikeMetrics(courtWindows(data, 'ALL', false));
+    const cleanAll = spikeMetrics(courtWindows(data, 'ALL', true));
+    const mRaw = monthlyRates(data.months, false);
+    const mClean = monthlyRates(data.months, true);
+
+    document.getElementById('hero-kpis').innerHTML = `
+      <div class="kpi"><b>${fmt.n(rawAll.total)}</b><span>Dated orders (${data.summary.min_year}–${data.summary.max_year})</span></div>
+      <div class="kpi bad"><b>${rawAll.spikeRatio.toFixed(2)}×</b><span>Raw Mar 25–31 spike vs. uniform</span></div>
+      <div class="kpi good"><b>${cleanAll.spikeRatio.toFixed(2)}×</b><span>Excl. ≥50/day bulk batch days</span></div>
+      <div class="kpi warn"><b>915 / 979</b><span>29 Mar orders from 2022-03-29 alone</span></div>
+    `;
+
+    document.getElementById('hero-callout').innerHTML =
+      `<b>Why aggregate histograms can mislead:</b> <b>${data.summary.batch_days_ge50}</b> court-days had ≥50 orders issued together, accounting for <b>${fmt.n(data.summary.batch_orders_ge50)}</b> orders (<b>${((data.summary.batch_orders_ge50 / rawAll.total) * 100).toFixed(1)}%</b> of the corpus). Once excluded, BHC’s March 25–31 spike falls from <b>2.42×</b> to <b>${spikeMetrics(courtWindows(data, 'BHC', true)).spikeRatio.toFixed(2)}×</b>.`;
+
+    // Monthly grouped bars
+    const W = 520, H = 250, m = { l: 46, r: 16, t: 16, b: 30 };
+    const maxM = Math.max(...mRaw.map((x) => x.count)) * 1.12;
+    const sx = scale(0, 12, m.l, W - m.r);
+    const sy = scale(0, maxM, H - m.b, m.t);
+    const sm = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-months'));
+    [0, 2000, 4000, 6000].filter((v) => v <= maxM).forEach((v) => {
+      svg('line', { x1: m.l, x2: W - m.r, y1: sy(v), y2: sy(v), stroke: COL.line, 'stroke-dasharray': '2,2' }, sm);
+      text(sm, m.l - 6, sy(v) + 4, v === 0 ? '0' : `${v / 1000}k`, { 'text-anchor': 'end', class: 'lbl' });
+    });
+    const bw = ((W - m.l - m.r) / 12) * 0.36;
+    mRaw.forEach((mr, i) => {
+      const mc = mClean[i];
+      const cx = sx(i + 0.5);
+      const b1 = svg('rect', { x: cx - bw - 1, y: sy(mr.count), width: bw, height: H - m.b - sy(mr.count), rx: 2, fill: COL.slate }, sm);
+      const b2 = svg('rect', { x: cx + 1, y: sy(mc.count), width: bw, height: H - m.b - sy(mc.count), rx: 2, fill: COL.teal }, sm);
+      hover(b1, `<b>${mr.name} (Raw)</b><br>${fmt.n(mr.count)} orders (${mr.index.toFixed(2)}× daily avg)`);
+      hover(b2, `<b>${mc.name} (No ≥50/day batches)</b><br>${fmt.n(mc.count)} orders (${mc.index.toFixed(2)}× daily avg)`);
+      text(sm, cx, H - 10, mr.name, { 'text-anchor': 'middle', class: 'lbl' });
+    });
+
+    // Top 10 calendar dates
+    const top10 = topDays(data.year_cal, false, 10);
+    const maxD = top10[0].count * 1.15;
+    const sxD = scale(0, maxD, 72, W - 56);
+    const st = svg('svg', { viewBox: `0 0 ${W} ${top10.length * 25 + 10}`, class: 'chart' }, document.getElementById('chart-topdates'));
+    top10.forEach((td, i) => {
+      const y = 4 + i * 25;
+      text(st, 64, y + 15, td.md, { 'text-anchor': 'end', 'font-size': 11, 'font-family': 'var(--mono)' });
+      const b1 = svg('rect', { x: 72, y: y + 3, width: Math.max(2, sxD(td.count) - 72), height: 15, rx: 2, fill: td.md === '03-29' ? COL.terra : COL.indigo }, st);
+      svg('rect', { x: 72, y: y + 3, width: Math.max(1, sxD(td.n_nobatch) - 72), height: 15, rx: 2, fill: COL.teal, opacity: 0.9 }, st);
+      text(st, sxD(td.count) + 5, y + 14, `${td.count} (${td.n_nobatch} clean)`, { class: 'lbl' });
+      hover(b1, `<b>${td.md}</b><br>Raw: ${td.count} orders<br>Excl. ≥50/day batches: ${td.n_nobatch}`);
+    });
+
+    // Court table
+    const tbl = document.getElementById('tbl-courts');
+    const slices = [
+      ['ALL courts', 'Raw', spikeMetrics(courtWindows(data, 'ALL', false))],
+      ['ALL courts', 'Excl. ≥50/day batches', spikeMetrics(courtWindows(data, 'ALL', true))],
+      ...data.courts.flatMap((c) => [
+        [c.court, 'Raw', spikeMetrics(courtWindows(data, c.court, false))],
+        [c.court, 'Excl. ≥50/day batches', spikeMetrics(courtWindows(data, c.court, true))],
+      ]),
+    ];
+    tbl.innerHTML = `<thead><tr><th>Court</th><th>Filter</th><th class="num">Dated</th><th class="num">Mar 25–31</th><th class="num">Share (1.92% unif.)</th><th class="num">Spike Ratio</th><th class="num">Poisson z</th></tr></thead><tbody>` +
+      slices.map(([c, f, s]) => `<tr><td><b>${c}</b></td><td>${f}</td><td class="num">${fmt.n(s.total)}</td><td class="num">${fmt.n(s.marEnd)}</td><td class="num">${(s.marEndShare * 100).toFixed(2)}%</td><td class="num">${s.spikeRatio.toFixed(2)}×</td><td class="num">${s.poissonZ.toFixed(1)}</td></tr>`).join('') +
+      `</tbody>`;
+  </script>
+</body>
+</html>

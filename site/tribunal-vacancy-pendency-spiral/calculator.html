@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Tribunal Vacancy Pendency Spiral</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Pendency Spiral Lab</div><h1>Adjust vacancy % &amp; annual filings</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Bench vacancy (%) <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="0" max="45" step="5" value="25"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Disposals vs. 44,000 annual filings</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Tribunal Vacancy Spiral', brandSub: 'Empty Seats vs Backlog Growth', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { benchFlow } from './js/model.js';
+const data = await (await fetch('./data/vacancy.json')).json();
+const rv=document.getElementById('r-v');
+function render(){const v=+rv.value,r=benchFlow(data,v);document.getElementById('l-v').textContent=`${v}% vacant`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.netYr<0?'good':'bad'}"><b>${r.ccrPct.toFixed(1)}%</b><span>CCR %</span></div><div class="kpi"><b>${r.disposalsYr.toLocaleString()}</b><span>Disposals / yr</span></div><div class="kpi ${r.netYr<0?'good':'bad'}"><b>${r.netYr>=0?'+':''}${r.netYr.toLocaleString()}</b><span>Backlog Δ / yr</span></div><div class="kpi"><b>${Number.isFinite(r.yrsToClear)?r.yrsToClear.toFixed(1)+' yrs':'∞'}</b><span>Clear 60k</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=95,sx=scale(0,56000,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+svg('line',{x1:sx(44000),x2:sx(44000),y1:10,y2:80,stroke:COL.terra,'stroke-dasharray':'4,3','stroke-width':2},g);
+text(g,122,48,'Disposals',{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:32,width:Math.max(3,sx(r.disposalsYr)-130),height:24,rx:3,fill:r.netYr<0?COL.teal:COL.terra},g);text(g,sx(r.disposalsYr)+6,49,`${r.disposalsYr.toLocaleString()}`,{class:'lbl'});}
+rv.addEventListener('input',render);render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>2025 Refill Clock · Section-Letter Inflation</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero" style="padding-bottom:0">
+      <div class="kicker">Interactive Statutory Growth Clock</div>
+      <h1>How fast does the 2025 Act refill with lettered sections?</h1>
+      <p class="thesis">Adjust the annual Finance Act insertion rate and inspect individual chapters of the 1961 Act to see when a clean renumbering crosses 50% lettered—or returns to 914 total sections.</p>
+    </section>
+
+    <div class="calc">
+      <aside class="card side">
+        <div class="ctl">
+          <label for="sel-chapter">Inspect 1961 Chapter</label>
+          <select id="sel-chapter"></select>
+        </div>
+        <div class="ctl">
+          <label>Annual lettered insertions <span class="v" id="lbl-rate"></span></label>
+          <input id="rng-rate" type="range" min="1" max="20" step="0.5" value="9.5">
+          <div class="src">1961–2026 historical average: 9.29 lettered sections/year.</div>
+        </div>
+        <div class="ctl">
+          <label>Target lettered share <span class="v" id="lbl-target"></span></label>
+          <input id="rng-target" type="range" min="20" max="75" step="5" value="50">
+        </div>
+        <div class="ctl">
+          <label>Projection horizon <span class="v" id="lbl-horizon"></span></label>
+          <input id="rng-horizon" type="range" min="20" max="80" step="5" value="65">
+        </div>
+      </aside>
+
+      <section>
+        <div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div>
+        <div class="card panel" style="margin-bottom:16px">
+          <h3>Projected 2025 Act section count &amp; lettered share</h3>
+          <p class="sub">Solid teal: total sections. Dashed slate: 1961 Act total (914). Ochre line: selected target lettered threshold.</p>
+          <div id="chart-proj"></div>
+        </div>
+        <div class="callout" id="chap-note"></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+
+  <script type="module">
+    import { COL, fmt, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+    import { chapterInflation, projectRefill } from './js/model.js';
+
+    renderChrome({
+      brandMain: 'Section-Letter Inflation',
+      brandSub: 'ITA 1961 → 2025',
+      repo: 'https://github.com/sanh2o/open-calc-law-governance',
+      tabs: [
+        ['home', 'index.html', 'Overview'],
+        ['calc', 'calculator.html', 'Refill Clock'],
+        ['meth', 'methods.html', 'Methods & limits'],
+      ],
+      active: 'calc',
+      footerHtml: '<span>Source: Setu statutory structure (1961 &amp; 2025 Acts)</span><span><a href="methods.html">Methods &amp; limits</a></span>',
+    });
+
+    const data = await (await fetch('./data/sections.json')).json();
+    const chaps = chapterInflation(data.chapters);
+    const sel = document.getElementById('sel-chapter');
+    const rRate = document.getElementById('rng-rate');
+    const rTarget = document.getElementById('rng-target');
+    const rHorizon = document.getElementById('rng-horizon');
+
+    chaps.forEach((c) => {
+      const opt = document.createElement('option');
+      opt.value = c.chapter;
+      opt.textContent = `Chapter ${c.chapter} — ${c.total} sections (${c.lettered} lettered)`;
+      sel.appendChild(opt);
+    });
+
+    const sp = new URLSearchParams(location.search);
+    if (sp.get('ch') && chaps.some((c) => c.chapter === sp.get('ch'))) sel.value = sp.get('ch');
+    if (sp.get('rate')) rRate.value = sp.get('rate');
+    if (sp.get('tgt')) rTarget.value = sp.get('tgt');
+    if (sp.get('hz')) rHorizon.value = sp.get('hz');
+
+    function render() {
+      const rate = +rRate.value;
+      const tgt = +rTarget.value / 100;
+      const hz = +rHorizon.value;
+      const ch = chaps.find((c) => c.chapter === sel.value) || chaps[0];
+
+      document.getElementById('lbl-rate').textContent = `${rate.toFixed(1)} / yr`;
+      document.getElementById('lbl-target').textContent = `${(tgt * 100).toFixed(0)}%`;
+      document.getElementById('lbl-horizon').textContent = `${hz} yrs`;
+
+      const qs = new URLSearchParams({ ch: ch.chapter, rate: String(rate), tgt: String(Math.round(tgt * 100)), hz: String(hz) });
+      history.replaceState(null, '', `?${qs}`);
+
+      const res = projectRefill({
+        startSections: data.acts.a25.total_sections,
+        startLettered: data.acts.a25.lettered,
+        annualInsertions: rate,
+        horizonYears: hz,
+        targetLetteredShare: tgt,
+      });
+
+      const end = res.series[res.series.length - 1];
+      document.getElementById('calc-kpis').innerHTML = `
+        <div class="kpi"><b>${res.exact914.toFixed(1)} yrs</b><span>Time to hit 914 sections (${Math.round(2025 + res.exact914)})</span></div>
+        <div class="kpi warn"><b>${res.exactTarget.toFixed(1)} yrs</b><span>Time to hit ${(tgt * 100).toFixed(0)}% lettered (${Math.round(2025 + res.exactTarget)})</span></div>
+        <div class="kpi bad"><b>${Math.round(end.total)}</b><span>Projected sections in ${end.year}</span></div>
+        <div class="kpi good"><b>${(ch.letteredShare * 100).toFixed(0)}%</b><span>Ch. ${ch.chapter} lettered share (1961)</span></div>
+      `;
+
+      const host = clear(document.getElementById('chart-proj'));
+      const W = 620, H = 260, m = { l: 50, r: 22, t: 18, b: 34 };
+      const maxY = Math.max(1000, end.total * 1.1);
+      const sx = scale(2025, 2025 + hz, m.l, W - m.r);
+      const sy = scale(0, maxY, H - m.b, m.t);
+      const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+
+      [0, 300, 600, 914, Math.round(maxY / 300) * 300].filter((v, i, a) => v <= maxY && a.indexOf(v) === i).forEach((v) => {
+        svg('line', { x1: m.l, x2: W - m.r, y1: sy(v), y2: sy(v), stroke: v === 914 ? COL.slate : COL.line, 'stroke-dasharray': v === 914 ? '5,4' : '2,2' }, s);
+        text(s, m.l - 6, sy(v) + 4, String(v), { 'text-anchor': 'end', class: 'lbl' });
+      });
+
+      const dTot = res.series.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.year).toFixed(1)},${sy(p.total).toFixed(1)}`).join(' ');
+      const dLet = res.series.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.year).toFixed(1)},${sy(p.lettered).toFixed(1)}`).join(' ');
+      svg('path', { d: dTot, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, s);
+      svg('path', { d: dLet, fill: 'none', stroke: COL.terra, 'stroke-width': 2 }, s);
+
+      if (res.exactTarget <= hz) {
+        const tx = sx(2025 + res.exactTarget);
+        svg('line', { x1: tx, x2: tx, y1: m.t, y2: H - m.b, stroke: COL.ochre, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }, s);
+        text(s, Math.min(W - m.r - 4, tx + 4), m.t + 12, `${Math.round(tgt * 100)}% lettered (${Math.round(2025 + res.exactTarget)})`, { class: 'lbl', fill: COL.ochre });
+      }
+      text(s, W - m.r, sy(end.total) - 6, `Total: ${Math.round(end.total)}`, { 'text-anchor': 'end', class: 'lbl', fill: COL.teal });
+      text(s, W - m.r, sy(end.lettered) - 6, `Lettered: ${Math.round(end.lettered)}`, { 'text-anchor': 'end', class: 'lbl', fill: COL.terra });
+      for (let i = 0; i <= 4; i++) {
+        const yr = Math.round(2025 + (hz * i) / 4);
+        text(s, sx(yr), H - 10, String(yr), { 'text-anchor': 'middle', class: 'lbl' });
+      }
+
+      document.getElementById('chap-note').innerHTML =
+        `<b>Chapter ${ch.chapter} (${ch.title || 'Untitled'}):</b> Contains <b>${ch.total}</b> sections in the 1961 Act — <b>${ch.base}</b> plain numeric and <b>${ch.lettered}</b> lettered (${ch.d1} depth-1, ${ch.d2} depth-2, ${ch.d3} depth-3, ${ch.d4p} depth-4+), totaling <b>${ch.units}</b> sub-units.`;
+    }
+
+    [sel, rRate, rTarget, rHorizon].forEach((el) => el.addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>

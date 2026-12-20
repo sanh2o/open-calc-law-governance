@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Farm Land Fragmentation Clock</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Inheritance Halving Lab</div><h1>Adjust starting acreage &amp; heirs per generation</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Starting farm (ha) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="2" max="50" step="2" value="10"></div>
+<div class="ctl"><label>Heirs / generation <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="1.5" max="4.0" step="0.5" value="2.5"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Plot size left after 1–4 generations (ha)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Land Fragmentation Clock', brandSub: 'Equal-Split Inheritance Halving', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { gensToMicro } from './js/model.js';
+const ra=document.getElementById('r-a'),rk=document.getElementById('r-k');
+function render(){const a=+ra.value,k=+rk.value,r=gensToMicro(a,k,1.0);document.getElementById('l-a').textContent=`${a} ha`;document.getElementById('l-k').textContent=`${k.toFixed(1)}`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.gens<2.5?'bad':'good'}"><b>${r.gens.toFixed(2)}</b><span>Gens to 1 ha</span></div><div class="kpi"><b>~${Math.round(r.yrs)} yrs</b><span>Years (@ 27/gen)</span></div><div class="kpi warn"><b>${r.after3.toFixed(2)} ha</b><span>Left @ gen 3</span></div><div class="kpi"><b>${a} ha</b><span>Start size</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=160,sx=scale(0,a,110,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[1,2,3,4].forEach((gn,i)=>{const v=a/(k**gn),y=12+i*34;text(g,102,y+16,`Gen ${gn}`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:110,y:y+3,width:Math.max(3,sx(v)-110),height:18,rx:3,fill:v<1?COL.terra:COL.teal},g);text(g,sx(v)+6,y+17,`${v.toFixed(2)} ha`,{class:'lbl'});});}
+[ra,rk].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

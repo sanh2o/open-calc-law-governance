@@ -1,0 +1,1 @@
+{"schema":"gst-float-v1","sources":{"basis":"SME working-capital float cost on 18% GST input credits held for 15-120 days @ 12% SME overdraft rate"},"annual_spend_cr":10.0,"gst_rate_pct":18.0,"interest_pct":12.0,"delays":[15,30,60,90,120]}

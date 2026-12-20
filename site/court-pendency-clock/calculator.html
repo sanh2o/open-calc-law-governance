@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clock Lab · Court Pendency</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Backlog Simulator</div><h1>Boost disposal capacity or trim avoidable filings</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Disposal boost (%) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0" max="40" step="2" value="10"></div>
+<div class="ctl"><label>Filing cut (%) <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="0" max="25" step="5" value="0"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Clearance clock (years, capped at 100 yrs if ∞)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { summarizeCourts } from './js/model.js';
+renderChrome({ brandMain: 'Court Pendency Clock', brandSub: 'Backlog ÷ (disposed − filed)', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Clock Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/courts.json')).json();
+const rd = document.getElementById('r-d'), rf = document.getElementById('r-f');
+function render() {
+  const db = +rd.value / 100, fc = +rf.value / 100;
+  document.getElementById('l-d').textContent = `+${rd.value}%`; document.getElementById('l-f').textContent = `−${rf.value}%`;
+  history.replaceState(null, '', `?${new URLSearchParams({ db: rd.value, fc: rf.value })}`);
+  const rows = summarizeCourts(data.courts.slice(0, 3), { disposalBoostPct: db, filingCutPct: fc });
+  document.getElementById('calc-kpis').innerHTML = rows.map((r) => `<div class="kpi ${r.clears?'good':'bad'}"><b>${r.clears?r.yrsToClear.toFixed(1)+' y':'∞'}</b><span>${r.name.split(' (')[0]} (${r.ccrPct.toFixed(0)}%)</span></div>`).join('');
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 155, sx = scale(0, 100, 175, W-55);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  rows.forEach((r, i) => { const y = 16 + i*40, v = r.clears ? Math.min(100, r.yrsToClear) : 100; text(s, 168, y+18, r.name.split(' (')[0], {'text-anchor':'end','font-size':11.5}); svg('rect',{x:175,y:y+4,width:sx(v)-175,height:22,rx:3,fill:r.clears?COL.sage:COL.terra},s); text(s, sx(v)+5, y+19, r.clears?`${r.yrsToClear.toFixed(1)}y`:'∞', {class:'lbl'}); });
+}
+[rd, rf].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Municipal Capex Utilization</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #172 · Urban Fiscal Execution</div><h1>How much of a city’s capital budget is actually spent?</h1><p class="thesis">City budgets announce massive infrastructure numbers — yet execution capacity lags behind. Illustrative snapshots show <strong>Mumbai, Pune &amp; Bengaluru spending 51%–58%</strong> of annual capex while <strong>Toronto spends ~72%</strong>.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Capital budget actually executed in fiscal year (%)</h3><div id="chart-mc"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Budgeted vs. actual capex</h3><a class="small" href="calculator.html">Simulate execution capacity gain →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { capexMetrics } from './js/model.js';
+renderChrome({ brandMain: 'Municipal Capex Audit', brandSub: 'BMC · PMC · BBMP · Toronto', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Exec Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative budget-vs-actual snapshots</span><span>MIT License</span>' });
+const data = await (await fetch('./data/cities.json')).json();
+const rows = capexMetrics(data.cities);
+document.getElementById('hero-kpis').innerHTML = rows.map((r) => `<div class="kpi ${r.utilPct>=70?'good':'warn'}"><b>${r.utilPct.toFixed(0)}%</b><span>${r.name.split(' (')[0]} executed</span></div>`).join('');
+const W = 680, H = 195, sx = scale(0, 100, 175, W-65), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-mc'));
+rows.forEach((r, i) => { const y = 20 + i*40; text(g, 168, y+18, r.name, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:175,y:y+4,width:sx(100)-175,height:22,rx:3,fill:COL.indigo,opacity:0.18},g); const b = svg('rect',{x:175,y:y+4,width:sx(r.utilPct)-175,height:22,rx:3,fill:r.utilPct>=70?COL.sage:COL.terra},g); text(g, sx(r.utilPct)+6, y+19, `${r.utilPct.toFixed(1)}% (${r.unspentPct.toFixed(0)}% unspent)`, {class:'lbl'}); hover(b, `<b>${r.name}</b><br>${r.actual} / ${r.budget} ${r.currency}`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>City</th><th class="num">Budget</th><th class="num">Actual</th><th class="num">Executed %</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">${r.budget} ${r.currency}</td><td class="num">${r.actual} ${r.currency}</td><td class="num">${r.utilPct.toFixed(1)}%</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

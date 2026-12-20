@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ITR Form Bloat Audit</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #170 · Tax Compliance Load</div><h1>How long have India’s income-tax return forms become?</h1><p class="thesis">Since the late 2000s, every individual ITR form has <strong>at least doubled in length</strong> (average <strong>2.4×</strong>): <strong>ITR-2 grew 10 → 28 pages</strong> and <strong>ITR-3 hit 48 pages / 36 schedules</strong> — even as e-filing autofill offsets part of the typing.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>PDF pages per ITR form: late 2000s vs. latest</h3><div id="chart-it"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Form &amp; schedule expansion</h3><a class="small" href="calculator.html">Estimate compliance time →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { totalBloatStats } from './js/model.js';
+renderChrome({ brandMain: 'ITR Form Bloat Audit', brandSub: 'AY 2007–08 → 2024–25', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Time Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative PDF page benchmarks</span><span>MIT License</span>' });
+const data = await (await fetch('./data/forms.json')).json();
+const s = totalBloatStats(data.forms);
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi warn"><b>${s.avgPageMult.toFixed(2)}×</b><span>Avg page expansion</span></div><div class="kpi bad"><b>48 pp</b><span>ITR-3 latest length</span></div><div class="kpi"><b>39 → 68</b><span>Total schedules (4 forms)</span></div><div class="kpi good"><b>4 pp</b><span>ITR-1 Sahaj latest</span></div>`;
+const W = 680, H = 225, sx = scale(0, 56, 195, W-65), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-it'));
+s.rows.forEach((r, i) => { const y = 18 + i*48; text(g, 188, y+20, r.name, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:195,y:y+3,width:sx(r.pages_old)-195,height:14,rx:2,fill:COL.sage},g); text(g, sx(r.pages_old)+5, y+14, `${r.pages_old} pp`, {'font-size':10, fill: COL.sage}); const b = svg('rect',{x:195,y:y+19,width:sx(r.pages_new)-195,height:14,rx:2,fill:COL.terra},g); text(g, sx(r.pages_new)+5, y+30, `${r.pages_new} pp (${r.pageMult.toFixed(1)}×)`, {'font-size':10, fill: COL.terra}); hover(b, `<b>${r.name}</b><br>Schedules: ${r.schedules_old} → ${r.schedules_new}`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Form</th><th class="num">Old pp</th><th class="num">New pp</th><th class="num">Mult.</th><th class="num">Schedules</th></tr></thead><tbody>` + s.rows.map((r) => `<tr><td>${r.name}</td><td class="num">${r.pages_old}</td><td class="num">${r.pages_new}</td><td class="num">${r.pageMult.toFixed(1)}×</td><td class="num">${r.schedules_old}→${r.schedules_new}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

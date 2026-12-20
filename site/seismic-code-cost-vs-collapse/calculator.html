@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Seismic Code Cost vs. Collapse Risk</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Ductility ROI Lab</div><h1>Adjust seismic cost % &amp; annual quake odds</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Extra build cost (%) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="1" max="10" step="0.5" value="4.5"></div>
+<div class="ctl"><label>Annual quake odds (%) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="0.02" max="0.6" step="0.02" value="0.20"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Benefit-to-cost ratio vs. 1.0 break-even</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Seismic Code Trade-Off', brandSub: 'Extra Rebar % vs 50-Yr Risk', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { seismicRoi } from './js/model.js';
+const data = await (await fetch('./data/seismic.json')).json();
+const rc=document.getElementById('r-c'),rp=document.getElementById('r-p');
+function render(){const eb=+rc.value,ap=+rp.value,r=seismicRoi(data,{extra_build_pct:eb,ann_prob_pct:ap});document.getElementById('l-c').textContent=`+${eb.toFixed(1)}%`;document.getElementById('l-p').textContent=`${ap.toFixed(2)}%/yr`;
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>+${r.flatPriceAddPct.toFixed(2)}%</b><span>Flat price add</span></div><div class="kpi ${r.bcr>=1?'good':'warn'}"><b>${r.bcr.toFixed(2)}×</b><span>Structural BCR</span></div><div class="kpi"><b>${r.prob50YrPct.toFixed(1)}%</b><span>50-yr quake prob</span></div><div class="kpi"><b>$${Math.round(r.extraUsd).toLocaleString()}</b><span>Cost / $200k flat</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(0,Math.max(3,r.bcr)*1.15,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+svg('line',{x1:sx(1),x2:sx(1),y1:10,y2:75,stroke:COL.terra,'stroke-dasharray':'4,3','stroke-width':2},g);
+text(g,122,48,'Struct. BCR',{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:32,width:Math.max(3,sx(r.bcr)-130),height:24,rx:3,fill:r.bcr>=1?COL.teal:COL.ochre},g);text(g,sx(r.bcr)+6,49,`${r.bcr.toFixed(2)}×`,{class:'lbl'});}
+[rc,rp].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

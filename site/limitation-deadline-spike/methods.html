@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Methods &amp; Privacy · Deadline Spike Audit</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Methodology, Privacy Guard &amp; Limits</div>
+      <h1>Strictly aggregate date counts—zero identifying records</h1>
+    </section>
+
+    <div class="card panel" style="margin-bottom:16px">
+      <h3>Privacy guarantee</h3>
+      <p>This study exports <strong>only aggregate integer counts</strong> grouped by calendar month, day-of-year (<code>MM-DD</code>), court code (<code>BHC</code>, <code>ITAT</code>, <code>SC</code>), coarse disposal bucket, and aggregate bench code. Zero case numbers, party names, PANs, titles, or order text leave the local corpus. Automated QA enforces this with regex scans across all staged files.</p>
+    </div>
+
+    <div class="card panel" style="margin-bottom:16px">
+      <h3>Statistical test &amp; batch-day filter</h3>
+      <p>Against a uniform 365-day calendar, March 25–31 represents <code>7 / 365 = 1.918%</code> of the year. The spike ratio is <code>observed_share / (7 / 365)</code> and the Poisson z-score is <code>(O − E) / √E</code>. Because courts dispose related petitions in bulk groups, the batch-adjusted view excludes any single court-day with <strong>≥50 orders</strong> (111 days, 9,897 orders).</p>
+    </div>
+
+    <div class="card panel">
+      <h3>What this calculation cannot say</h3>
+      <ul>
+        <li>These are <strong>judicial decision dates</strong>, not Assessing Officer statutory limitation-deadline order dates.</li>
+        <li>Bombay High Court represents <strong>80.4%</strong> of dated rows; patterns may differ across other High Courts and tribunals.</li>
+        <li>Monthly variation is heavily shaped by court vacation calendars (especially May and Diwali/December breaks).</li>
+      </ul>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { renderChrome } from './js/kit.js';
+    renderChrome({
+      brandMain: 'Deadline Spike Audit',
+      brandSub: '45,439 Dated Orders',
+      repo: 'https://github.com/sanh2o/open-calc-law-governance',
+      tabs: [
+        ['home', 'index.html', 'Overview'],
+        ['calc', 'calculator.html', 'Batch Filter'],
+        ['meth', 'methods.html', 'Methods & privacy'],
+      ],
+      active: 'meth',
+      footerHtml: '<span>MIT License</span><span>Strictly aggregate date histogram</span>',
+    });
+  </script>
+</body>
+</html>

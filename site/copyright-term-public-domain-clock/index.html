@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Copyright Term Public-Domain Clock</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #258 · IP Timelines · Original (US/EU/IN/GLOBAL)</div><h1>How many works enter the public domain—and how far did extensions push them?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Copyright duration (years) across historical &amp; current regimes</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">1950 reference year comparison</h3><a class="small" href="calculator.html">Slide creation/death year →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Public-Domain Clock', brandSub: 'How Extensions Moved the Horizon', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { pdYear } from './js/model.js';
+const data = await (await fetch('./data/copyright.json')).json();
+const rows=data.regimes.map(r=>pdYear(r,1950));
+document.getElementById('thesis').innerHTML = `From a <strong>1950 reference year</strong>, US 1790 rules unlocked works in <strong>${rows[0].enterYear}</strong>. Today’s <strong>Life+70</strong> unlocked them in <strong>${rows[3].enterYear}</strong>, and <strong>95-yr corporate terms</strong> wait until <strong>${rows[4].enterYear}</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>28 yrs</b><span>US 1790 max term</span></div><div class="kpi"><b>Life+50</b><span>Berne minimum</span></div><div class="kpi warn"><b>Life+60</b><span>India term</span></div><div class="kpi bad"><b>95 yrs</b><span>US corporate (+67 y)</span></div>`;
+const W=680,H=205,sx=scale(0,110,225,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=14+i*36;text(g,216,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:225,y:y+3,width:Math.max(3,sx(r.yrs)-225),height:20,rx:3,fill:r.yrs>=70?COL.terra:r.yrs>=50?COL.ochre:COL.teal},g);text(g,sx(r.yrs)+6,y+18,`${r.yrs} yrs (PD ${r.enterYear})`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Regime</th><th class="num">Term</th><th class="num">1950 → PD</th><th class="num">vs 1790</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.yrs} yrs</td><td class="num">${r.enterYear}</td><td class="num">+${r.addedVs1790} yrs</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

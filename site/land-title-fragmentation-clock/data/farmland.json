@@ -1,0 +1,1 @@
+{"schema":"land-frag-v1","sources":{"basis":"Exponential subdivision A(g) = A0 / k^g against 1.0 ha minimum tractor-viable plot (approx. 2.5 acres)"},"start_ha":10.0,"min_viable_ha":1.0,"heirs_cases":[{"id":"k2","name":"2 heirs / gen","k":2.0},{"id":"k25","name":"2.5 heirs / gen","k":2.5},{"id":"k3","name":"3 heirs / gen","k":3.0},{"id":"k4","name":"4 heirs / gen","k":4.0}]}

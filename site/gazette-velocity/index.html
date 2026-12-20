@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>e-Gazette Velocity Audit</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #174 · Regulatory Output Cadence</div><h1>How many rules does India’s e-Gazette publish per working hour?</h1><p class="thesis" id="thesis-gv">Loading illustrative central e-Gazette cadence...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Notifications per working day by ministry cluster (250 days/yr)</h3><div id="chart-gv"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Cluster breakdown</h3><a class="small" href="calculator.html">Adjust working days &amp; hours →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { velocityStats } from './js/model.js';
+renderChrome({ brandMain: 'e-Gazette Velocity', brandSub: 'Rules per working hour', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Cadence Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative central gazette magnitudes</span><span>MIT License</span>' });
+const data = await (await fetch('./data/gazette.json')).json();
+const s = velocityStats(data);
+document.getElementById('thesis-gv').innerHTML = `At <strong>${s.totalYr.toLocaleString()} illustrative notifications/year</strong> across 6 ministry clusters, the central gazette emits <strong>${s.perWorkDay.toFixed(1)} notifications per working day</strong> — roughly <strong>one every ${s.minsBetween.toFixed(1)} minutes</strong> during an 8-hour workday.`;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi"><b>${s.totalYr.toLocaleString()}</b><span>Notifications / yr</span></div><div class="kpi warn"><b>${s.perWorkDay.toFixed(1)} / day</b><span>Per working day</span></div><div class="kpi bad"><b>${s.perWorkHr.toFixed(2)} / hr</b><span>Per working hour</span></div><div class="kpi bad"><b>${s.minsBetween.toFixed(1)} min</b><span>Avg interval</span></div>`;
+const W = 680, H = 225, sx = scale(0, 9.5, 225, W-65), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-gv'));
+s.rows.forEach((r, i) => { const y = 16 + i*34; text(g, 217, y+17, r.name, {'text-anchor':'end','font-size':11}); const b = svg('rect',{x:225,y:y+3,width:sx(r.perWorkDay)-225,height:20,rx:3,fill:i===0?COL.terra:COL.indigo},g); text(g, sx(r.perWorkDay)+6, y+17, `${r.perWorkDay.toFixed(2)}/d (${r.annual_notes})`, {class:'lbl'}); hover(b, `<b>${r.name}</b><br>${r.annual_notes} notifications/yr`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Cluster</th><th class="num">Annual</th><th class="num">/ Work Day</th><th class="num">/ Cal. Day</th></tr></thead><tbody>` + s.rows.map((r) => `<tr><td>${r.name}</td><td class="num">${r.annual_notes.toLocaleString()}</td><td class="num">${r.perWorkDay.toFixed(2)}</td><td class="num">${r.perCalDay.toFixed(2)}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · US, EU, UK &amp; India Statute Inflation</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Rulebook Growth Lab</div><h1>Adjust compounding rate &amp; horizon</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Extra decades ahead <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0" max="5" step="1" value="2"></div>
+<div class="ctl"><label>Focus corpus <span class="v" id="l-c"></span></label><select id="r-c"><option value="0">UK Acts</option><option value="1" selected>US CFR</option><option value="2">India IT Act</option><option value="3">EU Acquis</option></select></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Projected multiple vs. baseline start</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Statute Word Inflation', brandSub: 'Pages Added per Decade', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { growthStats } from './js/model.js';
+const data = await (await fetch('./data/statutes.json')).json();
+const rd=document.getElementById('r-d'),rc=document.getElementById('r-c');
+function render(){const ed=+rd.value,c=data.corpora[+rc.value],r=growthStats(c,{extraDecades:ed});document.getElementById('l-d').textContent=`+${ed*10} yrs`;document.getElementById('l-c').textContent=c.id.toUpperCase();
+document.getElementById('ck').innerHTML=`<div class="kpi bad"><b>${r.projMult.toFixed(1)}×</b><span>Projected mult.</span></div><div class="kpi"><b>${r.multiple.toFixed(2)}×</b><span>Today vs start</span></div><div class="kpi warn"><b>+${r.perDecadePct.toFixed(0)}%</b><span>Per decade</span></div><div class="kpi"><b>${r.doublingYrs.toFixed(1)} yrs</b><span>Doubling time</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,Math.max(10,r.projMult)*1.15,130,W-60),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Today',r.multiple,COL.indigo],[`+${ed*10} yrs`,r.projMult,COL.terra]].forEach(([l,v,col],i)=>{const y=20+i*44;text(g,122,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:y+4,width:Math.max(3,sx(v)-130),height:22,rx:3,fill:col},g);text(g,sx(v)+6,y+19,`${v.toFixed(1)}×`,{class:'lbl'});});}
+[rd,rc].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

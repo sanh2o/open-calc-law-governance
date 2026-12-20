@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FPTP vs. PR Disproportionality (Gallagher)</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #256 · Electoral Math · Original (IN/GB/CA/DE/NZ)</div><h1>How much do election systems bend vote shares into seat shares?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Gallagher LSq disproportionality (0 = exact match between votes &amp; seats)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Cross-system table</h3><a class="small" href="calculator.html">Compute custom LSq →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Gallagher LSq Index', brandSub: 'Votes vs Seats Across Systems', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+const data = await (await fetch('./data/gallagher.json')).json();
+const rows=data.elections;
+document.getElementById('thesis').innerHTML = `On the <strong>Gallagher LSq scale</strong>, PR/MMP elections score <strong>${rows[0].lsq}–${rows[2].lsq}</strong> versus <strong>${rows[3].lsq}–${rows[5].lsq}</strong> under FPTP — measuring pure mathematical vote-to-seat curvature, not governance quality.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].lsq}</b><span>Netherlands (PR)</span></div><div class="kpi good"><b>${rows[1].lsq}</b><span>Germany (MMP)</span></div><div class="kpi warn"><b>${rows[4].lsq}</b><span>India LS (FPTP)</span></div><div class="kpi bad"><b>${rows[5].lsq}</b><span>UK GE (FPTP)</span></div>`;
+const W=680,H=220,sx=scale(0,28,175,W-60),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=14+i*33;text(g,166,y+16,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:175,y:y+3,width:Math.max(3,sx(r.lsq)-175),height:18,rx:3,fill:r.system==='FPTP'?COL.terra:COL.teal},g);text(g,sx(r.lsq)+6,y+17,`${r.lsq.toFixed(1)}`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Election</th><th>System</th><th class="num">LSq Index</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td>${r.system}</td><td class="num">${r.lsq.toFixed(1)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

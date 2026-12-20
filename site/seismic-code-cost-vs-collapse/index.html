@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seismic Code Cost vs. Collapse Risk</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #255 · Life-Safety Codes · Derivative (JP/IN/US/CL)</div><h1>How much extra steel and cement makes an apartment earthquake-resilient?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Benefit-to-cost ratio (avoided 50-yr structural loss ÷ upgrade cost, excl. lives!)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Hazard-zone table</h3><a class="small" href="calculator.html">Slide upgrade % &amp; quake odds →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Seismic Code Trade-Off', brandSub: 'Extra Rebar % vs 50-Yr Risk', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { seismicRoi } from './js/model.js';
+const data = await (await fetch('./data/seismic.json')).json();
+const rows=data.zones.map(z=>seismicRoi(data,z));
+document.getElementById('thesis').innerHTML = `Even a <strong>+6.5% ductile upgrade</strong> adds only <strong>+${rows[3].flatPriceAddPct.toFixed(2)}% ($${Math.round(rows[3].extraUsd).toLocaleString()})</strong> to a $200k flat — returning <strong>${rows[3].bcr.toFixed(2)}×</strong> on avoided structural loss alone, before counting lives saved.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>+${rows[0].flatPriceAddPct.toFixed(2)}%</b><span>Zone II flat add</span></div><div class="kpi good"><b>+${rows[2].flatPriceAddPct.toFixed(2)}%</b><span>Zone IV flat add</span></div><div class="kpi good"><b>+${rows[3].flatPriceAddPct.toFixed(2)}%</b><span>Zone V flat add</span></div><div class="kpi good"><b>${rows[3].bcr.toFixed(2)}×</b><span>Zone V struct. BCR</span></div>`;
+const W=680,H=190,sx=scale(0,2.8,205,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(1),x2:sx(1),y1:10,y2:H-16,stroke:COL.indigo,'stroke-dasharray':'4,3','stroke-width':2},g);
+rows.forEach((r,i)=>{const y=16+i*40;text(g,196,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:205,y:y+3,width:Math.max(3,sx(r.bcr)-205),height:20,rx:3,fill:r.bcr>=1?COL.teal:COL.ochre},g);text(g,sx(r.bcr)+6,y+18,`${r.bcr.toFixed(2)}× (+${r.flatPriceAddPct.toFixed(2)}% flat)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Zone</th><th class="num">Build +</th><th class="num">Flat +</th><th class="num">50-yr Prob</th><th class="num">Struct. BCR</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">+${r.extra_build_pct}%</td><td class="num">+${r.flatPriceAddPct.toFixed(2)}%</td><td class="num">${r.prob50YrPct.toFixed(1)}%</td><td class="num">${r.bcr.toFixed(2)}×</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

@@ -1,0 +1,5 @@
+zone,extra_build_pct,flat_add_pct,prob_50yr_pct,bcr_structure
+low,1.5,0.68,1.0,0.60
+mod,3,1.35,3.9,1.18
+high,4.5,2.02,9.5,1.91
+vhigh,6.5,2.93,16.1,2.23

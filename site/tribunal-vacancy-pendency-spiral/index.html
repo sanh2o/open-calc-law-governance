@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tribunal Vacancy Pendency Spiral</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #253 · Judicial Capacity · Derivative (IN)</div><h1>How much backlog does leaving 25% of tribunal seats empty add every year?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Annual backlog change (+ grows forever, − clears queue)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Vacancy table</h3><a class="small" href="calculator.html">Slide bench vacancy % →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Tribunal Vacancy Spiral', brandSub: 'Empty Seats vs Backlog Growth', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { benchFlow } from './js/model.js';
+const data = await (await fetch('./data/vacancy.json')).json();
+const rows=data.vacancies_pct.map(v=>benchFlow(data,v));
+document.getElementById('thesis').innerHTML = `At <strong>0% vacancy</strong>, the bench clears 60k cases in <strong>${rows[0].yrsToClear.toFixed(1)} yrs</strong>. At <strong>25% vacancy</strong>, clearance stops (<strong>CCR ${rows[3].ccrPct.toFixed(1)}%</strong>) and backlog swells <strong>+${rows[3].netYr.toLocaleString()} cases/yr</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].yrsToClear.toFixed(1)} yrs</b><span>Clear @ 0% vac.</span></div><div class="kpi warn"><b>${rows[1].yrsToClear.toFixed(1)} yrs</b><span>Clear @ 10% vac.</span></div><div class="kpi bad"><b>+${rows[3].netYr.toLocaleString()}/yr</b><span>Grow @ 25% vac.</span></div><div class="kpi bad"><b>+${rows[4].netYr.toLocaleString()}/yr</b><span>Grow @ 35% vac.</span></div>`;
+const W=680,H=205,sx=scale(-10000,12000,130,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(0),x2:sx(0),y1:10,y2:H-16,stroke:COL.indigo,'stroke-dasharray':'4,3','stroke-width':2},g);
+rows.forEach((r,i)=>{const y=14+i*36,x0=Math.min(sx(0),sx(r.netYr)),w=Math.max(3,Math.abs(sx(r.netYr)-sx(0)));text(g,122,y+17,`${r.vacPct}% vacant`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:x0,y:y+3,width:w,height:20,rx:3,fill:r.netYr<0?COL.teal:COL.terra},g);text(g,sx(r.netYr)+(r.netYr<0?-6:6),y+18,`${r.netYr>=0?'+':''}${r.netYr.toLocaleString()}/yr`,{'text-anchor':r.netYr<0?'end':'start',class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Vacancy</th><th class="num">Disposals</th><th class="num">CCR %</th><th class="num">Net / yr</th><th class="num">Clearance</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.vacPct}%</td><td class="num">${r.disposalsYr.toLocaleString()}</td><td class="num">${r.ccrPct.toFixed(1)}%</td><td class="num">${r.netYr>=0?'+':''}${r.netYr.toLocaleString()}</td><td class="num">${Number.isFinite(r.yrsToClear)?r.yrsToClear.toFixed(1)+' yrs':'∞ (never)'}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

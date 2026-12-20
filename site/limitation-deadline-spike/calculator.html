@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Batch Filter Explorer · Deadline Spike Audit</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero" style="padding-bottom:0">
+      <div class="kicker">Interactive Court &amp; Batch Filter</div>
+      <h1>Test how bulk disposal days shape each court’s calendar</h1>
+      <p class="thesis">Switch courts and toggle bulk-batch filtering (≥50 orders on one court-day) to inspect monthly spikes, day-of-week distribution, and outcome shares.</p>
+    </section>
+
+    <div class="calc">
+      <aside class="card side">
+        <div class="ctl">
+          <label for="sel-court">Court scope</label>
+          <select id="sel-court">
+            <option value="ALL">All courts (BHC + ITAT + SC)</option>
+            <option value="BHC">Bombay High Court (BHC)</option>
+            <option value="ITAT">ITAT</option>
+            <option value="SC">Supreme Court (SC)</option>
+          </select>
+        </div>
+        <div class="ctl">
+          <label for="sel-batch">Bulk batch filter</label>
+          <select id="sel-batch">
+            <option value="raw">Include all days (raw)</option>
+            <option value="nobatch">Exclude ≥50 orders/day batches</option>
+          </select>
+          <div class="src">111 court-days had ≥50 orders issued together (9,897 orders total).</div>
+        </div>
+        <div class="ctl">
+          <label>Highlight spike cutoff <span class="v" id="lbl-cut"></span></label>
+          <input id="rng-cut" type="range" min="1.0" max="3.0" step="0.1" value="1.5">
+        </div>
+      </aside>
+
+      <section>
+        <div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div>
+        <div class="card panel" style="margin-bottom:16px">
+          <h3>Daily rate index by window (1.0× = uniform year)</h3>
+          <p class="sub">Compares March 25–31, other quarter-ends (Jun/Sep/Dec last 7 days), other month-ends (last 5 days), and normal days.</p>
+          <div id="chart-win"></div>
+        </div>
+        <div class="card panel">
+          <h3>Monthly share for selected court</h3>
+          <div id="chart-cm"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+
+  <script type="module">
+    import { COL, fmt, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+    import { spikeMetrics, courtWindows } from './js/model.js';
+
+    renderChrome({
+      brandMain: 'Deadline Spike Audit',
+      brandSub: '45,439 Dated Orders',
+      repo: 'https://github.com/sanh2o/open-calc-law-governance',
+      tabs: [
+        ['home', 'index.html', 'Overview'],
+        ['calc', 'calculator.html', 'Batch Filter'],
+        ['meth', 'methods.html', 'Methods & privacy'],
+      ],
+      active: 'calc',
+      footerHtml: '<span>Aggregate dates only · Zero identifying records</span><span><a href="methods.html">Methods &amp; limits</a></span>',
+    });
+
+    const data = await (await fetch('./data/deadlines.json')).json();
+    const selCourt = document.getElementById('sel-court');
+    const selBatch = document.getElementById('sel-batch');
+    const rngCut = document.getElementById('rng-cut');
+
+    const sp = new URLSearchParams(location.search);
+    if (sp.get('court')) selCourt.value = sp.get('court');
+    if (sp.get('batch')) selBatch.value = sp.get('batch');
+    if (sp.get('cut')) rngCut.value = sp.get('cut');
+
+    function render() {
+      const court = selCourt.value;
+      const excl = selBatch.value === 'nobatch';
+      const cut = +rngCut.value;
+      document.getElementById('lbl-cut').textContent = `${cut.toFixed(1)}×`;
+      history.replaceState(null, '', `?${new URLSearchParams({ court, batch: selBatch.value, cut: String(cut) })}`);
+
+      const m = spikeMetrics(courtWindows(data, court, excl));
+      const baseDaily = m.total / 365;
+      const winRows = [
+        ['Mar 25–31 (7d)', baseDaily ? m.marEndDailyRate / baseDaily : 0, m.marEnd],
+        ['Other quarter-end (21d)', baseDaily ? m.qEndDailyRate / baseDaily : 0, m.qEnd],
+        ['Other month-end (40d)', baseDaily ? m.mEndDailyRate / baseDaily : 0, m.mEnd],
+        ['Normal days (297d)', baseDaily ? m.normalDailyRate / baseDaily : 0, m.normal],
+      ];
+
+      document.getElementById('calc-kpis').innerHTML = `
+        <div class="kpi"><b>${fmt.n(m.total)}</b><span>Orders in selection</span></div>
+        <div class="kpi ${m.spikeRatio >= cut ? 'bad' : 'good'}"><b>${m.spikeRatio.toFixed(2)}×</b><span>Mar 25–31 rate index</span></div>
+        <div class="kpi warn"><b>${m.poissonZ.toFixed(1)}</b><span>Poisson z-score</span></div>
+        <div class="kpi"><b>${(m.marEndShare * 100).toFixed(2)}%</b><span>Mar 25–31 share (vs 1.92%)</span></div>
+      `;
+
+      const host = clear(document.getElementById('chart-win'));
+      const W = 580, H = 160, left = 180;
+      const mx = Math.max(cut * 1.2, ...winRows.map((r) => r[1])) * 1.15;
+      const sx = scale(0, mx, left, W - 70);
+      const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+      svg('line', { x1: sx(1), x2: sx(1), y1: 6, y2: H - 20, stroke: COL.slate, 'stroke-dasharray': '3,3' }, s);
+      svg('line', { x1: sx(cut), x2: sx(cut), y1: 6, y2: H - 20, stroke: COL.terra, 'stroke-dasharray': '4,2' }, s);
+      text(s, sx(cut), H - 6, `${cut.toFixed(1)}×`, { 'text-anchor': 'middle', class: 'lbl', fill: COL.terra });
+      winRows.forEach(([lbl, idx, cnt], i) => {
+        const y = 12 + i * 32;
+        text(s, left - 8, y + 16, lbl, { 'text-anchor': 'end', 'font-size': 11.5 });
+        const b = svg('rect', { x: left, y: y + 3, width: Math.max(2, sx(idx) - left), height: 20, rx: 3, fill: idx >= cut ? COL.terra : COL.teal }, s);
+        text(s, sx(idx) + 6, y + 17, `${idx.toFixed(2)}× (${fmt.n(cnt)})`, { class: 'lbl' });
+        hover(b, `<b>${lbl}</b><br>${fmt.n(cnt)} orders · ${idx.toFixed(2)}× uniform daily rate`);
+      });
+
+      const cmHost = clear(document.getElementById('chart-cm'));
+      const monthsArr = court === 'ALL'
+        ? data.months.map((mo) => (excl ? mo.n_nobatch : mo.n))
+        : (data.courts.find((c) => c.court === court) || data.courts[0]).months;
+      const mcMax = Math.max(...monthsArr) * 1.15;
+      const sxm = scale(0, 12, 42, W - 16);
+      const sym = scale(0, mcMax, 190, 16);
+      const sm = svg('svg', { viewBox: `0 0 ${W} 215`, class: 'chart' }, cmHost);
+      monthsArr.forEach((val, i) => {
+        const cx = sxm(i + 0.5);
+        const bw = 28;
+        const b = svg('rect', { x: cx - bw / 2, y: sym(val), width: bw, height: 190 - sym(val), rx: 3, fill: i === 2 ? COL.ochre : COL.indigo }, sm);
+        text(sm, cx, 206, data.months[i].name, { 'text-anchor': 'middle', class: 'lbl' });
+        hover(b, `<b>${data.months[i].name}</b><br>${fmt.n(val)} orders`);
+      });
+    }
+
+    [selCourt, selBatch, rngCut].forEach((el) => el.addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>

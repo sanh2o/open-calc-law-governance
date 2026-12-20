@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Efficiency-Gap District Math</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Wasted-Vote Lab</div><h1>Adjust seat share vs. statewide vote share</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Party A vote % <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="35" max="65" step="1" value="50"></div>
+<div class="ctl"><label>Party A seat % <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="20" max="80" step="2" value="64"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Efficiency gap vs. 8% benchmark</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Efficiency-Gap Math', brandSub: 'Wasted Votes in 2-Party Grids', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { efficiencyGap } from './js/model.js';
+const rv=document.getElementById('r-v'),rs=document.getElementById('r-s');
+function render(){const v=+rv.value,s=+rs.value,r=efficiencyGap(v,s);document.getElementById('l-v').textContent=`${v}%`;document.getElementById('l-s').textContent=`${s}%`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.flagged?'bad':'good'}"><b>${r.egPct>=0?'+':''}${r.egPct.toFixed(0)}%</b><span>Efficiency gap</span></div><div class="kpi"><b>${r.flagged?'≥8% flagged':'Within band'}</b><span>Rule of thumb</span></div><div class="kpi"><b>${v}%</b><span>Votes A</span></div><div class="kpi"><b>${s}%</b><span>Seats A</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(0,40,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+svg('line',{x1:sx(8),x2:sx(8),y1:10,y2:75,stroke:COL.terra,'stroke-dasharray':'4,3','stroke-width':2},g);
+text(g,122,48,'|EG| %',{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:32,width:Math.max(3,sx(Math.min(40,r.absEg))-130),height:24,rx:3,fill:r.flagged?COL.terra:COL.teal},g);text(g,sx(Math.min(40,r.absEg))+6,49,`${r.absEg.toFixed(0)}%`,{class:'lbl'});}
+[rv,rs].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

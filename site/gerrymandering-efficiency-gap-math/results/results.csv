@@ -1,0 +1,5 @@
+map,vote_a_pct,seat_a_pct,eg_pct,flagged_8pct
+prop,50,50,0.0,false
+fptp_nat,55,60,0.0,false
+skew_mod,50,70,20.0,true
+packed,48,70,24.0,true

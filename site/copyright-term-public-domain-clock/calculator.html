@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Copyright Term Public-Domain Clock</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Term-Extension Lab</div><h1>Pick a creation year &amp; jurisdiction</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Reference year (pub/death) <span class="v" id="l-y"></span></label><input id="r-y" type="range" min="1920" max="2020" step="5" value="1960"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Public-domain entry year by regime</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Public-Domain Clock', brandSub: 'How Extensions Moved the Horizon', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { pdYear } from './js/model.js';
+const data = await (await fetch('./data/copyright.json')).json();
+const ry=document.getElementById('r-y');
+function render(){const y=+ry.value,rows=data.regimes.map(r=>pdYear(r,y));document.getElementById('l-y').textContent=`${y}`;
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>${rows[0].enterYear}</b><span>1790 rule (28 y)</span></div><div class="kpi"><b>${rows[2].enterYear}</b><span>India (+60 y)</span></div><div class="kpi warn"><b>${rows[3].enterYear}</b><span>US/EU (+70 y)</span></div><div class="kpi bad"><b>${rows[4].enterYear}</b><span>Corporate (+95 y)</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=180,sx=scale(y,y+105,140,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+rows.forEach((r,i)=>{const yy=12+i*32;text(g,132,yy+16,r.id.toUpperCase(),{'text-anchor':'end','font-size':11.5});svg('rect',{x:140,y:yy+3,width:Math.max(3,sx(r.enterYear)-140),height:18,rx:3,fill:r.yrs>=70?COL.terra:COL.teal},g);text(g,sx(r.enterYear)+6,yy+17,`${r.enterYear}`,{class:'lbl'});});}
+ry.addEventListener('input',render);render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

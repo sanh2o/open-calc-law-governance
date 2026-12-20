@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · FPTP vs. PR Disproportionality (Gallagher)</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Gallagher Index Lab</div><h1>Adjust winner’s bonus &amp; compute LSq</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Party A vote share (%) <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="20" max="80" step="1" value="40"></div>
+<div class="ctl"><label>Party A seat share (%) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="10" max="90" step="1" value="58"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Vote share vs. seat share</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Gallagher LSq Index', brandSub: 'Votes vs Seats Across Systems', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { twoPartyLsq } from './js/model.js';
+const rv=document.getElementById('r-v'),rs=document.getElementById('r-s');
+function render(){const v=+rv.value,s=+rs.value,lsq=twoPartyLsq(v,s);document.getElementById('l-v').textContent=`${v}%`;document.getElementById('l-s').textContent=`${s}%`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${lsq>10?'bad':lsq>4?'warn':'good'}"><b>${lsq.toFixed(1)}</b><span>Gallagher LSq</span></div><div class="kpi"><b>${s-v>=0?'+':''}${s-v} pp</b><span>Seat bonus/drag</span></div><div class="kpi"><b>${v}%</b><span>Party A votes</span></div><div class="kpi"><b>${s}%</b><span>Party A seats</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,100,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Votes',v,COL.indigo],['Seats',s,COL.teal]].forEach(([l,val,c],i)=>{const y=20+i*44;text(g,122,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:y+4,width:Math.max(3,sx(val)-130),height:22,rx:3,fill:c},g);text(g,sx(val)+6,y+19,`${val}%`,{class:'lbl'});});}
+[rv,rs].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

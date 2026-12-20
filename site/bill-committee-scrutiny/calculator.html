@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Target Lab · Committee Scrutiny</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Benchmark Comparison</div><h1>Compare each Lok Sabha against a committee-referral norm</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Target referral norm (%) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="15" max="80" step="5" value="50"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Gap vs. target norm (pp)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { scrutinySummary } from './js/model.js';
+renderChrome({ brandMain: 'Committee Scrutiny', brandSub: '14th–17th Lok Sabha', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Target Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/bills.json')).json();
+const rt = document.getElementById('r-t');
+function render() {
+  const t = +rt.value;
+  document.getElementById('l-t').textContent = `${t}%`;
+  history.replaceState(null, '', `?${new URLSearchParams({ t: String(t) })}`);
+  const rows = scrutinySummary(data.terms).rows.map((r) => ({ ...r, gap: r.referred_pct - t }));
+  const pass = rows.filter((r) => r.gap >= 0).length;
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi"><b>${pass}/4</b><span>Terms meeting ≥${t}%</span></div><div class="kpi ${rows[3].gap>=0?'good':'bad'}"><b>${rows[3].gap>0?'+':''}${rows[3].gap} pp</b><span>17th LS vs. norm</span></div><div class="kpi good"><b>+${rows[1].gap} pp</b><span>15th LS vs. norm</span></div><div class="kpi"><b>${t}%</b><span>Selected norm</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 180, sx = scale(-65, 65, 145, W-40);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: sx(0), x2: sx(0), y1: 8, y2: H-10, stroke: '#555', 'stroke-width': 1 }, g);
+  rows.forEach((r, i) => { const y = 16 + i*38, x0 = sx(0), xv = sx(r.gap); text(g, 138, y+18, r.name.split(' (')[0], {'text-anchor':'end','font-size':11.5}); svg('rect',{x:Math.min(x0,xv),y:y+4,width:Math.max(3,Math.abs(xv-x0)),height:22,rx:3,fill:r.gap>=0?COL.sage:COL.terra},g); });
+}
+rt.addEventListener('input', render);
+render();
+</script></body></html>

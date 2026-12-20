@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Section-Letter Inflation · Income-tax Act 1961 → 2025</title>
+  <meta name="description" content="How India's 1961 Income-tax Act grew 604 lettered sections (66.1%) over 65 years, compared with the 2025 Act renumbering.">
+  <meta property="og:title" content="Section-Letter Inflation · Income-tax Act 1961 → 2025">
+  <meta property="og:image" content="og-card.png">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+    @media (max-width: 900px) { .split-grid { grid-template-columns: 1fr; } }
+    .section-card { margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Tier 3 Audit · #169 · Statutory Architecture</div>
+      <h1>How did the 1961 Act grow sections like 80CCD and 115ACA?</h1>
+      <p class="thesis">Two-thirds of India’s Income-tax Act, 1961 (<strong>604 of 914</strong> sections) are lettered insertions bolted between original numbers. The 2025 Act resets lettered sections back to <strong>1 of 537</strong>—yet keeps <strong>90%</strong> of the sub-units.</p>
+    </section>
+
+    <div class="kpis" id="hero-kpis"></div>
+
+    <div class="split-grid">
+      <div class="card panel">
+        <h3>Letter-depth anatomy (1961 Act vs. 2025 reset)</h3>
+        <p class="sub">Share of sections by trailing letter count: base numeric (0), single-letter (A), double (AA), triple (CCD), and 4+ letters.</p>
+        <div id="chart-depth"></div>
+      </div>
+      <div class="card panel">
+        <h3>Top 10 bloated base-section families (1961 Act)</h3>
+        <p class="sub">Section 115 alone spawned 107 lettered children; §80 spawned 66. Together the top 5 families hold 45% of all lettered sections.</p>
+        <div id="chart-clusters"></div>
+      </div>
+    </div>
+
+    <div class="callout teal" id="hero-callout"></div>
+
+    <div class="card panel section-card">
+      <div class="sec-h">
+        <h3 style="margin:0">Chapters most crowded by lettered insertions (1961 Act)</h3>
+        <a class="small" href="calculator.html">Open 2025 refill-clock simulator →</a>
+      </div>
+      <div class="tbl" style="max-height:460px;overflow-y:auto">
+        <table id="tbl-chapters"></table>
+      </div>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+
+  <script type="module">
+    import { COL, fmt, svg, text, scale, hover, renderChrome } from './js/kit.js';
+    import { actSummary, depthBreakdown, chapterInflation, projectRefill } from './js/model.js';
+
+    renderChrome({
+      brandMain: 'Section-Letter Inflation',
+      brandSub: 'ITA 1961 → 2025',
+      repo: 'https://github.com/sanh2o/open-calc-law-governance',
+      tabs: [
+        ['home', 'index.html', 'Overview'],
+        ['calc', 'calculator.html', 'Refill Clock'],
+        ['meth', 'methods.html', 'Methods & limits'],
+      ],
+      active: 'home',
+      footerHtml: '<span>Source: Income-tax Act, 1961 &amp; 2025 statutory structure (Setu)</span><span><a href="methods.html">Methods &amp; limits</a> · MIT</span>',
+    });
+
+    const data = await (await fetch('./data/sections.json')).json();
+    const sum = actSummary(data);
+    const depths = depthBreakdown(data);
+    const chaps = chapterInflation(data.chapters);
+    const refill = projectRefill({
+      startSections: sum.a25.total_sections,
+      startLettered: sum.a25.lettered,
+      annualInsertions: sum.annualRate61,
+      horizonYears: 65,
+      targetLetteredShare: 0.5,
+    });
+
+    document.getElementById('hero-kpis').innerHTML = `
+      <div class="kpi bad"><b>${fmt.n(sum.a61.lettered)} / ${fmt.n(sum.a61.total_sections)}</b><span>Lettered sections in 1961 Act (${(sum.a61.lettered_share * 100).toFixed(1)}%)</span></div>
+      <div class="kpi good"><b>${fmt.n(sum.a25.lettered)} / ${fmt.n(sum.a25.total_sections)}</b><span>Lettered sections in 2025 Act (${(sum.a25.lettered_share * 100).toFixed(2)}%)</span></div>
+      <div class="kpi warn"><b>−${(sum.pctReductionSections * 100).toFixed(1)}% vs −${(sum.pctReductionUnits * 100).toFixed(1)}%</b><span>Section drop vs. actual sub-unit drop</span></div>
+      <div class="kpi"><b>${refill.exact914.toFixed(0)} yrs</b><span>Until 2025 hits 914 sections at 9.3/yr</span></div>
+    `;
+
+    document.getElementById('hero-callout').innerHTML =
+      `<b>The renumbering paradox:</b> Cutting the headline count from <b>${sum.a61.total_sections}</b> to <b>${sum.a25.total_sections}</b> sections removes <b>41.2%</b> of section numbers, but sub-units only fall from <b>${fmt.n(sum.a61.total_units)}</b> to <b>${fmt.n(sum.a25.total_units)}</b> (<b>−10.2%</b>). Average density actually rises from <b>${sum.unitsPerSection61.toFixed(2)}</b> to <b>${sum.unitsPerSection25.toFixed(2)}</b> sub-units per section.`;
+
+    // Depth bar chart
+    const dh = document.getElementById('chart-depth');
+    const cols = [COL.teal, COL.indigo, COL.ochre, COL.terra, COL.slate];
+    const W = 500, rowH = 38, left = 168;
+    const rows = [
+      ...depths.map((d, i) => [d.label, d.count, cols[i], `<b>${d.label}</b><br>${d.count} sections (${(d.share * 100).toFixed(1)}%)`]),
+      ['2025 Act: plain numeric', sum.a25.base_numeric, COL.sage, `<b>2025 Act base numeric</b><br>${sum.a25.base_numeric} sections (${((1 - sum.a25.lettered_share) * 100).toFixed(2)}%)`],
+      ['2025 Act: lettered', sum.a25.lettered, COL.terra, `<b>2025 Act lettered</b><br>${sum.a25.lettered} section`],
+    ];
+    const mx = Math.max(...rows.map((r) => r[1])) * 1.18;
+    const sx = scale(0, mx, left, W - 40);
+    const sd = svg('svg', { viewBox: `0 0 ${W} ${rows.length * rowH + 22}`, class: 'chart' }, dh);
+    rows.forEach(([lbl, val, col, tipHtml], i) => {
+      const y = 8 + i * rowH + (i >= 5 ? 10 : 0);
+      if (i === 5) svg('line', { x1: 8, x2: W - 8, y1: y - 7, y2: y - 7, stroke: COL.line, 'stroke-dasharray': '3,3' }, sd);
+      text(sd, left - 8, y + 18, lbl, { 'text-anchor': 'end', 'font-size': 11.5 });
+      const b = svg('rect', { x: left, y: y + 4, width: Math.max(3, sx(val) - left), height: 22, rx: 3, fill: col }, sd);
+      text(sd, sx(val) + 6, y + 19, String(val), { class: 'lbl' });
+      hover(b, tipHtml);
+    });
+
+    // Top 10 clusters
+    const ch = document.getElementById('chart-clusters');
+    const top10 = data.top_clusters.slice(0, 10);
+    const mxC = top10[0].count * 1.2;
+    const sxC = scale(0, mxC, 96, W - 56);
+    const sc = svg('svg', { viewBox: `0 0 ${W} ${top10.length * 30 + 14}`, class: 'chart' }, ch);
+    top10.forEach((cl, i) => {
+      const y = 6 + i * 30;
+      text(sc, 88, y + 17, `§${cl.base} (${cl.chapter})`, { 'text-anchor': 'end', 'font-size': 11.5 });
+      const col = cl.max_depth >= 4 ? COL.terra : cl.max_depth === 3 ? COL.ochre : COL.indigo;
+      const b = svg('rect', { x: 96, y: y + 4, width: Math.max(3, sxC(cl.count) - 96), height: 20, rx: 3, fill: col }, sc);
+      text(sc, sxC(cl.count) + 6, y + 18, `${cl.count} (max d${cl.max_depth})`, { class: 'lbl' });
+      hover(b, `<b>§${cl.base} · Chapter ${cl.chapter}</b><br>${cl.count} lettered children, ${cl.units} sub-units<br>Examples: ${cl.examples.join(', ')}`);
+    });
+
+    // Chapters table
+    const tbl = document.getElementById('tbl-chapters');
+    tbl.innerHTML = `<thead><tr><th>Chapter</th><th>Title</th><th class="num">Total</th><th class="num">Base</th><th class="num">Lettered</th><th class="num">Share</th><th class="num">Depth 3+</th><th class="num">Sub-units</th></tr></thead><tbody>` +
+      chaps.map((c) => `<tr><td><b>${c.chapter}</b></td><td>${c.title || '—'}</td><td class="num">${c.total}</td><td class="num">${c.base}</td><td class="num">${c.lettered}</td><td class="num">${(c.letteredShare * 100).toFixed(0)}%</td><td class="num">${c.d3 + c.d4p}</td><td class="num">${c.units}</td></tr>`).join('') +
+      `</tbody>`;
+  </script>
+</body>
+</html>

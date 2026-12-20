@@ -1,0 +1,512 @@
+{
+  "schema": "open-calc-theme-v1",
+  "repo": "sanh2o/open-calc-law-governance",
+  "theme": "Law, tax & governance",
+  "title": "Law, Tax & Governance Studies (20)",
+  "count": 20,
+  "studies": [
+    {
+      "num": 165,
+      "slug": "limitation-deadline-spike",
+      "chunk": 1,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "Tax Order Deadline Spike Audit",
+      "question": "Do tax orders pile up just before the 31 March deadline?",
+      "hook": "915 of 979 Mar-29 orders fell on one day",
+      "key_stat": "45,439 orders: raw 29 Mar = 979 (7.9×), but 915 fell on BHC 2022-03-29; ex-batches Mar < Aug",
+      "blurb": "Strictly aggregate decision-date histograms across BHC, ITAT & SC (1950–2026) with zero case text, names, or PANs.",
+      "parent": "TeraBharatContradictions",
+      "places": [
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Batch Filter",
+        "Methods"
+      ]
+    },
+    {
+      "num": 166,
+      "slug": "gst-rate-flipflop",
+      "chunk": 7,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "GST Rate Flip-Flop Audit",
+      "question": "Which items changed GST rate most often since 2017?",
+      "hook": "Across 7 prominent everyday categories (2017–2025), slab rates recorded 13 revisions with swings",
+      "key_stat": "Across 7 prominent everyday categories (2017–2025), slab rates recorded 13 revisions with swings up to 16 percentage points (cinema tickets 28%→12%→18%; restaurants 12/18%→5% w/o ITC; EV chargers 18%→5%).",
+      "blurb": "Parse rate notifications → change history per HSN · Sources: CBIC notifications.",
+      "parent": "KarKaaran",
+      "places": [
+        "IN"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 167,
+      "slug": "court-pendency-clock",
+      "chunk": 7,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "Court Pendency Clock",
+      "question": "At today's disposal rate, when would each court clear its backlog?",
+      "hook": "When annual Case Clearance Rate (CCR) sits below 100%, the clearance clock is literally ∞ (never",
+      "key_stat": "When annual Case Clearance Rate (CCR) sits below 100%, the clearance clock is literally ∞ (never clears) — even small gaps (96.4% at district level) grow the backlog every year. Lifting district disposal by +10% flips CCR to 106%, setting a 34.1-year clearance clock.",
+      "blurb": "Pending ÷ (disposed − filed) per court · Sources: NJDG / e-Courts dashboards.",
+      "parent": "KarKaaran",
+      "places": [
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 168,
+      "slug": "rti-response-reality",
+      "chunk": 7,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "RTI Response & Penalty Reality",
+      "question": "How often do RTI replies arrive within 30 days?",
+      "hook": "Out of 1",
+      "key_stat": "Out of 1.65M central RTI requests, ~77.5k (4.7%) are formally rejected and 32k reach CIC second appeals. At an illustrative 18% procedural violation rate (~5,760 cases), ~180 penalties represent just 3.13% enforcement.",
+      "blurb": "CIC annual report statistics; penalties per violation · Sources: CIC annual reports.",
+      "parent": "s4w",
+      "places": [
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 169,
+      "slug": "section-letter-inflation",
+      "chunk": 1,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "Section-Letter Inflation (ITA 1961→2025)",
+      "question": "How did the 1961 Act grow sections like 80CCD(1B)?",
+      "hook": "604 of 914 sections are lettered insertions",
+      "key_stat": "1961 Act: 604/914 lettered (66.1%) · 2025 Act: 1/537 lettered, but keeps 90% of sub-units",
+      "blurb": "Counts plain-numeric vs depth 1–4+ lettered sections across the 1961 and 2025 Income-tax Acts with a refill clock simulator.",
+      "parent": "Setu",
+      "places": [
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Refill Clock",
+        "Methods"
+      ]
+    },
+    {
+      "num": 170,
+      "slug": "itr-form-bloat",
+      "chunk": 7,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "ITR Form Bloat Audit",
+      "question": "How long have income-tax return forms become?",
+      "hook": "Every individual Income-Tax Return form at least doubled in PDF page count (avg 2",
+      "key_stat": "Every individual Income-Tax Return form at least doubled in PDF page count (avg 2.37×), with ITR-2 growing 10 → 28 pages (2.8×) and ITR-3 reaching 48 pages / 36 schedules.",
+      "blurb": "Fields and instruction pages per form per year · Sources: Income Tax Department form archives.",
+      "parent": "Setu",
+      "places": [
+        "IN"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 171,
+      "slug": "bill-committee-scrutiny",
+      "chunk": 7,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "Bill Committee Scrutiny",
+      "question": "What share of bills now skip committee scrutiny?",
+      "hook": "Bills referred to committees fell 55 percentage points from the 15th Lok Sabha peak (71% referre",
+      "key_stat": "Bills referred to committees fell 55 percentage points from the 15th Lok Sabha peak (71% referred) to the 17th Lok Sabha (16% referred — 84% skipped).",
+      "blurb": "Bills referred ÷ bills passed, by Lok Sabha · Sources: PRS Legislative data.",
+      "parent": "s4w",
+      "places": [
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 172,
+      "slug": "municipal-capex-utilisation",
+      "chunk": 7,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "Municipal Capex Utilization",
+      "question": "How much of a city's capital budget is actually spent?",
+      "hook": "Headline budgets overstate real infrastructure delivery: Mumbai (58%), Pune (56%), and Bengaluru",
+      "key_stat": "Headline budgets overstate real infrastructure delivery: Mumbai (58%), Pune (56%), and Bengaluru (51%) leave 42%–49% of annual capex unspent — and even Toronto leaves ~28% unspent.",
+      "blurb": "Budgeted vs actual capex, BMC vs Pune vs Toronto · Sources: Municipal budget books.",
+      "parent": "s4w",
+      "places": [
+        "IN-MH",
+        "CA-ON"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 173,
+      "slug": "deposit-forfeit-rate",
+      "chunk": 8,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "Election Deposit Forfeiture Rate",
+      "question": "How many election candidates lose their deposit?",
+      "hook": "Candidates failing the one-sixth (16",
+      "key_stat": "Candidates failing the one-sixth (16.67%) valid-vote threshold jumped from 39.8% (1951) to a 1996 peak of 90.9%, settling at 85.9% in 2024 (7,180 / 8,360 candidates).",
+      "blurb": "Candidates below one-sixth of the vote ÷ total candidates, per election · Sources: ECI statistical reports.",
+      "parent": "s4w",
+      "places": [
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 174,
+      "slug": "gazette-velocity",
+      "chunk": 8,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "e-Gazette Velocity Audit",
+      "question": "How many rules does India's e-Gazette publish per day?",
+      "hook": "Across 6 illustrative ministry clusters (5,850 notifications/yr), the central gazette publishes",
+      "key_stat": "Across 6 illustrative ministry clusters (5,850 notifications/yr), the central gazette publishes 23.4 rules/working day (2.92/working hour — roughly one notification every 20.5 minutes).",
+      "blurb": "Notifications per day by ministry over time · Sources: e-Gazette (via the TeraBharatCrawl approach).",
+      "parent": "TeraBharatCrawl",
+      "places": [
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 251,
+      "slug": "us-eu-statute-word-inflation",
+      "chunk": 16,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "US, EU, UK &amp; India Statute Inflation",
+      "question": "Which democracy's rulebook grows fastest per decade?",
+      "hook": "Every major democracy’s statutory rulebook expands continuously: UK (2",
+      "key_stat": "Every major democracy’s statutory rulebook expands continuously: UK (2.8×, +23%/dec), India IT Act (2.8×), US CFR (3.5×, doubling every 31 yrs), and EU (6.2×, doubling every 15 yrs).",
+      "blurb": "[Derivative] Word/page growth curves of US CFR, EU EUR-Lex regs, UK Acts & India's IT Act (normalized per year) · Sources: Published CFR page counts, UK Legislation stats, Setu.",
+      "parent": "Setu",
+      "places": [
+        "US",
+        "EU",
+        "GB",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 252,
+      "slug": "gst-invoice-matching-float-cost",
+      "chunk": 16,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "GST Input-Credit Float Cost",
+      "question": "How much working capital gets trapped by delayed GST input-tax credits?",
+      "hook": "For an SME with ₹10 cr/yr taxable inputs @ 18% GST (₹180 L/yr tax flow) borrowing at 12%, a 60-d",
+      "key_stat": "For an SME with ₹10 cr/yr taxable inputs @ 18% GST (₹180 L/yr tax flow) borrowing at 12%, a 60-day ITC reconciliation delay traps ₹29.6 L of cash (₹3.55 L/yr invisible interest); a 120-day hold traps ₹59.2 L (₹7.10 L/yr, +0.71% hidden cost on inputs).",
+      "blurb": "[Derivative] SME invoice value × 18% GST × reconciliation delay days × SME borrowing rate (10–14%) · Sources: RBI SME credit rates, GSTN published filing timelines.",
+      "parent": "KarKaaran",
+      "places": [
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 253,
+      "slug": "tribunal-vacancy-pendency-spiral",
+      "chunk": 16,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "Tribunal Vacancy Pendency Spiral",
+      "question": "How much backlog does leaving 25% of tribunal seats empty add every year?",
+      "hook": "At 100% staffed (0% vacancy), this bench clears 60,000 pending cases in 7",
+      "key_stat": "At 100% staffed (0% vacancy), this bench clears 60,000 pending cases in 7.5 years (CCR 118%). Just 10% vacancy stretches clearance to 21.4 years — and 25% vacancy flips CCR to 88.6%, adding +5,000 cases/year indefinitely.",
+      "blurb": "[Derivative] Annual disposals per judge × (1 − vacancy) vs filings/yr → backlog acceleration & catch-up years · Sources: Published NJDG/tribunal sanctioned vs working strength.",
+      "parent": "KarKaaran",
+      "places": [
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 254,
+      "slug": "stamp-duty-lock-in-mobility-tax",
+      "chunk": 16,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "Stamp-Duty Mobility Lock-In Tax",
+      "question": "How much commuting cost does a 7% stamp duty lock a household into?",
+      "hook": "On a $450k home move saving $3,600/yr in commute costs, a 1",
+      "key_stat": "On a $450k home move saving $3,600/yr in commute costs, a 1.5% transfer tax ($6,750) pays back in 1.9 years. At 7% stamp + registration ($31,500), moving doesn’t break even for 8.75 years — freezing households in ill-located homes.",
+      "blurb": "[Derivative] One-time transaction tax ÷ annual commute-saving from moving closer → years before moving breaks even · Sources: Published stamp-duty/land-transfer schedules (IN, GB, CA, AU).",
+      "parent": "MahaRealtyCrawl",
+      "places": [
+        "IN",
+        "GB",
+        "CA",
+        "AU"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 255,
+      "slug": "seismic-code-cost-vs-collapse",
+      "chunk": 16,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "Seismic Code Cost vs. Collapse Risk",
+      "question": "How much extra steel and cement makes an apartment earthquake-resilient?",
+      "hook": "Because land accounts for ~55% of flat prices, even a +6",
+      "key_stat": "Because land accounts for ~55% of flat prices, even a +6.5% ductile structural steel/concrete upgrade (Zone V / Japan) adds only +2.93% ($5,850) to a $200k flat — returning 2.23× its cost in avoided structural loss alone, before counting human lives saved.",
+      "blurb": "[Derivative] Added rebar/concrete % (2–6% build cost) ÷ collapse-risk × replacement/life cost over 50 yrs · Sources: Seismic zone specs (IS 1893, ASCE 7, Japan BSL).",
+      "parent": "ExecutableStandards",
+      "places": [
+        "JP",
+        "IN",
+        "US",
+        "CL"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 256,
+      "slug": "fptp-vs-pr-seat-distortion-index",
+      "chunk": 16,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "FPTP vs. PR Disproportionality (Gallagher)",
+      "question": "How much do election systems bend vote shares into seat shares?",
+      "hook": "Measured by the textbook Gallagher LSq index (0 = exact proportionality), PR/MMP systems sit at",
+      "key_stat": "Measured by the textbook Gallagher LSq index (0 = exact proportionality), PR/MMP systems sit at 1.3 (NL), 3.5 (DE), and 4.2 (NZ), while FPTP systems sit at 11.4 (CA), 14.8 (IN), and 23.7 (UK). Purely descriptive math — no claim about which system is better.",
+      "blurb": "[Original] Gallagher least-squares disproportionality index ($LSq$) across IN, GB, CA, DE, NZ historical elections · Sources: Official ECI, UK Parliament, Elections Canada, Bundestag.",
+      "parent": "s4w",
+      "places": [
+        "IN",
+        "GB",
+        "CA",
+        "DE",
+        "NZ"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 257,
+      "slug": "gerrymandering-efficiency-gap-math",
+      "chunk": 16,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "Efficiency-Gap District Math",
+      "question": "How does the \"efficiency gap\" spot a biased district map using only vote totals?",
+      "hook": "The Stephanopoulos–McGhee efficiency gap collapses to EG = (S − 50) − 2·(V − 50) for equal-popul",
+      "key_stat": "The Stephanopoulos–McGhee efficiency gap collapses to EG = (S − 50) − 2·(V − 50) for equal-population districts: 55% votes winning 60% seats gives 0% EG, whereas 50% votes winning 70% seats gives +20% EG and 48% winning 70% gives +24% EG — pure wasted-vote arithmetic on synthetic maps.",
+      "blurb": "[Original] Wasted-vote share difference $(W_A - W_B)/V$ on synthetic vs real 2-party grids + packing/cracking sim · Sources: Published US/global district vote-table benchmarks.",
+      "parent": "s4w",
+      "places": [
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 258,
+      "slug": "copyright-term-public-domain-clock",
+      "chunk": 16,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "Copyright Term Public-Domain Clock",
+      "question": "How many works enter the public domain each year—and how far did extensions push them?",
+      "hook": "For a 1950 reference year, US 1790 rules (28 yrs max) opened the public domain in 1979",
+      "key_stat": "For a 1950 reference year, US 1790 rules (28 yrs max) opened the public domain in 1979. Extensions pushed India (Life+60) to 2011, US/EU/UK/CA (Life+70) to 2021 (+42 yrs), and US corporate works (95 yrs) to 2046 (+67 yrs).",
+      "blurb": "[Original] Life+50/60/70/95 yr timeline showing cumulative locked-up decades under US, EU, IN, Berne rules · Sources: Statutory copyright tables.",
+      "parent": "s4w",
+      "places": [
+        "US",
+        "EU",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 259,
+      "slug": "land-title-fragmentation-clock",
+      "chunk": 16,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "Farm Land Fragmentation Clock",
+      "question": "How many generations until a family farm splits below viable tractor size?",
+      "hook": "Exponential equal-split inheritance turns a 10 ha (25-acre) family farm into sub-1 ha micro-plot",
+      "key_stat": "Exponential equal-split inheritance turns a 10 ha (25-acre) family farm into sub-1 ha micro-plots in 3.3 generations (~90 yrs) with 2 heirs, 2.1 generations (~57 yrs) with 3 heirs (0.37 ha by gen 3), and just 1.7 generations with 4 heirs.",
+      "blurb": "[Original] Equal-split inheritance ($A_0 / k^g$) across $k=2,3$ heirs vs minimum economic farm plot (ha) · Sources: Agricultural census average holding sizes (IN, BD, KE, NG).",
+      "parent": "MahaRealtyCrawl",
+      "places": [
+        "IN",
+        "BD",
+        "KE",
+        "NG"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 260,
+      "slug": "patent-claim-length-inflation",
+      "chunk": 16,
+      "section": "F",
+      "section_name": "Law, tax & governance",
+      "title": "Patent Claim Length Inflation",
+      "question": "Are patents getting longer and narrower over time?",
+      "hook": "Between 1975 and 2025, words per independent claim grew 2",
+      "key_stat": "Between 1975 and 2025, words per independent claim grew 2.87× (78 → 224 words) while claims per patent doubled 2.08× (9.5 → 19.8) — multiplying total claim text 6.0× even as average patent pendency rose +8 months.",
+      "blurb": "[Original] Claims per patent, avg independent-claim words & examination months across decades · Sources: USPTO/EPO published annual statistical abstracts.",
+      "parent": "ScienceLedger",
+      "places": [
+        "US",
+        "EU",
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cadence Lab · e-Gazette Velocity</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Cadence Calculator</div><h1>Test working-day and shift-hour assumptions</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Working days / yr <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="180" max="365" step="5" value="250"></div>
+<div class="ctl"><label>Working hours / day <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="6" max="12" step="1" value="8"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Notifications per working day</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { velocityStats } from './js/model.js';
+renderChrome({ brandMain: 'e-Gazette Velocity', brandSub: 'Rules per working hour', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Cadence Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/gazette.json')).json();
+const rd = document.getElementById('r-d'), rh = document.getElementById('r-h');
+function render() {
+  const wd = +rd.value, wh = +rh.value;
+  document.getElementById('l-d').textContent = `${wd} d`; document.getElementById('l-h').textContent = `${wh} h`;
+  history.replaceState(null, '', `?${new URLSearchParams({ wd: String(wd), wh: String(wh) })}`);
+  const s = velocityStats(data, { workDays: wd, workHrs: wh });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi warn"><b>${s.perWorkDay.toFixed(1)}</b><span>Per work day</span></div><div class="kpi bad"><b>${s.perWorkHr.toFixed(2)}</b><span>Per work hour</span></div><div class="kpi"><b>${s.minsBetween.toFixed(1)} min</b><span>Between notes</span></div><div class="kpi"><b>${s.totalYr.toLocaleString()}</b><span>Annual total</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 210, sx = scale(0, Math.max(8, s.rows[0].perWorkDay)*1.15, 195, W-50);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  s.rows.forEach((r, i) => { const y = 12 + i*32; text(g, 188, y+16, r.name.split(' (')[0], {'text-anchor':'end','font-size':11}); svg('rect',{x:195,y:y+3,width:sx(r.perWorkDay)-195,height:19,rx:3,fill:i===0?COL.terra:COL.indigo},g); text(g, sx(r.perWorkDay)+5, y+16, `${r.perWorkDay.toFixed(1)}`, {class:'lbl'}); });
+}
+[rd, rh].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

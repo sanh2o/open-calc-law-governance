@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>US, EU, UK &amp; India Statute Inflation</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #251 · Law Growth · Derivative (US/EU/GB/IN)</div><h1>Which democracy’s rulebook grows fastest per decade?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Compounded growth rate per decade (%)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Corpus comparison</h3><a class="small" href="calculator.html">Project forward decades →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Statute Word Inflation', brandSub: 'Pages Added per Decade', repo: 'https://github.com/sanh2o/open-calc-law-governance', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { growthStats } from './js/model.js';
+const data = await (await fetch('./data/statutes.json')).json();
+const rows=data.corpora.map(c=>growthStats(c));
+document.getElementById('thesis').innerHTML = `Every rulebook compounds steadily: <strong>UK +${rows[0].perDecadePct.toFixed(0)}%/dec</strong>, <strong>US CFR +${rows[1].perDecadePct.toFixed(0)}%/dec</strong>, <strong>India IT Act +${rows[2].perDecadePct.toFixed(0)}%/dec</strong>, and <strong>EU +${rows[3].perDecadePct.toFixed(0)}%/dec</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>${rows[0].multiple.toFixed(1)}×</b><span>UK Public Acts</span></div><div class="kpi warn"><b>${rows[1].multiple.toFixed(1)}×</b><span>US CFR (55 yrs)</span></div><div class="kpi"><b>${rows[2].multiple.toFixed(1)}×</b><span>India IT Act</span></div><div class="kpi bad"><b>${rows[3].multiple.toFixed(1)}×</b><span>EU Acquis (40 yrs)</span></div>`;
+const W=680,H=190,sx=scale(0,70,210,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*40;text(g,202,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:210,y:y+3,width:Math.max(3,sx(r.perDecadePct)-210),height:20,rx:3,fill:r.perDecadePct>40?COL.terra:COL.indigo},g);text(g,sx(r.perDecadePct)+6,y+18,`+${r.perDecadePct.toFixed(0)}%/dec (${r.doublingYrs.toFixed(0)} yr dbl)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Corpus</th><th class="num">Total Mult.</th><th class="num">CAGR</th><th class="num">Doubling</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.multiple.toFixed(2)}×</td><td class="num">${r.cagrPct.toFixed(2)}%/yr</td><td class="num">${r.doublingYrs.toFixed(1)} yrs</td></tr>`).join('')+`</tbody>`;
+</script></body></html>
