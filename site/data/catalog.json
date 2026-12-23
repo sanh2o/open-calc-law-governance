@@ -134,8 +134,8 @@
       "title": "ITR Form Bloat Audit",
       "question": "How long have income-tax return forms become?",
       "hook": "Every individual Income-Tax Return form at least doubled in PDF page count (avg 2",
-      "key_stat": "Every individual Income-Tax Return form at least doubled in PDF page count (avg 2.37×), with ITR-2 growing 10 → 28 pages (2.8×) and ITR-3 reaching 48 pages / 36 schedules.",
-      "blurb": "Fields and instruction pages per form per year · Sources: Income Tax Department form archives.",
+      "key_stat": "Illustrative estimate, not measured: compares form lengths using rough numbers entered by hand, not counted from the official forms.",
+      "blurb": "Rough hand-entered estimates of form length. Names no source; to be replaced by counts from the official forms.",
       "parent": "Setu",
       "places": [
         "IN"
