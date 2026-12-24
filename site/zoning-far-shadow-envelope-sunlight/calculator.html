@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · High-Rise Winter-Shadow Tax by Latitude</title>
+<meta name="description" content="Dial tower height (m) and city latitude (°N)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #470 · Outrageous legal, electoral, civic &amp; bureaucracy math</div>
+  <h1>Dial tower height (m) and city latitude (°N)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Building height (m) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="20" max="300" step="10" value="100"></div>
+<div class="ctl"><label>Latitude (°N) <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="0" max="60" step="1" value="43"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Dec 21 noon shadow length (m) across latitude (0 → 60°N)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { winterNoonAltDeg, shadowLengthM } from './js/model.js';
+renderChrome({"brandMain": "H / tan(α)", "brandSub": "Solar-Envelope Zoning Audit", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rh = document.getElementById('r-h'), rl = document.getElementById('r-l');
+function render() {
+  const h = +rh.value, lat = +rl.value;
+  const alt = winterNoonAltDeg(lat), sh = shadowLengthM(h, lat);
+  document.getElementById('l-h').textContent = `${h} m`;
+  document.getElementById('l-l').textContent = `${lat}°N`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${fmt.n(sh, 0)} m</b><span>Midday shadow</span></div><div class="kpi"><b>${fmt.n(alt, 1)}°</b><span>Sun elevation</span></div><div class="kpi"><b>${fmt.n(sh / h, 2)}×</b><span>Shadow / height</span></div><div class="kpi"><b>${lat > 40 ? 'Step-back!' : 'Shade OK'}</b><span>Zoning hint</span></div>`;
+  document.getElementById('cc-note').textContent = `Morning and evening shadows extend even farther east and west!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 195, maxS = Math.min(2000, shadowLengthM(h, 60) * 1.05);
+  const sx = scale(0, 60, 48, W - 24), sy = scale(0, maxS, 160, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let x = 0; x <= 60; x += 2) pts.push(`${x === 0 ? 'M' : 'L'}${sx(x)},${sy(Math.min(maxS, shadowLengthM(h, x)))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(lat), cy: sy(Math.min(maxS, sh)), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+  [0, 20, 40, 60].forEach(x => text(g, sx(x), 180, `${x}°N`, { 'text-anchor': 'middle', 'font-size': 9.5 }));
+}
+[rh, rl].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

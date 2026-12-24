@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Ranked-Choice Voting Backfire Paradox</title>
+<meta name="description" content="Slide δ voters from B&gt;C&gt;A to A&gt;B&gt;C and watch the winner flip!">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #462 · Outrageous legal, electoral, civic &amp; bureaucracy math</div>
+  <h1>Slide δ voters from B&gt;C&gt;A to A&gt;B&gt;C and watch the winner flip!</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Voters switched B → A (δ) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0" max="4" step="1" value="2"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Round 1 votes (A, B, C) &amp; final elimination winner</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { runIrv } from './js/model.js';
+renderChrome({"brandMain": "IRV Flip!", "brandSub": "Non-Monotonicity Simulator", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd = document.getElementById('r-d');
+function render() {
+  const d = +rd.value, r = runIrv(d, data.base_abc, data.base_bca, data.base_cab);
+  document.getElementById('l-d').textContent = `δ = ${d}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${r.winner === 'A' ? 'good' : 'bad'}"><b>${r.winner} WINS</b><span>Final IRV victor</span></div><div class="kpi"><b>${r.elim}</b><span>Eliminated first</span></div><div class="kpi"><b>${r.a1}</b><span>A Round-1 votes</span></div><div class="kpi warn"><b>${r.finalA}–${r.winner === 'A' ? r.finalB || r.finalC : r.finalC}</b><span>Final tally</span></div>`;
+  document.getElementById('cc-note').textContent = r.winner === 'C' ? 'PARADOX TRIGGERED! Helping A knocked out B and handed C the crown!' : 'Normal result: try δ = 2 to trigger the non-monotonicity flip!';
+  const host = clear(document.getElementById('cc')), W = 560, H = 195, comps = [['A (R1)', r.a1, COL.sage], ['B (R1)', r.b1, COL.ochre], ['C (R1)', r.c1, COL.terra]];
+  const sx = scale(0, 12, 95, W - 55);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  comps.forEach(([nm, v, col], i) => { const y = 26 + i * 48; text(g, 87, y + 18, nm, { 'text-anchor': 'end', 'font-size': 10.5 }); svg('rect', { x: 95, y: y + 2, width: Math.max(4, sx(v) - 95), height: 28, rx: 3, fill: col }, g); text(g, sx(v) + 6, y + 20, `${v} votes`, { class: 'lbl' }); });
+}
+rd.addEventListener('input', render); rd.addEventListener('change', render); render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

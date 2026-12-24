@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "sanh2o/open-calc-law-governance",
   "theme": "Law, tax & governance",
-  "title": "Law, Tax & Governance Studies (20)",
-  "count": 20,
+  "title": "Law, Tax & Governance Studies (30)",
+  "count": 30,
   "studies": [
     {
       "num": 165,
@@ -502,6 +502,278 @@
       "tone": "plum",
       "status": "staged",
       "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 461,
+      "slug": "random-ballot-sortition-jury-represent",
+      "chunk": 37,
+      "section": "AA",
+      "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+      "title": "Athenian Lottery vs. Elected Parliaments",
+      "question": "If a country replaced its elected parliament with 400 randomly drawn citizens (like ancient Athens), how accurately would it mirror 1.4 billion people?",
+      "hook": "Thanks to square-root sampling, just n = 400 randomly selected citizens mirrors ANY population —",
+      "key_stat": "Thanks to square-root sampling, just n = 400 randomly selected citizens mirrors ANY population — 100,000 or 1.4 billion — within ±4.9 percentage points (95% CI)! At n = 1,000, error drops to ±3.1%!",
+      "blurb": "Citizens' Assembly / sortition binomial sampling margin of error independent of population size (N) vs. minority inclusion odds.",
+      "parent": "s4w",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "CA",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 462,
+      "slug": "ranked-choice-monotonicity-backfire-sim",
+      "chunk": 37,
+      "section": "AA",
+      "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+      "title": "Ranked-Choice Voting Backfire Paradox",
+      "question": "Can gaining MORE first-place votes literally make a candidate LOSE a Ranked-Choice (IRV) election?",
+      "hook": "YES! In the classic 3-candidate ballot profile (A>B>C: 7, B>C>A: 6, C>A>B: 4), Candidate A WINS —",
+      "key_stat": "YES! In the classic 3-candidate ballot profile (A>B>C: 7, B>C>A: 6, C>A>B: 4), Candidate A WINS — until 2 voters switch FROM B TO A, eliminating B first and flipping ALL of B’s votes to C, so A LOSES!",
+      "blurb": "Exact 3-candidate Instant-Runoff Voting (IRV) non-monotonicity simulator proving how extra support can knock out the wrong rival.",
+      "parent": "s4w",
+      "places": [
+        "AU",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 463,
+      "slug": "apportionment-paradox-alabama-hamilton",
+      "chunk": 37,
+      "section": "AA",
+      "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+      "title": "The Alabama Paradox: More Seats = Fewer?",
+      "question": "If a parliament adds 1 extra seat to the chamber, could a state actually LOSE a seat?",
+      "hook": "YES! Under Hamilton’s Largest-Remainder method, growing a 3-state house from 10 to 11 seats gives",
+      "key_stat": "YES! Under Hamilton’s Largest-Remainder method, growing a 3-state house from 10 to 11 seats gives States A & B larger fractions — literally stripping tiny State C from 2 seats down to 1!",
+      "blurb": "Balinski & Young (1982) exact Alabama Paradox demonstration comparing Hamilton's method against Webster's divisor method.",
+      "parent": "s4w",
+      "places": [
+        "US",
+        "IN",
+        "EU",
+        "CA"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 464,
+      "slug": "tax-bracket-cliff-vs-marginal-myth",
+      "chunk": 37,
+      "section": "AA",
+      "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+      "title": "The ‘Raise Lost Me Money’ Tax Myth",
+      "question": "If a salary raise pushes you into a higher tax bracket, can you ACTUALLY take home less cash?",
+      "hook": "Under smooth progressive slabs, earning +$1 NEVER cuts take-home pay (marginal tax < 100%!). Only",
+      "key_stat": "Under smooth progressive slabs, earning +$1 NEVER cuts take-home pay (marginal tax < 100%!). Only *binary benefit/rebate cliffs* without marginal relief create >100% tax traps!",
+      "blurb": "Piecewise progressive slab math debunking the classic 'raise bumped me into a higher bracket' myth — plus modeling real rebate cliffs.",
+      "parent": "Kartography",
+      "places": [
+        "IN",
+        "CA",
+        "US",
+        "GB"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 465,
+      "slug": "speed-camera-revenue-decay-elasticity",
+      "chunk": 37,
+      "section": "AA",
+      "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+      "title": "Why Speed Cameras Go Broke If They Work",
+      "question": "If city fine revenue plunges 70% a year after installing a speed camera, did the camera fail — or succeed wildly?",
+      "hook": "When driver compliance learns exponentially toward 85–90%, ticket revenue falls ~70% inside 12",
+      "key_stat": "When driver compliance learns exponentially toward 85–90%, ticket revenue falls ~70% inside 12 months while saved lives stay permanently high — exposing the hilarious tension between municipal budgets and road safety!",
+      "blurb": "Exponential compliance-learning decay model comparing collapsing fine revenue against rising permanent safety gains.",
+      "parent": "MargaGrid",
+      "places": [
+        "GB",
+        "AU",
+        "CA",
+        "IN",
+        "FR"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 466,
+      "slug": "gst-hsn-classification-border-arbitrage",
+      "chunk": 37,
+      "section": "AA",
+      "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+      "title": "Paratha vs. Roti: Tax-Cliff Litigation ROI",
+      "question": "Why did courts argue for years whether a Jaffa Cake is a cake (0%) or a biscuit (20%) — and a Malabar parotta is roti (5%) or junk food (18%)?",
+      "hook": "Multiply a 13% GST wedge across $10M annual turnover and you get a $1.3 MILLION/year stake — making",
+      "key_stat": "Multiply a 13% GST wedge across $10M annual turnover and you get a $1.3 MILLION/year stake — making a $200k court fight return 6.5× in Year 1 alone!",
+      "blurb": "Indirect-tax classification cliff economics explaining bizarre food court battles (paratha vs. roti, Jaffa Cake, KitKat, Pringles).",
+      "parent": "KarKaaran",
+      "places": [
+        "IN",
+        "GB",
+        "EU",
+        "CA"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 467,
+      "slug": "statute-of-limitations-evidence-decay",
+      "chunk": 37,
+      "section": "AA",
+      "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+      "title": "Why Old Cases Rot: Evidence-Decay Math",
+      "question": "Why do legal systems put a ticking 'expiration date' on old civil claims — what happens to witness memory after 10 years?",
+      "hook": "Under a Wixted power-law forgetting curve (α = 0.5), crisp eyewitness detail falls to ~45% at year",
+      "key_stat": "Under a Wixted power-law forgetting curve (α = 0.5), crisp eyewitness detail falls to ~45% at year 4 and ~30% at year 10 — sharply inflating wrongful-verdict noise in slow courts!",
+      "blurb": "Wixted power-law witness-memory & documentary record decay illustrating the epistemic justification for statutes of limitations.",
+      "parent": "TeraBharatContradictions",
+      "places": [
+        "IN",
+        "US",
+        "GB",
+        "CA"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 468,
+      "slug": "property-title-chain-error-compounding",
+      "chunk": 37,
+      "section": "AA",
+      "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+      "title": "Why Old Land Titles Break: (1−e)ⁿ Math",
+      "question": "If every single property deed transfer is 98% accurate, why is a 20-link chain of old paper titles a lawsuit waiting to happen?",
+      "hook": "Series reliability compounds relentlessly: 0.98^20 = 66.8% clean — meaning ONE IN THREE plots",
+      "key_stat": "Series reliability compounds relentlessly: 0.98^20 = 66.8% clean — meaning ONE IN THREE plots inherits a defect! A Torrens guaranteed registry resets the chain to n = 1 every single sale!",
+      "blurb": "Series reliability (1 − e)^n explaining why presumptive deed registries accumulate silent title defects vs. Torrens conclusive title.",
+      "parent": "Setu",
+      "places": [
+        "IN",
+        "US",
+        "BR",
+        "KE"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 469,
+      "slug": "parliament-filibuster-words-per-hour",
+      "chunk": 37,
+      "section": "AA",
+      "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+      "title": "Anatomy of a 24-Hour Filibuster",
+      "question": "If a senator talks nonstop for 24 hours, how many novels do they recite — and how many times do their vocal folds slap together?",
+      "hook": "At 140 words/min, a 24-hour filibuster spills 201,600 words (~2.5 full novels!), burns ~2,900 kcal",
+      "key_stat": "At 140 words/min, a 24-hour filibuster spills 201,600 words (~2.5 full novels!), burns ~2,900 kcal, and slams vocal folds together ~5.2 million times!",
+      "blurb": "Word count, novel equivalents, metabolic energy burn, and vocal-fold vibration cycles inside marathon parliamentary speeches.",
+      "parent": "s4w",
+      "places": [
+        "US",
+        "GB",
+        "CA",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 470,
+      "slug": "zoning-far-shadow-envelope-sunlight",
+      "chunk": 37,
+      "section": "AA",
+      "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+      "title": "High-Rise Winter-Shadow Tax by Latitude",
+      "question": "How far does a 100 m apartment tower cast a midday shadow on the winter solstice in Mumbai vs. Tokyo vs. Edmonton?",
+      "hook": "On Dec 21 solar noon, a 100 m tower casts a 110 m shadow in Mumbai (19°N), 165 m in Tokyo (35.7°N)",
+      "key_stat": "On Dec 21 solar noon, a 100 m tower casts a 110 m shadow in Mumbai (19°N), 165 m in Tokyo (35.7°N), and an astonishing 431 m shadow in Edmonton (53.5°N) — nearly 4× longer!",
+      "blurb": "Exact winter-solstice solar altitude α = 90° − φ − 23.44° and shadow length H / tan(α) across global latitudes.",
+      "parent": "NagaraAtlas",
+      "places": [
+        "IN",
+        "JP",
+        "US",
+        "CA",
+        "GB"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
       "tab_labels": [
         "Overview",
         "Calculator",

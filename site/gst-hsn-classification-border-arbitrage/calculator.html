@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Paratha vs. Roti: Tax-Cliff Litigation ROI</title>
+<meta name="description" content="Dial annual turnover ($M), rate gap (pp), and win probability (%)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #466 · Outrageous legal, electoral, civic &amp; bureaucracy math</div>
+  <h1>Dial annual turnover ($M), rate gap (pp), and win probability (%)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Annual turnover ($M) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="1" max="50" step="1" value="15"></div>
+<div class="ctl"><label>Rate cliff gap (pp) <span class="v" id="l-g"></span></label><input id="r-g" type="range" min="1" max="28" step="1" value="13"></div>
+<div class="ctl"><label>Win probability (%) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="10" max="90" step="5" value="60"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">3-year litigation EV ($M) across turnover (after $250k fee)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { annualWedge, litigationEv } from './js/model.js';
+renderChrome({"brandMain": "Δr · Turnover", "brandSub": "HSN Classification Wedge", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rt = document.getElementById('r-t'), rg = document.getElementById('r-g'), rp = document.getElementById('r-p');
+function render() {
+  const t = +rt.value, g = +rg.value, p = +rp.value / 100;
+  const w = annualWedge(t, 0, g), ev = litigationEv(t, 0, g, 3, p, 250000);
+  document.getElementById('l-t').textContent = `$${t}M`;
+  document.getElementById('l-g').textContent = `${g} pp`;
+  document.getElementById('l-p').textContent = `${Math.round(p * 100)}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${fmt.usd(w / 1e6, 2)}M</b><span>Annual stake</span></div><div class="kpi ${ev > 0 ? 'good' : 'bad'}"><b>${fmt.usd(ev / 1e6, 2)}M</b><span>3-yr expected value</span></div><div class="kpi"><b>${fmt.n(Math.max(0, ev / 250000), 1)}×</b><span>ROI on $250k fee</span></div><div class="kpi"><b>${ev > 0 ? 'Sue!' : 'Settle'}</b><span>Rational choice</span></div>`;
+  document.getElementById('cc-note').textContent = `Large arbitrary rate cliffs turn food taxonomy into a billion-dollar litigation industry.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 195, maxE = Math.max(2, litigationEv(50, 0, g, 3, p, 250000) / 1e6 * 1.1);
+  const sx = scale(1, 50, 52, W - 24), sy = scale(-0.5, maxE, 160, 20);
+  const gEl = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 52, x2: W - 24, y1: sy(0), y2: sy(0), stroke: COL.line2 }, gEl);
+  svg('path', { d: `M${sx(1)},${sy(litigationEv(1, 0, g, 3, p, 250000) / 1e6)} L${sx(50)},${sy(litigationEv(50, 0, g, 3, p, 250000) / 1e6)}`, fill: 'none', stroke: COL.ochre, 'stroke-width': 2.5 }, gEl);
+  svg('circle', { cx: sx(t), cy: sy(ev / 1e6), r: 6, fill: ev > 0 ? COL.sage : COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, gEl);
+  [1, 15, 30, 50].forEach(x => text(gEl, sx(x), 180, `$${x}M`, { 'text-anchor': 'middle', 'font-size': 9.5 }));
+}
+[rt, rg, rp].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

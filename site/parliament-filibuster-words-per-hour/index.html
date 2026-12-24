@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Anatomy of a 24-Hour Filibuster</title>
+<meta name="description" content="If a senator talks nonstop for 24 hours, how many novels do they recite — and how many times do their vocal folds slap together?">
+<meta property="og:title" content="Anatomy of a 24-Hour Filibuster">
+<meta property="og:description" content="If a senator talks nonstop for 24 hours, how many novels do they recite — and how many times do their vocal folds slap together?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #469 · Outrageous legal, electoral, civic &amp; bureaucracy math · s4w · US · GB · CA · IN</div>
+  <h1>If a senator talks nonstop for 24 hours, how many novels do they recite — and how many times do their vocal folds slap together?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total spoken words vs. famous books (hours of speaking @ 140 wpm)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Strom Thurmond&#x27;s 24 h 18 m Senate record (~1957) outlasted reading two giant classics back-to-back.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Marathon speaking output (140 words/min, 120 Hz male / 210 Hz female)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Reading the phone book out loud to stall a vote sounds silly until you measure the physical endurance: 5 to 9 million vocal-fold collisions in a single day without sitting down.</p><p>Yet modern procedural rules in many chambers don&#x27;t even require speaking anymore — just filing a silent piece of paper to halt the floor!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Presentation planning anchor: 140 words/min ≈ 1,400 words per 10-minute talk (or ~700 words per crisp 5-minute lightning pitch).</li><li>Podcast &amp; audiobook pacing sits right in the 140–160 wpm comfort zone.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { wordsSpoken, novelEquiv, vocalCyclesMillions, kcalStanding } from './js/model.js';
+renderChrome({"brandMain": "200,000 words", "brandSub": "Marathon Speech Physics", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.durations.map(d => { const w = wordsSpoken(d.hours, data.wpm); return { ...d, w, nov: novelEquiv(w), cyc: vocalCyclesMillions(d.hours, 120), kcal: kcalStanding(d.hours) }; });
+const rec = rows[3];
+document.getElementById('thesis').innerHTML = `At <strong>140 words/min</strong>, a <strong>24.3-hour record filibuster</strong> pours out <strong>${fmt.n(rec.w, 0)} words (${fmt.n(rec.nov, 1)} full novels!)</strong>, burns <strong>${fmt.n(rec.kcal, 0)} kcal</strong> standing, and collides vocal folds <strong>${fmt.n(rec.cyc, 1)} million times!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${fmt.n(rec.w, 0)}</b><span>Words @ 24.3 h</span></div><div class="kpi"><b>${fmt.n(rec.nov, 1)}×</b><span>80k-word novels</span></div><div class="kpi bad"><b>${fmt.n(rec.cyc, 1)}M</b><span>Vocal-fold hits (120 Hz)</span></div><div class="kpi"><b>${fmt.n(rec.kcal, 0)} kcal</b><span>Standing speech burn</span></div>`;
+const W = 680, H = 195, sx = scale(0, 230000, 195, W - 75);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: sx(80000), x2: sx(80000), y1: 12, y2: 180, stroke: COL.teal, 'stroke-dasharray': '4,3', 'stroke-width': 1.4 }, g);
+text(g, sx(80000), 192, '1 novel (80k)', { 'text-anchor': 'middle', fill: COL.teal, 'font-size': 10 });
+rows.forEach((r, i) => { const y = 20 + i * 40; text(g, 187, y + 17, r.name, { 'text-anchor': 'end', 'font-size': 10 }); const b = svg('rect', { x: 195, y: y + 2, width: Math.max(4, sx(r.w) - 195), height: 24, rx: 3, fill: r.hours >= 12 ? COL.terra : COL.indigo }, g); text(g, sx(r.w) + 6, y + 18, `${fmt.n(r.w / 1000, 0)}k words`, { class: 'lbl' }); hover(b, `<b>${r.name}</b><br>${fmt.n(r.nov, 2)} novels · ${fmt.n(r.cyc, 1)}M vocal cycles`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Speech</th><th class="n">Words</th><th class="n">Novels</th><th class="n">Vocal Hits (M)</th><th class="n">kcal</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${fmt.n(r.w, 0)}</td><td class="n">${fmt.n(r.nov, 2)}</td><td class="n">${fmt.n(r.cyc, 1)}M</td><td class="n">${fmt.n(r.kcal, 0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

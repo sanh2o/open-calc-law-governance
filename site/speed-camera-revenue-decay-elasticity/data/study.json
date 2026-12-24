@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "num": 465,
+    "slug": "speed-camera-revenue-decay-elasticity",
+    "title": "Why Speed Cameras Go Broke If They Work",
+    "question": "If city fine revenue plunges 70% a year after installing a speed camera, did the camera fail — or succeed wildly?",
+    "parent": "MargaGrid",
+    "section": "AA",
+    "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+    "places": [
+      "GB",
+      "AU",
+      "CA",
+      "IN",
+      "FR"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "months": [
+    0,
+    3,
+    6,
+    12,
+    18,
+    24
+  ],
+  "v0": 0.12,
+  "v_floor": 0.025,
+  "lam": 0.12
+}

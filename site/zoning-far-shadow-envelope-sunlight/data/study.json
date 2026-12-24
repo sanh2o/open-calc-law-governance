@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 470,
+    "slug": "zoning-far-shadow-envelope-sunlight",
+    "title": "High-Rise Winter-Shadow Tax by Latitude",
+    "question": "How far does a 100 m apartment tower cast a midday shadow on the winter solstice in Mumbai vs. Tokyo vs. Edmonton?",
+    "parent": "NagaraAtlas",
+    "section": "AA",
+    "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+    "places": [
+      "IN",
+      "JP",
+      "US",
+      "CA",
+      "GB"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "height_m": 100,
+  "cities": [
+    {
+      "name": "Singapore (1.3°N)",
+      "lat": 1.3
+    },
+    {
+      "name": "Mumbai (19.1°N)",
+      "lat": 19.1
+    },
+    {
+      "name": "Delhi (28.6°N)",
+      "lat": 28.6
+    },
+    {
+      "name": "Tokyo (35.7°N)",
+      "lat": 35.7
+    },
+    {
+      "name": "Toronto (43.7°N)",
+      "lat": 43.7
+    },
+    {
+      "name": "London (51.5°N)",
+      "lat": 51.5
+    },
+    {
+      "name": "Edmonton (53.5°N)",
+      "lat": 53.5
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Why Speed Cameras Go Broke If They Work</title>
+<meta name="description" content="Dial driver learning speed λ and fine size ($)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #465 · Outrageous legal, electoral, civic &amp; bureaucracy math</div>
+  <h1>Dial driver learning speed λ and fine size ($)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Learning rate λ (/month) <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="0.04" max="0.35" step="0.02" value="0.12"></div>
+<div class="ctl"><label>Average fine ($) <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="30" max="200" step="10" value="80"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Monthly fine revenue ($) over 24 months</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { monthlyFineRev, violationRate } from './js/model.js';
+renderChrome({"brandMain": "R(t) = R₀ e^(−λt)", "brandSub": "Compliance Decay", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rl = document.getElementById('r-l'), rf = document.getElementById('r-f');
+function render() {
+  const lam = +rl.value, f = +rf.value;
+  const r0 = monthlyFineRev(0, 20000, f, lam), r12 = monthlyFineRev(12, 20000, f, lam), r24 = monthlyFineRev(24, 20000, f, lam);
+  document.getElementById('l-l').textContent = `${lam.toFixed(2)}/mo`;
+  document.getElementById('l-f').textContent = fmt.usd(f);
+  document.getElementById('ck').innerHTML = `<div class="kpi"><b>${fmt.n(r0 / 1e6, 2)}M</b><span>Month 0 rev</span></div><div class="kpi warn"><b>${fmt.n(r12 / 1e6, 2)}M</b><span>Month 12 rev</span></div><div class="kpi good"><b>−${fmt.n((1 - r12 / r0) * 100, 0)}%</b><span>1-year drop</span></div><div class="kpi good"><b>${fmt.pct(1 - violationRate(24, 0.12, 0.025, lam), 1)}</b><span>Safe drivers @ 24m</span></div>`;
+  document.getElementById('cc-note').textContent = `A successful camera eats its own cash stream — never fund core budgets with fines!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 195, sx = scale(0, 24, 52, W - 24), sy = scale(0, r0 * 1.1, 160, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let m = 0; m <= 24; m++) pts.push(`${m === 0 ? 'M' : 'L'}${sx(m)},${sy(monthlyFineRev(m, 20000, f, lam))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(12), cy: sy(r12), r: 6, fill: COL.sage, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+  [0, 6, 12, 18, 24].forEach(m => text(g, sx(m), 180, `M${m}`, { 'text-anchor': 'middle', 'font-size': 9.5 }));
+}
+[rl, rf].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

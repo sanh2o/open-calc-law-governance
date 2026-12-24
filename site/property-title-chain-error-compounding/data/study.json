@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 468,
+    "slug": "property-title-chain-error-compounding",
+    "title": "Why Old Land Titles Break: (1−e)ⁿ Math",
+    "question": "If every single property deed transfer is 98% accurate, why is a 20-link chain of old paper titles a lawsuit waiting to happen?",
+    "parent": "Setu",
+    "section": "AA",
+    "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+    "places": [
+      "IN",
+      "US",
+      "BR",
+      "KE"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "links": [
+    1,
+    5,
+    10,
+    15,
+    20,
+    30
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "num": 462,
+    "slug": "ranked-choice-monotonicity-backfire-sim",
+    "title": "Ranked-Choice Voting Backfire Paradox",
+    "question": "Can gaining MORE first-place votes literally make a candidate LOSE a Ranked-Choice (IRV) election?",
+    "parent": "s4w",
+    "section": "AA",
+    "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+    "places": [
+      "AU",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "base_abc": 6,
+  "base_bca": 6,
+  "base_cab": 5
+}

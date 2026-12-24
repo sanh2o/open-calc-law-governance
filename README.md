@@ -1,12 +1,12 @@
-# Law, Tax & Governance Studies (20)
+# Law, Tax & Governance Studies (30)
 
-20 interactive open-data calculation studies covering statute inflation, tax float, tribunal backlogs, stamp duties, electoral formulas, copyright terms, and land fragmentation.
+30 interactive open-data calculation studies covering statute inflation, tax float, tribunal backlogs, stamp duties, electoral formulas, copyright terms, and land fragmentation.
 
 - **Live Scrollable Hub:** https://sanh2o.github.io/open-calc-law-governance/
 - **Portfolio Index:** https://sanh2o.github.io/
 - **Machine-readable Catalog:** `site/data/catalog.json`
 
-## Studies (20)
+## Studies (30)
 
 | # | Study | Question | Calculator |
 |---:|---|---|---|
@@ -30,6 +30,16 @@
 | #258 | [Copyright Term Public-Domain Clock](https://sanh2o.github.io/open-calc-law-governance/copyright-term-public-domain-clock/) | How many works enter the public domain each year—and how far did extensions push them? | [copyright-term-public-domain-clock](https://sanh2o.github.io/open-calc-law-governance/copyright-term-public-domain-clock/calculator.html) |
 | #259 | [Farm Land Fragmentation Clock](https://sanh2o.github.io/open-calc-law-governance/land-title-fragmentation-clock/) | How many generations until a family farm splits below viable tractor size? | [land-title-fragmentation-clock](https://sanh2o.github.io/open-calc-law-governance/land-title-fragmentation-clock/calculator.html) |
 | #260 | [Patent Claim Length Inflation](https://sanh2o.github.io/open-calc-law-governance/patent-claim-length-inflation/) | Are patents getting longer and narrower over time? | [patent-claim-length-inflation](https://sanh2o.github.io/open-calc-law-governance/patent-claim-length-inflation/calculator.html) |
+| #461 | [Athenian Lottery vs. Elected Parliaments](https://sanh2o.github.io/open-calc-law-governance/random-ballot-sortition-jury-represent/) | If a country replaced its elected parliament with 400 randomly drawn citizens (like ancient Athens), how accurately would it mirror 1.4 billion people? | [random-ballot-sortition-jury-represent](https://sanh2o.github.io/open-calc-law-governance/random-ballot-sortition-jury-represent/calculator.html) |
+| #462 | [Ranked-Choice Voting Backfire Paradox](https://sanh2o.github.io/open-calc-law-governance/ranked-choice-monotonicity-backfire-sim/) | Can gaining MORE first-place votes literally make a candidate LOSE a Ranked-Choice (IRV) election? | [ranked-choice-monotonicity-backfire-sim](https://sanh2o.github.io/open-calc-law-governance/ranked-choice-monotonicity-backfire-sim/calculator.html) |
+| #463 | [The Alabama Paradox: More Seats = Fewer?](https://sanh2o.github.io/open-calc-law-governance/apportionment-paradox-alabama-hamilton/) | If a parliament adds 1 extra seat to the chamber, could a state actually LOSE a seat? | [apportionment-paradox-alabama-hamilton](https://sanh2o.github.io/open-calc-law-governance/apportionment-paradox-alabama-hamilton/calculator.html) |
+| #464 | [The ‘Raise Lost Me Money’ Tax Myth](https://sanh2o.github.io/open-calc-law-governance/tax-bracket-cliff-vs-marginal-myth/) | If a salary raise pushes you into a higher tax bracket, can you ACTUALLY take home less cash? | [tax-bracket-cliff-vs-marginal-myth](https://sanh2o.github.io/open-calc-law-governance/tax-bracket-cliff-vs-marginal-myth/calculator.html) |
+| #465 | [Why Speed Cameras Go Broke If They Work](https://sanh2o.github.io/open-calc-law-governance/speed-camera-revenue-decay-elasticity/) | If city fine revenue plunges 70% a year after installing a speed camera, did the camera fail — or succeed wildly? | [speed-camera-revenue-decay-elasticity](https://sanh2o.github.io/open-calc-law-governance/speed-camera-revenue-decay-elasticity/calculator.html) |
+| #466 | [Paratha vs. Roti: Tax-Cliff Litigation ROI](https://sanh2o.github.io/open-calc-law-governance/gst-hsn-classification-border-arbitrage/) | Why did courts argue for years whether a Jaffa Cake is a cake (0%) or a biscuit (20%) — and a Malabar parotta is roti (5%) or junk food (18%)? | [gst-hsn-classification-border-arbitrage](https://sanh2o.github.io/open-calc-law-governance/gst-hsn-classification-border-arbitrage/calculator.html) |
+| #467 | [Why Old Cases Rot: Evidence-Decay Math](https://sanh2o.github.io/open-calc-law-governance/statute-of-limitations-evidence-decay/) | Why do legal systems put a ticking 'expiration date' on old civil claims — what happens to witness memory after 10 years? | [statute-of-limitations-evidence-decay](https://sanh2o.github.io/open-calc-law-governance/statute-of-limitations-evidence-decay/calculator.html) |
+| #468 | [Why Old Land Titles Break: (1−e)ⁿ Math](https://sanh2o.github.io/open-calc-law-governance/property-title-chain-error-compounding/) | If every single property deed transfer is 98% accurate, why is a 20-link chain of old paper titles a lawsuit waiting to happen? | [property-title-chain-error-compounding](https://sanh2o.github.io/open-calc-law-governance/property-title-chain-error-compounding/calculator.html) |
+| #469 | [Anatomy of a 24-Hour Filibuster](https://sanh2o.github.io/open-calc-law-governance/parliament-filibuster-words-per-hour/) | If a senator talks nonstop for 24 hours, how many novels do they recite — and how many times do their vocal folds slap together? | [parliament-filibuster-words-per-hour](https://sanh2o.github.io/open-calc-law-governance/parliament-filibuster-words-per-hour/calculator.html) |
+| #470 | [High-Rise Winter-Shadow Tax by Latitude](https://sanh2o.github.io/open-calc-law-governance/zoning-far-shadow-envelope-sunlight/) | How far does a 100 m apartment tower cast a midday shadow on the winter solstice in Mumbai vs. Tokyo vs. Edmonton? | [zoning-far-shadow-envelope-sunlight](https://sanh2o.github.io/open-calc-law-governance/zoning-far-shadow-envelope-sunlight/calculator.html) |
 
 ## License & Limits
 

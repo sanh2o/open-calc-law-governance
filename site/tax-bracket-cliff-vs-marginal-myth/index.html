@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The ‘Raise Lost Me Money’ Tax Myth</title>
+<meta name="description" content="If a salary raise pushes you into a higher tax bracket, can you ACTUALLY take home less cash?">
+<meta property="og:title" content="The ‘Raise Lost Me Money’ Tax Myth">
+<meta property="og:description" content="If a salary raise pushes you into a higher tax bracket, can you ACTUALLY take home less cash?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #464 · Outrageous legal, electoral, civic &amp; bureaucracy math · Kartography · IN · CA · US · GB</div>
+  <h1>If a salary raise pushes you into a higher tax bracket, can you ACTUALLY take home less cash?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Take-home pay vs. gross income: smooth slabs vs. a sharp rebate cliff</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">In smooth marginal brackets, every extra rupee/dollar still grows your paycheck.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Marginal vs. effective tax rates (illustrative progressive ladder)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Probably the single most widespread personal-finance misconception on Earth is turning down a raise &#x27;because it pushes me into the 30% bracket&#x27;. That only happens if people confuse <em>marginal</em> rate with <em>average</em> rate!</p><p>Wait — there IS one legitimate villain: abrupt <strong>welfare/rebate cliffs</strong> (like India&#x27;s historical Sec 87A jump before marginal relief, or childcare subsidies) where ₹1 extra can erase thousands.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Always take the raise unless you specifically verified a binary subsidy or rebate cliff (which India&#x27;s New Regime Sec 87A marginal relief smooths out!).</li><li>Know the difference: Marginal rate hits ONLY the <em>last</em> dollar; Effective rate is Total Tax ÷ Gross Income.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { slabTax, marginalRate, netPay } from './js/model.js';
+renderChrome({"brandMain": "Marginal vs. Cliff", "brandSub": "Piecewise Tax-Slab Audit", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.samples.map(y => ({ y, tax: slabTax(y, data.slabs), eff: slabTax(y, data.slabs) / y, mar: marginalRate(y, data.slabs), net: netPay(y, data.slabs) }));
+document.getElementById('thesis').innerHTML = `Cross from <strong>$100,000 → $105,000</strong> and your marginal bracket leaps from 15% to 25% — yet your effective rate rises gently from <strong>7.5% → ${fmt.pct(rows[4].eff, 1)}</strong>, and your take-home pay STILL jumps <strong>+${fmt.usd(rows[4].net - netPay(100000, data.slabs), 0)}!</strong> Only hard rebate cliffs ever punish a raise.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>$0.15</b><span>Tax on $1 over $50k</span></div><div class="kpi"><b>7.5%</b><span>Effective rate @ $100k</span></div><div class="kpi warn"><b>25%</b><span>Marginal rate @ $105k</span></div><div class="kpi good"><b>+${fmt.usd(3750, 0)}</b><span>Extra net ($100→105k)</span></div>`;
+const W = 680, H = 215, sx = scale(30000, 140000, 58, W - 26), sy = scale(25000, 125000, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+const ps = [], pc = []; for (let y = 30000; y <= 140000; y += 2000) { ps.push(`${y === 30000 ? 'M' : 'L'}${sx(y)},${sy(netPay(y, data.slabs, false))}`); pc.push(`${y === 30000 ? 'M' : 'L'}${sx(y)},${sy(netPay(y, data.slabs, true))}`); }
+svg('path', { d: ps.join(' '), fill: 'none', stroke: COL.sage, 'stroke-width': 2.5 }, g);
+svg('path', { d: pc.join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.0, 'stroke-dasharray': '4,3' }, g);
+text(g, sx(115000), sy(netPay(115000, data.slabs, false)) - 10, 'Smooth slabs (always rises!)', { 'text-anchor': 'middle', fill: COL.sage, 'font-size': 10 });
+text(g, sx(78000), sy(netPay(78000, data.slabs, true)) + 16, 'Rebate cliff (−$2k drop!)', { 'text-anchor': 'middle', fill: COL.terra, 'font-size': 10 });
+[40000, 60000, 80000, 100000, 120000, 140000].forEach(y => text(g, sx(y), 200, `$${y / 1000}k`, { 'text-anchor': 'middle', 'font-size': 10 }));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Gross</th><th class="n">Tax</th><th class="n">Effective %</th><th class="n">Marginal %</th><th class="n">Take-Home</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${fmt.usd(r.y, 0)}</td><td class="n">${fmt.usd(r.tax, 0)}</td><td class="n">${fmt.pct(r.eff, 1)}</td><td class="n">${fmt.pct(r.mar, 0)}</td><td class="n">${fmt.usd(r.net, 0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

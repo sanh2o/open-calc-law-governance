@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "num": 463,
+    "slug": "apportionment-paradox-alabama-hamilton",
+    "title": "The Alabama Paradox: More Seats = Fewer?",
+    "question": "If a parliament adds 1 extra seat to the chamber, could a state actually LOSE a seat?",
+    "parent": "s4w",
+    "section": "AA",
+    "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+    "places": [
+      "US",
+      "IN",
+      "EU",
+      "CA"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pops": [
+    {
+      "name": "State A",
+      "pop": 600
+    },
+    {
+      "name": "State B",
+      "pop": 600
+    },
+    {
+      "name": "State C (tiny)",
+      "pop": 200
+    }
+  ]
+}

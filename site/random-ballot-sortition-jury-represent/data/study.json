@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 461,
+    "slug": "random-ballot-sortition-jury-represent",
+    "title": "Athenian Lottery vs. Elected Parliaments",
+    "question": "If a country replaced its elected parliament with 400 randomly drawn citizens (like ancient Athens), how accurately would it mirror 1.4 billion people?",
+    "parent": "s4w",
+    "section": "AA",
+    "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "CA",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sizes": [
+    12,
+    50,
+    100,
+    250,
+    400,
+    1000
+  ]
+}

@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · The Alabama Paradox: More Seats = Fewer?</title>
+<meta name="description" content="Step total house size H (8 → 18) to watch State C vanish and reappear!">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #463 · Outrageous legal, electoral, civic &amp; bureaucracy math</div>
+  <h1>Step total house size H (8 → 18) to watch State C vanish and reappear!</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Total house seats (H) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="8" max="18" step="1" value="10"></div>
+<div class="ctl"><label>Method <span class="v" id="l-m"></span></label><select id="r-m"><option value="hamilton" selected>Hamilton (Largest Remainder)</option><option value="webster">Webster (Divisor, safe)</option></select></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Seat allocation across States A, B, and C</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hamilton, webster } from './js/model.js';
+renderChrome({"brandMain": "Hamilton vs. Hill", "brandSub": "Apportionment Audit", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rh = document.getElementById('r-h'), rm = document.getElementById('r-m');
+function render() {
+  const h = +rh.value, meth = rm.value, pops = data.pops.map(x => x.pop);
+  const res = meth === 'hamilton' ? hamilton(pops, h) : webster(pops, h);
+  const prev = meth === 'hamilton' ? hamilton(pops, h - 1) : webster(pops, h - 1);
+  const drop = res.some((v, i) => v < prev[i]);
+  document.getElementById('l-h').textContent = `${h} seats`;
+  document.getElementById('l-m').textContent = meth;
+  document.getElementById('ck').innerHTML = `<div class="kpi"><b>${res[0]}</b><span>State A (600)</span></div><div class="kpi"><b>${res[1]}</b><span>State B (600)</span></div><div class="kpi ${drop ? 'bad' : 'good'}"><b>${res[2]}</b><span>State C (200)</span></div><div class="kpi ${drop ? 'bad' : 'good'}"><b>${drop ? 'PARADOX!' : 'OK'}</b><span>vs. H=${h - 1}</span></div>`;
+  document.getElementById('cc-note').textContent = drop ? 'ALABAMA PARADOX! Adding a seat caused a state to LOSE representation!' : 'No state lost a seat compared with H−1.';
+  const host = clear(document.getElementById('cc')), W = 560, H = 195, sx = scale(0, Math.max(8, h * 0.55), 95, W - 55);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  data.pops.forEach((s, i) => { const y = 26 + i * 48, col = i === 2 && drop ? COL.terra : COL.teal; text(g, 87, y + 18, s.name, { 'text-anchor': 'end', 'font-size': 10 }); svg('rect', { x: 95, y: y + 2, width: Math.max(4, sx(res[i]) - 95), height: 28, rx: 3, fill: col }, g); text(g, sx(res[i]) + 6, y + 20, `${res[i]} seats`, { class: 'lbl' }); });
+}
+[rh, rm].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

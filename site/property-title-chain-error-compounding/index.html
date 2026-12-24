@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Old Land Titles Break: (1−e)ⁿ Math</title>
+<meta name="description" content="If every single property deed transfer is 98% accurate, why is a 20-link chain of old paper titles a lawsuit waiting to happen?">
+<meta property="og:title" content="Why Old Land Titles Break: (1−e)ⁿ Math">
+<meta property="og:description" content="If every single property deed transfer is 98% accurate, why is a 20-link chain of old paper titles a lawsuit waiting to happen?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #468 · Outrageous legal, electoral, civic &amp; bureaucracy math · Setu · IN · US · BR · KE</div>
+  <h1>If every single property deed transfer is 98% accurate, why is a 20-link chain of old paper titles a lawsuit waiting to happen?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Share of defect-free land titles (%) vs. number of historical transfers</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Even tiny 2% clerk typos compound into massive litigation over decades of hand-copied sales.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Clean-title survival at 2% vs. 5% error per transfer</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Buying a house in a deed-registry system (most of India and the US) is like inheriting a game of telephone played across 60 years of county clerks, heirs, and missing thumbprints.</p><p>Australia invented the brilliant software patch in 1858 (<strong>Torrens conclusive title</strong>): instead of forcing buyers to re-audit 100 years of parchment, the state guarantees the current record — snapping `n` right back to 1!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>When buying resale property, demand an unbroken Encumbrance Certificate + chain audit covering 30+ years (or title insurance where available).</li><li>Every unrecorded family partition doubles defect risk for the next buyer.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { cleanChainPct, defectChancePct } from './js/model.js';
+renderChrome({"brandMain": "(1 − e)ⁿ", "brandSub": "Deed-Chain Reliability Audit", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.links.map(n => ({ n, c2: cleanChainPct(n, 2), c5: cleanChainPct(n, 5) }));
+document.getElementById('thesis').innerHTML = `Even when clerks are <strong>98% spotless</strong> per transfer (2% error), a <strong>20-transfer chain</strong> leaves only <strong>${fmt.n(rows[4].c2, 1)}%</strong> of land titles completely clean — <strong>1 in 3</strong> inherits a defect! At 5% error, clean titles crash to <strong>${fmt.n(rows[4].c5, 0)}%!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>98.0%</b><span>Torrens reset (n=1, 2%)</span></div><div class="kpi warn"><b>${fmt.n(rows[2].c2, 1)}%</b><span>10 transfers @ 2%</span></div><div class="kpi bad"><b>${fmt.n(rows[4].c2, 1)}%</b><span>20 transfers @ 2%</span></div><div class="kpi bad"><b>${fmt.n(rows[4].c5, 1)}%</b><span>20 transfers @ 5%</span></div>`;
+const W = 680, H = 215, sx = scale(1, 30, 56, W - 26), sy = scale(0, 105, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+[[2, COL.teal, '2% error/link'], [5, COL.terra, '5% error/link']].forEach(([e, col, lbl]) => {
+  const pts = []; for (let n = 1; n <= 30; n++) pts.push(`${n === 1 ? 'M' : 'L'}${sx(n)},${sy(cleanChainPct(n, e))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: col, 'stroke-width': 2.5 }, g);
+  text(g, W - 30, sy(cleanChainPct(30, e)) - 8, lbl, { 'text-anchor': 'end', fill: col, 'font-size': 10 });
+});
+[1, 10, 20, 30].forEach(n => text(g, sx(n), 200, `${n} links`, { 'text-anchor': 'middle', 'font-size': 10 }));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Chain Length (n)</th><th class="n">Clean @ 2%</th><th class="n">Clean @ 5%</th><th class="n">Defect @ 5%</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.n} transfers</td><td class="n">${fmt.n(r.c2, 1)}%</td><td class="n">${fmt.n(r.c5, 1)}%</td><td class="n">${fmt.n(100 - r.c5, 1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

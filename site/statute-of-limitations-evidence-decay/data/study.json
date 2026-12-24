@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "num": 467,
+    "slug": "statute-of-limitations-evidence-decay",
+    "title": "Why Old Cases Rot: Evidence-Decay Math",
+    "question": "Why do legal systems put a ticking 'expiration date' on old civil claims — what happens to witness memory after 10 years?",
+    "parent": "TeraBharatContradictions",
+    "section": "AA",
+    "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+    "places": [
+      "IN",
+      "US",
+      "GB",
+      "CA"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "years": [
+    0,
+    1,
+    3,
+    5,
+    10,
+    20
+  ],
+  "alpha_eye": 0.5,
+  "alpha_paper": 0.15,
+  "alpha_dig": 0.02
+}

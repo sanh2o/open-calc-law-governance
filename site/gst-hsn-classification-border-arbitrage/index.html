@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Paratha vs. Roti: Tax-Cliff Litigation ROI</title>
+<meta name="description" content="Why did courts argue for years whether a Jaffa Cake is a cake (0%) or a biscuit (20%) — and a Malabar parotta is roti (5%) or junk food (18%)?">
+<meta property="og:title" content="Paratha vs. Roti: Tax-Cliff Litigation ROI">
+<meta property="og:description" content="Why did courts argue for years whether a Jaffa Cake is a cake (0%) or a biscuit (20%) — and a Malabar parotta is roti (5%) or junk food (18%)?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #466 · Outrageous legal, electoral, civic &amp; bureaucracy math · KarKaaran · IN · GB · EU · CA</div>
+  <h1>Why did courts argue for years whether a Jaffa Cake is a cake (0%) or a biscuit (20%) — and a Malabar parotta is roti (5%) or junk food (18%)?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Annual tax wedge ($) from a 13% vs. 20% VAT/GST classification gap</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Courts don&#x27;t obsess over pastries because lawyers love dessert — they fight because rate cliffs mint millions!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Famous classification wedges (illustrative revenue scale)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Outside observers laugh when judges solemnly test whether a Jaffa Cake goes stale <em>soft</em> (like a biscuit) or <em>hard</em> (like a cake). Inside the tax department, that test decided tens of millions of pounds.</p><p>Whenever a tax code draws sharp arbitrary lines (5% roti vs. 18% paratha), it accidentally builds a permanent litigation factory right at the border!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Policy design rule: flatten neighboring goods onto one uniform rate band to kill silly classification lawsuits overnight.</li><li>For firms: litigation only pays when `annual_wedge × win_prob × years &gt; legal_fee`.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { annualWedge, litigationEv } from './js/model.js';
+renderChrome({"brandMain": "Δr · Turnover", "brandSub": "HSN Classification Wedge", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.cases.map(c => ({ ...c, wedge: annualWedge(c.turnover_m, c.low, c.high), ev: litigationEv(c.turnover_m, c.low, c.high, 3, 0.6, 250000) }));
+document.getElementById('thesis').innerHTML = `Why do courts solemnly debate whether a flatbread is a <strong>roti (5%)</strong> or a <strong>paratha (18%)</strong>? Multiply that <strong>13% wedge</strong> across $15M turnover and you get <strong>${fmt.usd(rows[1].wedge / 1e6, 2)}M/year</strong> — turning a $250k lawsuit into a <strong>${fmt.usd(rows[1].ev / 1e6, 2)}M expected prize!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${fmt.usd(rows[0].wedge / 1e6, 1)}M/yr</b><span>Jaffa Cake wedge (20%)</span></div><div class="kpi warn"><b>${fmt.usd(rows[1].wedge / 1e6, 2)}M/yr</b><span>Paratha wedge (13%)</span></div><div class="kpi"><b>13–20 pp</b><span>Typical border cliff</span></div><div class="kpi good"><b>${fmt.usd(rows[1].ev / 1e6, 2)}M</b><span>3-yr EV (60% win)</span></div>`;
+const W = 680, H = 195, sx = scale(0, 4.6, 235, W - 70);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => { const y = 20 + i * 42; text(g, 227, y + 17, r.name, { 'text-anchor': 'end', 'font-size': 10 }); const b = svg('rect', { x: 235, y: y + 2, width: Math.max(4, sx(r.wedge / 1e6) - 235), height: 24, rx: 3, fill: COL.ochre }, g); text(g, sx(r.wedge / 1e6) + 6, y + 18, `${fmt.usd(r.wedge / 1e6, 2)}M/yr`, { class: 'lbl' }); hover(b, `<b>${r.name}</b><br>Turnover: $${r.turnover_m}M · 3-yr EV: ${fmt.usd(r.ev / 1e6, 2)}M`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Dispute Shape</th><th class="n">Rate Gap</th><th class="n">Annual Wedge</th><th class="n">3-Yr EV (60%)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.low}% → ${r.high}%</td><td class="n">${fmt.usd(r.wedge / 1e6, 2)}M</td><td class="n">${fmt.usd(r.ev / 1e6, 2)}M</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

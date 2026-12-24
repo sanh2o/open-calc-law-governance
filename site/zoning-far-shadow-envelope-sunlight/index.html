@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>High-Rise Winter-Shadow Tax by Latitude</title>
+<meta name="description" content="How far does a 100 m apartment tower cast a midday shadow on the winter solstice in Mumbai vs. Tokyo vs. Edmonton?">
+<meta property="og:title" content="High-Rise Winter-Shadow Tax by Latitude">
+<meta property="og:description" content="How far does a 100 m apartment tower cast a midday shadow on the winter solstice in Mumbai vs. Tokyo vs. Edmonton?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #470 · Outrageous legal, electoral, civic &amp; bureaucracy math · NagaraAtlas · IN · JP · US · CA · GB</div>
+  <h1>How far does a 100 m apartment tower cast a midday shadow on the winter solstice in Mumbai vs. Tokyo vs. Edmonton?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Winter-solstice midday shadow length (m) cast by a 100 m tower</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Why northern cities fight fiercely over &#x27;Right to Light&#x27; while tropical towers actually gift welcome shade!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Dec 21 solar noon shadow behind a 100 m building</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Cities carelessly copy-paste zoning setbacks across latitudes as if sunlight fell straight down everywhere. Trigonometry refuses to cooperate.</p><p>In Mumbai, midday winter sun still clears 47.6° — a tower barely shades the next block. In Edmonton or London, winter sun hugs just 13–15° above the horizon, turning one skyscraper into a half-kilometre sundial!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Buying a home north of 35°N? Always check the December noon shadow arc — a summer-sunny balcony can go pitch-black for 4 winter months!</li><li>Tropical cities (10–23°N) should celebrate tall shaded street canyons; northern cities need stepped solar envelopes.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { winterNoonAltDeg, shadowLengthM } from './js/model.js';
+renderChrome({"brandMain": "H / tan(α)", "brandSub": "Solar-Envelope Zoning Audit", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.cities.map(c => ({ ...c, alt: winterNoonAltDeg(c.lat), sh: shadowLengthM(data.height_m, c.lat) }));
+document.getElementById('thesis').innerHTML = `On December 21 solar noon, the exact same <strong>100 m tower</strong> throws a <strong>${fmt.n(rows[1].sh, 0)} m</strong> shadow in Mumbai (19.1°N), <strong>${fmt.n(rows[3].sh, 0)} m</strong> in Tokyo (35.7°N), and a whopping <strong>${fmt.n(rows[6].sh, 0)} m</strong> in Edmonton (53.5°N) — <strong>${fmt.n(rows[6].sh / rows[1].sh, 1)}× longer!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[1].sh, 0)} m</b><span>Mumbai (19°N)</span></div><div class="kpi"><b>${fmt.n(rows[3].sh, 0)} m</b><span>Tokyo (36°N)</span></div><div class="kpi warn"><b>${fmt.n(rows[5].sh, 0)} m</b><span>London (52°N)</span></div><div class="kpi bad"><b>${fmt.n(rows[6].sh, 0)} m</b><span>Edmonton (54°N)</span></div>`;
+const W = 680, H = 225, sx = scale(0, 480, 195, W - 70);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => { const y = 12 + i * 29; text(g, 187, y + 15, r.name, { 'text-anchor': 'end', 'font-size': 10 }); const b = svg('rect', { x: 195, y: y + 2, width: Math.max(3, sx(r.sh) - 195), height: 20, rx: 3, fill: r.sh > 300 ? COL.terra : r.sh > 150 ? COL.ochre : COL.teal }, g); text(g, sx(r.sh) + 6, y + 15, `${fmt.n(r.sh, 0)} m (${fmt.n(r.alt, 1)}°)`, { class: 'lbl' }); hover(b, `<b>${r.name}</b><br>Solar noon alt: ${fmt.n(r.alt, 1)}° · Shadow: ${fmt.n(r.sh, 0)} m`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>City</th><th class="n">Lat °N</th><th class="n">Noon Alt</th><th class="n">Shadow (100 m)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.lat.toFixed(1)}°</td><td class="n">${fmt.n(r.alt, 1)}°</td><td class="n">${fmt.n(r.sh, 0)} m</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

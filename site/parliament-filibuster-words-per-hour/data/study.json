@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "num": 469,
+    "slug": "parliament-filibuster-words-per-hour",
+    "title": "Anatomy of a 24-Hour Filibuster",
+    "question": "If a senator talks nonstop for 24 hours, how many novels do they recite — and how many times do their vocal folds slap together?",
+    "parent": "s4w",
+    "section": "AA",
+    "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+    "places": [
+      "US",
+      "GB",
+      "CA",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "wpm": 140,
+  "durations": [
+    {
+      "name": "Budget speech (2 h)",
+      "hours": 2
+    },
+    {
+      "name": "Long debate (6 h)",
+      "hours": 6
+    },
+    {
+      "name": "All-nighter (12 h)",
+      "hours": 12
+    },
+    {
+      "name": "Record filibuster (24.3 h)",
+      "hours": 24.3
+    }
+  ]
+}

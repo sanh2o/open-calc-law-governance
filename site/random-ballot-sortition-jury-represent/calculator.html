@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Athenian Lottery vs. Elected Parliaments</title>
+<meta name="description" content="Dial random assembly size (n) and minority group share (%)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #461 · Outrageous legal, electoral, civic &amp; bureaucracy math</div>
+  <h1>Dial random assembly size (n) and minority group share (%)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Assembly size (n) <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="12" max="1500" step="10" value="400"></div>
+<div class="ctl"><label>Minority share (%) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="1" max="25" step="1" value="5"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">95% margin of error (±pp) vs. random assembly size</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { moe95Pct, missMinorityPct } from './js/model.js';
+renderChrome({"brandMain": "1.96√(pq/n)", "brandSub": "Sortition MOE", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn = document.getElementById('r-n'), rp = document.getElementById('r-p');
+function render() {
+  const n = +rn.value, p = +rp.value / 100;
+  const moe = moe95Pct(n, 0.5), miss = missMinorityPct(n, p);
+  document.getElementById('l-n').textContent = `${n}`;
+  document.getElementById('l-p').textContent = `${Math.round(p * 100)}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${moe <= 5 ? 'good' : 'warn'}"><b>±${fmt.n(moe, 1)} pp</b><span>95% margin of error</span></div><div class="kpi ${miss > 5 ? 'bad' : 'good'}"><b>${fmt.n(miss, 2)}%</b><span>Miss minority odds</span></div><div class="kpi"><b>${fmt.n(n * p, 1)}</b><span>Expected minority seats</span></div><div class="kpi"><b>Any N!</b><span>Country size invariant</span></div>`;
+  document.getElementById('cc-note').textContent = `Same precision whether drawing from a town of 50,000 or a nation of 1.4 billion!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 195, sx = scale(12, 1500, 48, W - 24), sy = scale(0, 30, 160, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let x = 12; x <= 1500; x += 35) pts.push(`${x === 12 ? 'M' : 'L'}${sx(x)},${sy(moe95Pct(x))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(n), cy: sy(moe), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+  [100, 500, 1000, 1500].forEach(x => text(g, sx(x), 180, `${x}`, { 'text-anchor': 'middle', 'font-size': 9.5 }));
+}
+[rn, rp].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

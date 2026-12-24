@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 464,
+    "slug": "tax-bracket-cliff-vs-marginal-myth",
+    "title": "The ‘Raise Lost Me Money’ Tax Myth",
+    "question": "If a salary raise pushes you into a higher tax bracket, can you ACTUALLY take home less cash?",
+    "parent": "Kartography",
+    "section": "AA",
+    "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+    "places": [
+      "IN",
+      "CA",
+      "US",
+      "GB"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "slabs": [
+    {
+      "lo": 0,
+      "hi": 50000,
+      "rate": 0.0
+    },
+    {
+      "lo": 50000,
+      "hi": 100000,
+      "rate": 0.15
+    },
+    {
+      "lo": 100000,
+      "hi": 180000,
+      "rate": 0.25
+    },
+    {
+      "lo": 180000,
+      "hi": 1000000,
+      "rate": 0.35
+    }
+  ],
+  "samples": [
+    40000,
+    50000,
+    55000,
+    80000,
+    105000,
+    200000
+  ]
+}

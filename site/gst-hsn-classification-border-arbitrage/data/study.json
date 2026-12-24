@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 466,
+    "slug": "gst-hsn-classification-border-arbitrage",
+    "title": "Paratha vs. Roti: Tax-Cliff Litigation ROI",
+    "question": "Why did courts argue for years whether a Jaffa Cake is a cake (0%) or a biscuit (20%) — and a Malabar parotta is roti (5%) or junk food (18%)?",
+    "parent": "KarKaaran",
+    "section": "AA",
+    "section_name": "Outrageous legal, electoral, civic & bureaucracy math",
+    "places": [
+      "IN",
+      "GB",
+      "EU",
+      "CA"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cases": [
+    {
+      "name": "Jaffa Cake (cake 0% vs biscuit 20%)",
+      "low": 0,
+      "high": 20,
+      "turnover_m": 20
+    },
+    {
+      "name": "Paratha vs. Roti (5% vs 18%)",
+      "low": 5,
+      "high": 18,
+      "turnover_m": 15
+    },
+    {
+      "name": "Salted popcorn vs. caramel (5% vs 18%)",
+      "low": 5,
+      "high": 18,
+      "turnover_m": 8
+    },
+    {
+      "name": "Fruit drink vs. juice (12% vs 28%)",
+      "low": 12,
+      "high": 28,
+      "turnover_m": 25
+    }
+  ]
+}

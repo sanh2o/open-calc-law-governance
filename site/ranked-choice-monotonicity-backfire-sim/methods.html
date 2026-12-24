@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Ranked-Choice Voting Backfire Paradox</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #462</div>
+  <h1>How Ranked-Choice Voting Backfire Paradox is computed</h1>
+  <p class="thesis">Exact deterministic 3-candidate Instant-Runoff Voting elimination simulator over the canonical 17-voter profile (7 A&gt;B&gt;C, 6 B&gt;C&gt;A, 4 C&gt;A&gt;B) with δ ∈ [0, 3] voters switching from B&gt;C&gt;A to A&gt;B&gt;C.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Baseline (δ=0): A=7, B=6, C=4 → eliminate C (votes go to A) → Final: A=11 vs B=6 ⇒ A wins!<br>Shift δ=2 (B→A): A=9, B=4, C=4 (tie-break B out) → B votes go to C → Final: A=9 vs C=8? With δ=2 on [6,6,5]: A=8, B=4, C=5 → C wins 9–8!</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Woodall (1997) / Burlington 2009 IRV case:</strong> Canonical non-monotonicity failure in Instant-Runoff Voting.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Empirical frequency of monotonicity failures in real 3-way IRV races is modest (~1–5% of tight elections), not everyday.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "IRV Flip!", "brandSub": "Non-Monotonicity Simulator", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>
