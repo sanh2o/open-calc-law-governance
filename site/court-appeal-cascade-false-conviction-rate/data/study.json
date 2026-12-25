@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 906,
+    "slug": "court-appeal-cascade-false-conviction-rate",
+    "title": "Court Appeal Cascades: Why Independent Review Multiplies Safety",
+    "question": "If a trial court gets 5% of guilty verdicts wrong, how much safer is a 2-tier independent appeal cascade?",
+    "parent": "VidhiAtlas",
+    "section": "BS",
+    "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tiers": [
+    {
+      "name": "1-tier (no appeal)",
+      "k": 1,
+      "e": 0.05
+    },
+    {
+      "name": "2-tier (1 appeal)",
+      "k": 2,
+      "e": 0.05
+    },
+    {
+      "name": "3-tier (2 appeals)",
+      "k": 3,
+      "e": 0.05
+    },
+    {
+      "name": "4-tier (Supreme)",
+      "k": 4,
+      "e": 0.05
+    },
+    {
+      "name": "High err 2-tier",
+      "k": 2,
+      "e": 0.1
+    },
+    {
+      "name": "High err 3-tier",
+      "k": 3,
+      "e": 0.1
+    }
+  ]
+}

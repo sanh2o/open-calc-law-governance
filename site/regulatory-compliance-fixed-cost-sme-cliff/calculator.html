@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Regulatory Fixed Costs: The Silent Small-Business Moat</title>
+<meta name="description" content="Adjust flat regulatory cost and team size to measure the moat">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #908 · Constitutional Math, Fair Division, Deterrence &amp; Regulatory Design</div>
+  <h1>Adjust flat regulatory cost and team size to measure the moat</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Annual fixed compliance ($) <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="5000" max="250000" step="5000" value="50000"></div>
+<div class="ctl"><label>Small firm staff <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="1" max="100" step="1" value="5"></div>
+<div class="ctl"><label>Revenue per employee ($k) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="50" max="500" step="10" value="100"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Compliance share of revenue vs. headcount (1 → 200)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { complianceShare, costPerEmployee, handicapRatio } from './js/model.js';
+renderChrome({"brandMain": "c / N", "brandSub": "SME Cost Cliff", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rf=document.getElementById('r-f'), rn=document.getElementById('r-n'), rr=document.getElementById('r-r');
+function render() {
+  const F=+rf.value, N=+rn.value, rpe=+rr.value*1000;
+  const sh=complianceShare(F,N,rpe), cpe=costPerEmployee(F,N), shBig=complianceShare(F,1000,rpe);
+  document.getElementById('l-f').textContent=`$${F.toLocaleString()}`;
+  document.getElementById('l-n').textContent=`${N}`;
+  document.getElementById('l-r').textContent=`$${+rr.value}k`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${sh>0.03?'bad':'good'}"><b>${(sh*100).toFixed(2)}%</b><span>Rev % (small)</span></div><div class="kpi warn"><b>$${Math.round(cpe).toLocaleString()}</b><span>Cost/employee</span></div><div class="kpi good"><b>${(shBig*100).toFixed(2)}%</b><span>Rev % (1k staff)</span></div><div class="kpi"><b>${handicapRatio(N,1000).toFixed(0)}×</b><span>Disadvantage</span></div>`;
+  document.getElementById('cc-note').textContent = `This explains why tiered exemptions (de minimis thresholds) exist in modern tax and privacy laws.`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(1,100,48,W-20), maxP=Math.max(0.15, sh*1.2), sy=scale(0,maxP,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let n=2;n<=100;n+=2) d+=`${n===2?'M':'L'}${sx(n)},${sy(Math.min(maxP,complianceShare(F,n,rpe)))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(N),cy:sy(Math.min(maxP,sh)),r:5,fill:COL.terra},g);
+  text(g,W/2,165,'Headcount (1 → 100 employees)',{'text-anchor':'middle','font-size':10});
+}
+[rf,rn,rr].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

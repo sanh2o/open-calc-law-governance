@@ -1,0 +1,7 @@
+name,k,e
+"1-tier (no appeal)",1,0.05
+"2-tier (1 appeal)",2,0.05
+"3-tier (2 appeals)",3,0.05
+"4-tier (Supreme)",4,0.05
+"High err 2-tier",2,0.1
+"High err 3-tier",3,0.1

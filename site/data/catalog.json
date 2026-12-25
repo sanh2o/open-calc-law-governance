@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-law-governance",
   "theme": "Law, tax & governance",
-  "title": "Law, Tax & Governance Studies (40)",
-  "count": 40,
+  "title": "Law, Tax & Governance Studies (50)",
+  "count": 50,
   "studies": [
     {
       "num": 165,
@@ -1040,6 +1040,267 @@
         "GLOBAL"
       ],
       "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 901,
+      "slug": "dhondt-vs-sainte-lague-seat-bias-math",
+      "chunk": 81,
+      "section": "BS",
+      "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+      "title": "D’Hondt vs. Sainte-Laguë: The Seat-Bias Divisor Law",
+      "question": "Why does switching a single denominator from 1, 2, 3 to 1, 3, 5 hand extra seats to giant parties?",
+      "hook": "On a 10-seat district with votes [44, 28, 16, 12], D’Hondt (divisors 1, 2, 3, …) awards [5, 3",
+      "key_stat": "On a 10-seat district with votes [44, 28, 16, 12], D’Hondt (divisors 1, 2, 3, …) awards [5, 3, 1, 1] seats (largest party gets 50% of seats on 44% of votes!), while Sainte-Laguë (divisors 1, 3, 5, …) awards [4, 3, 2, 1] — matching vote shares cleanly!",
+      "blurb": "Exact highest-averages seat allocation simulator comparing D'Hondt, Sainte-Laguë, and Modified Sainte-Laguë (1.4) seat-to-vote distortion.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 902,
+      "slug": "shapley-shubik-coalition-power-index",
+      "chunk": 81,
+      "section": "BS",
+      "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+      "title": "Shapley–Shubik Power: Who Turns the Coalition Key?",
+      "question": "If parties join a governing coalition one by one in random order, how often is each party the decisive closer?",
+      "hook": "In a [45, 45, 10] parliament with majority 51, the 10-seat kingmaker holds 33.3% Shapley–Shubik",
+      "key_stat": "In a [45, 45, 10] parliament with majority 51, the 10-seat kingmaker holds 33.3% Shapley–Shubik power — 3.3× its seat share! In a [51, 25, 24] majority, the 25-seat and 24-seat parties both drop to 0.0%!",
+      "blurb": "Exact n! permutation Shapley–Shubik power index calculator comparing pivotal arrival share to raw seat share.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 903,
+      "slug": "becker-deterrence-fine-vs-detection-math",
+      "chunk": 81,
+      "section": "BS",
+      "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+      "title": "Becker’s Deterrence Equation: Fine vs. Catch Rate",
+      "question": "If illegal gain is $1,000 and you only catch 5% of violators, how huge must the fine be just to break even?",
+      "hook": "Gary Becker’s expected-penalty threshold F* = G / p spikes hyperbolically! Catch 50% and a",
+      "key_stat": "Gary Becker’s expected-penalty threshold F* = G / p spikes hyperbolically! Catch 50% and a $2,000 fine deters a $1,000 violation. Catch only 5% and you need a $20,000 fine — which hits solvency limits and looks wildly unjust!",
+      "blurb": "Hyperbolic expected-penalty deterrence model comparing detection probability p, statutory fine F, illicit gain G, and offender wealth caps.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 904,
+      "slug": "quota-method-hamilton-vs-huntington-hill",
+      "chunk": 81,
+      "section": "BS",
+      "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+      "title": "Hamilton vs. Huntington–Hill: Who Gets the Last Seat?",
+      "question": "Why does the U.S. House use a geometric mean √(n(n+1)) instead of normal decimal rounding to divide seats?",
+      "hook": "Huntington–Hill’s geometric threshold √(1·2) = 1.414 beats arithmetic rounding (1.500) for",
+      "key_stat": "Huntington–Hill’s geometric threshold √(1·2) = 1.414 beats arithmetic rounding (1.500) for small states! That 0.086 shift guarantees every state starts with ≥1 seat and tilts borderline seats toward smaller populations.",
+      "blurb": "Exact comparison of Hamilton largest-remainder vs. Huntington–Hill priority-value apportionment used for the U.S. House of Representatives.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 905,
+      "slug": "fair-division-adjusted-winner-point-split",
+      "chunk": 81,
+      "section": "BS",
+      "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+      "title": "Adjusted Winner: Envy-Free Split With One Fractional Asset",
+      "question": "How can two disputing parties divide assets with 100 points each so both end up strictly happier than 50%?",
+      "hook": "Brams–Taylor Adjusted Winner guarantees envy-free, Pareto-optimal division by splitting at most",
+      "key_stat": "Brams–Taylor Adjusted Winner guarantees envy-free, Pareto-optimal division by splitting at most ONE disputed item! If Alice and Bob value House/Car/Savings differently, both reliably clear 60–75 points out of 100!",
+      "blurb": "Exact Brams–Taylor Adjusted Winner algorithm dividing 4 divisible/indivisible items via ratio ordering until both parties tie in utility.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 906,
+      "slug": "court-appeal-cascade-false-conviction-rate",
+      "chunk": 81,
+      "section": "BS",
+      "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+      "title": "Court Appeal Cascades: Why Independent Review Multiplies Safety",
+      "question": "If a trial court gets 5% of guilty verdicts wrong, how much safer is a 2-tier independent appeal cascade?",
+      "hook": "Under independent review with 5% false-positive rate per stage, adding 1 appeal cuts error to",
+      "key_stat": "Under independent review with 5% false-positive rate per stage, adding 1 appeal cuts error to 0.25% (20× safer), and 2 appeals cut it to 0.0125% (400× safer)! Add 0.4 correlation between courts, and error stops collapsing exponentially.",
+      "blurb": "Bernoulli vs. correlated error cascade model quantifying how multi-tier appellate courts reduce wrongful convictions — and when rubber-stamping breaks it.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 907,
+      "slug": "pigouvian-carbon-tax-deadweight-welfare",
+      "chunk": 81,
+      "section": "BS",
+      "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+      "title": "Pigouvian Carbon Tax: Harberger Triangle in Reverse",
+      "question": "Why does raising a carbon tax from $0 to $50 save society far more damage than jumping from $50 to $100?",
+      "hook": "Abatement welfare gain shrinks quadratically near the social cost of carbon! With linear",
+      "key_stat": "Abatement welfare gain shrinks quadratically near the social cost of carbon! With linear marginal damage $100/t, a $50 tax already captures 75% of the maximum possible net welfare gain (Harberger triangle rule: ½·t²/b)!",
+      "blurb": "Linear supply-demand Pigouvian externality model proving the first half of the optimal tax captures three-quarters of total welfare gain.",
+      "parent": "Setu",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "CA"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 908,
+      "slug": "regulatory-compliance-fixed-cost-sme-cliff",
+      "chunk": 81,
+      "section": "BS",
+      "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+      "title": "Regulatory Fixed Costs: The Silent Small-Business Moat",
+      "question": "Why does a single $50,000 annual compliance audit barely tickle a giant firm while crushing a 5-person startup?",
+      "hook": "When fixed compliance cost F = $50,000 hits firms generating $100k/employee, a 5-person firm",
+      "key_stat": "When fixed compliance cost F = $50,000 hits firms generating $100k/employee, a 5-person firm pays 10.0% of revenue (vs. 0.5% for a 100-person firm and 0.05% for a 1,000-person incumbent — a 200× regressive handicap!)",
+      "blurb": "Hyperbolic fixed-cost burden calculator showing how flat licensing, audit, and reporting rules erect competitive moats favoring incumbents.",
+      "parent": "Setu",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EU",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 909,
+      "slug": "sunset-review-statute-stock-equilibrium",
+      "chunk": 81,
+      "section": "BS",
+      "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+      "title": "Statute Stock Equilibrium: Why Laws Pile Up Without Sunsets",
+      "question": "If a parliament passes 200 new rules a year and only repeals 2% of old ones, how big does the rulebook grow?",
+      "hook": "Little’s Law governs legislation too! S* = λ / μ: passing 200 rules/yr with a 2%/yr repeal rate",
+      "key_stat": "Little’s Law governs legislation too! S* = λ / μ: passing 200 rules/yr with a 2%/yr repeal rate explodes to 10,000 live statutes at steady state — whereas a 10-year automatic sunset (μ = 10%) caps the entire code at 2,000 rules!",
+      "blurb": "First-order stock-flow differential equation model tracking how legislative inflow λ and sunset/repeal rate μ govern statute-book bloat.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 910,
+      "slug": "citizens-assembly-stratified-sampling-moe",
+      "chunk": 81,
+      "section": "BS",
+      "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+      "title": "Citizens’ Assemblies: How Tiny Can a Mirror of a Nation Be?",
+      "question": "Can a random room of 100 citizens really represent 50 million people — and how wide is its margin of error?",
+      "hook": "Sample margin of error ignores total country size completely! At 95% confidence (p=0.5), n=100",
+      "key_stat": "Sample margin of error ignores total country size completely! At 95% confidence (p=0.5), n=100 carries ±9.8 pp error, n=400 drops to ±4.9 pp, and n=1,000 hits ±3.1 pp — identical for a town of 50,000 or a nation of 1.4 billion!",
+      "blurb": "Binomial 95% margin-of-error and finite-population correction calculator for citizens' assemblies, juries, and civic sortition panels.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "CA"
+      ],
+      "tone": "teal",
       "status": "published",
       "built_at": "2026-12-25",
       "tab_labels": [

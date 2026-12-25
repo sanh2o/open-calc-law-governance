@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Statute Stock Equilibrium: Why Laws Pile Up Without Sunsets</title>
+<meta name="description" content="Adjust annual new rules, starting stock, and repeal rate">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #909 · Constitutional Math, Fair Division, Deterrence &amp; Regulatory Design</div>
+  <h1>Adjust annual new rules, starting stock, and repeal rate</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>New rules / year (λ) <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="20" max="500" step="10" value="200"></div>
+<div class="ctl"><label>Repeal rate μ (%/yr) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="1" max="25" step="1" value="5"></div>
+<div class="ctl"><label>Initial stock S₀ <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="500" max="10000" step="250" value="2000"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Active statute count over 50 years toward equilibrium S* = λ/μ</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { steadyStateStock, stockAfterYears, halfLifeYears } from './js/model.js';
+renderChrome({"brandMain": "S* = λ / μ", "brandSub": "Statute Stock", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rl=document.getElementById('r-l'), rm=document.getElementById('r-m'), rs=document.getElementById('r-s');
+function render() {
+  const lam=+rl.value, mu=+rm.value/100, s0=+rs.value;
+  const sStar=steadyStateStock(lam,mu), s50=stockAfterYears(s0,lam,mu,50);
+  document.getElementById('l-l').textContent=lam; document.getElementById('l-m').textContent=`${+rm.value}%`; document.getElementById('l-s').textContent=s0.toLocaleString();
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${Math.round(sStar).toLocaleString()}</b><span>Steady state S*</span></div><div class="kpi"><b>${Math.round(s50).toLocaleString()}</b><span>Stock at year 50</span></div><div class="kpi good"><b>${halfLifeYears(mu).toFixed(1)} yr</b><span>Rule half-life</span></div><div class="kpi"><b>${(1/mu).toFixed(1)} yr</b><span>Mean lifespan</span></div>`;
+  document.getElementById('cc-note').textContent = `Because legislatures add easily and repeal slowly, S(t) rises steadily for decades.`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, mx=Math.max(sStar,s0)*1.1, sx=scale(0,50,50,W-20), sy=scale(0,mx,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('line',{x1:50,y1:sy(sStar),x2:W-20,y2:sy(sStar),stroke:COL.terra,'stroke-dasharray':'4 3'},g);
+  let d=''; for(let y=0;y<=50;y++) d+=`${y===0?'M':'L'}${sx(y)},${sy(stockAfterYears(s0,lam,mu,y))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  text(g,W/2,165,'Years elapsed (0 → 50) — dashed = equilibrium S*',{'text-anchor':'middle','font-size':10});
+}
+[rl,rm,rs].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

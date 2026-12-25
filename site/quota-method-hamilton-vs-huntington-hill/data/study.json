@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "num": 904,
+    "slug": "quota-method-hamilton-vs-huntington-hill",
+    "title": "Hamilton vs. Huntington–Hill: Who Gets the Last Seat?",
+    "question": "Why does the U.S. House use a geometric mean √(n(n+1)) instead of normal decimal rounding to divide seats?",
+    "parent": "VidhiAtlas",
+    "section": "BS",
+    "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "presets": [
+    {
+      "name": "4-state test (10 seats)",
+      "pops": [
+        550,
+        260,
+        120,
+        70
+      ],
+      "seats": 10
+    },
+    {
+      "name": "Skewed 4-state (15 seats)",
+      "pops": [
+        620,
+        210,
+        110,
+        60
+      ],
+      "seats": 15
+    },
+    {
+      "name": "Balanced 4-state (12 seats)",
+      "pops": [
+        300,
+        280,
+        230,
+        190
+      ],
+      "seats": 12
+    },
+    {
+      "name": "Micro-state (8 seats)",
+      "pops": [
+        700,
+        180,
+        90,
+        30
+      ],
+      "seats": 8
+    },
+    {
+      "name": "Close tie (11 seats)",
+      "pops": [
+        400,
+        310,
+        175,
+        115
+      ],
+      "seats": 11
+    },
+    {
+      "name": "Large house (25 seats)",
+      "pops": [
+        510,
+        260,
+        150,
+        80
+      ],
+      "seats": 25
+    }
+  ]
+}

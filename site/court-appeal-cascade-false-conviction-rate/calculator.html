@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Court Appeal Cascades: Why Independent Review Multiplies Safety</title>
+<meta name="description" content="Adjust stage error, appeal tiers, and deference correlation (rubber-stamping)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #906 · Constitutional Math, Fair Division, Deterrence &amp; Regulatory Design</div>
+  <h1>Adjust stage error, appeal tiers, and deference correlation (rubber-stamping)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Stage false-positive e (%) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="1" max="20" step="1" value="5"></div>
+<div class="ctl"><label>Appellate tiers k <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="1" max="5" step="1" value="3"></div>
+<div class="ctl"><label>Deference ρ (0=indep, 0.8=defer) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="0" max="0.9" step="0.05" value="0.4"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Wrongful conviction risk (log scale) across tiers 1 → 5</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { independentError, correlatedError, falseAcquittal } from './js/model.js';
+renderChrome({"brandMain": "εᵏ = errorᵏ", "brandSub": "Appeals Filter", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const re=document.getElementById('r-e'), rk=document.getElementById('r-k'), rr=document.getElementById('r-r');
+function render() {
+  const e=+re.value/100, k=+rk.value, rho=+rr.value;
+  const ind=independentError(e,k), cor=correlatedError(e,k,rho);
+  document.getElementById('l-e').textContent=`${+re.value}%`;
+  document.getElementById('l-k').textContent=`${k}`;
+  document.getElementById('l-r').textContent=rho.toFixed(2);
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${(ind*100).toFixed(4)}%</b><span>Independent</span></div><div class="kpi bad"><b>${(cor*100).toFixed(3)}%</b><span>With ρ=${rho.toFixed(2)}</span></div><div class="kpi warn"><b>${(cor/ind).toFixed(1)}×</b><span>Deference penalty</span></div><div class="kpi"><b>${(falseAcquittal(0.08,k)*100).toFixed(1)}%</b><span>False acquit (8%)</span></div>`;
+  document.getElementById('cc-note').textContent = `Because appellate courts review the SAME trial record, ρ > 0 dominates real-world error floors.`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(1,5,55,W-25), sy=scale(-6,0,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d1='', d2='';
+  for (let i=1;i<=5;i++) {
+    d1+=`${i===1?'M':'L'}${sx(i)},${sy(Math.max(-6,Math.log10(independentError(e,i))))}`;
+    d2+=`${i===1?'M':'L'}${sx(i)},${sy(Math.max(-6,Math.log10(correlatedError(e,i,rho))))}`;
+  }
+  svg('path',{d:d1,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('path',{d:d2,fill:'none',stroke:COL.terra,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(k),cy:sy(Math.max(-6,Math.log10(cor))),r:5,fill:COL.terra},g);
+  text(g,W/2,165,'Number of court tiers (1 → 5)',{'text-anchor':'middle','font-size':10});
+}
+[re,rk,rr].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

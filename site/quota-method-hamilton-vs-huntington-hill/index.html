@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Hamilton vs. Huntington–Hill: Who Gets the Last Seat?</title>
+<meta name="description" content="Why does the U.S. House use a geometric mean √(n(n+1)) instead of normal decimal rounding to divide seats?">
+<meta property="og:title" content="Hamilton vs. Huntington–Hill: Who Gets the Last Seat?">
+<meta property="og:description" content="Why does the U.S. House use a geometric mean √(n(n+1)) instead of normal decimal rounding to divide seats?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #904 · Constitutional Math, Fair Division, Deterrence &amp; Regulatory Design · VidhiAtlas · GLOBAL · US · IN</div>
+  <h1>Why does the U.S. House use a geometric mean √(n(n+1)) instead of normal decimal rounding to divide seats?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Geometric threshold √(n(n+1)) vs. arithmetic midpoint (n + 0.5) gap</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">The gap is largest at n=1 (−0.086 seats) and shrinks rapidly for big states.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Hamilton vs. Huntington–Hill seats across 6 sample unions</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Hamilton suffers from the famous <strong>Alabama paradox</strong>: growing the legislature from 299 to 300 seats can mathematically cause a state to LOSE a seat! Huntington–Hill eliminates that paradox permanently by using monotonic priority divisors.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Huntington–Hill</strong> avoids the Alabama paradox completely.</li><li>The geometric mean <strong>√(n(n+1))</strong> gives small states a subtle rounding advantage.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hamilton, huntingtonHill, hhThreshold } from './js/model.js';
+renderChrome({"brandMain": "√(n(n+1))", "brandSub": "Apportionment", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+document.getElementById('thesis').innerHTML = `At <strong>n = 1 → 2 seats</strong>, Huntington–Hill switches at <strong>${hhThreshold(1).toFixed(3)}</strong> instead of 1.500 — a <strong>−0.086 seat bonus</strong> for small states! By n = 20, the gap shrinks to just <strong>${(hhThreshold(20) - 20.5).toFixed(4)}</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${hhThreshold(1).toFixed(3)}</b><span>HH threshold n=1</span></div><div class="kpi warn"><b>1.500</b><span>Hamilton midpoint</span></div><div class="kpi"><b>−0.086</b><span>Small-state shift</span></div><div class="kpi good"><b>${(hhThreshold(20)-20.5).toFixed(4)}</b><span>Gap at n=20</span></div>`;
+const W = 680, H = 220, sx = scale(1, 20, 50, W - 25), sy = scale(-0.10, 0.01, 180, 26);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 50, y1: sy(0), x2: W - 25, y2: sy(0), stroke: COL.line2 }, g);
+let d = '';
+for (let n = 1; n <= 20; n++) {
+  const gap = hhThreshold(n) - (n + 0.5);
+  d += `${n===1?'M':'L'}${sx(n)},${sy(gap)}`;
+  svg('circle', { cx: sx(n), cy: sy(gap), r: 3.5, fill: COL.teal }, g);
+}
+svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2 }, g);
+text(g, W / 2, 202, 'Current seats n (1 → 20)', { 'text-anchor': 'middle', 'font-size': 10 });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Union</th><th class="n">Seats</th><th>Hamilton</th><th>Huntington–Hill</th><th>Diff</th></tr></thead><tbody>` + data.presets.map(pr => {
+  const ha = hamilton(pr.pops, pr.seats), hh = huntingtonHill(pr.pops, pr.seats);
+  const diff = ha.some((v,i)=>v!==hh[i]) ? 'Shifted' : 'Same';
+  return `<tr><td>${pr.name}</td><td class="n">${pr.seats}</td><td>[${ha.join(',')}]</td><td>[${hh.join(',')}]</td><td>${diff}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

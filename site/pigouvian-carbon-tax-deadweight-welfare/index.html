@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Pigouvian Carbon Tax: Harberger Triangle in Reverse</title>
+<meta name="description" content="Why does raising a carbon tax from $0 to $50 save society far more damage than jumping from $50 to $100?">
+<meta property="og:title" content="Pigouvian Carbon Tax: Harberger Triangle in Reverse">
+<meta property="og:description" content="Why does raising a carbon tax from $0 to $50 save society far more damage than jumping from $50 to $100?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #907 · Constitutional Math, Fair Division, Deterrence &amp; Regulatory Design · Setu · GLOBAL · EU · CA</div>
+  <h1>Why does raising a carbon tax from $0 to $50 save society far more damage than jumping from $50 to $100?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Share of maximum welfare gain captured by carbon tax t / SCC</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact parabola: 2(t/D) − (t/D)² — 50% tax captures 75%, 100% captures 100%, 150% drops back to 75%!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Net welfare gain and abatement across tax steps (SCC = $100/t, slope = $2/t²)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Economists love this flat-top parabola: you don't need to know the Social Cost of Carbon to the penny! Even a tax <strong>half</strong> as high as the true damage grabs <strong>75%</strong> of the total social benefit because the cheapest fixes happen first.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Share of optimal welfare = <strong>2(t/D) − (t/D)²</strong>.</li><li>A tax at <strong>50% of SCC</strong> captures <strong>75%</strong> of the maximum gain.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { abatementQ, netWelfareGain, shareOfMaxGain } from './js/model.js';
+renderChrome({"brandMain": "ΔW = ½·Δt·ΔQ", "brandSub": "Pigouvian Tax", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+document.getElementById('thesis').innerHTML = `If social carbon damage is <strong>$100/t</strong>, just a <strong>$50/t tax</strong> already captures <strong>${fmt.pct(shareOfMaxGain(50,100),0)}</strong> of the maximum welfare gain! Going to $100/t adds the final <strong>25%</strong> — and overshooting to $125/t loses welfare symmetrically!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>75%</b><span>Gain at 50% tax</span></div><div class="kpi good"><b>100%</b><span>Peak at $100/t</span></div><div class="kpi warn"><b>93.8%</b><span>Gain at $75/t</span></div><div class="kpi bad"><b>−6.3%</b><span>Overshoot at $125</span></div>`;
+const W = 680, H = 220, sx = scale(0, 150, 50, W - 25), sy = scale(0, 1.08, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+let d = '';
+for (let t = 0; t <= 150; t += 2) d += `${t===0?'M':'L'}${sx(t)},${sy(Math.max(0, shareOfMaxGain(t, 100)))}`;
+svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+data.taxLevels.forEach(tl => {
+  const s = shareOfMaxGain(tl.tax, 100);
+  svg('circle', { cx: sx(tl.tax), cy: sy(Math.max(0, s)), r: 4.5, fill: tl.tax > 100 ? COL.terra : COL.teal }, g);
+});
+text(g, W / 2, 202, 'Carbon tax ($/t) vs. $100/t social cost of carbon', { 'text-anchor': 'middle', 'font-size': 10 });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Policy</th><th class="n">Tax ($/t)</th><th class="n">Abated (t)</th><th class="n">Net Gain ($)</th><th class="n">% of Max</th></tr></thead><tbody>` + data.taxLevels.map(tl => `<tr><td>${tl.name}</td><td class="n">$${tl.tax}</td><td class="n">${abatementQ(tl.tax,2).toFixed(1)}</td><td class="n">$${netWelfareGain(tl.tax,100,2).toFixed(0)}</td><td class="n">${(shareOfMaxGain(tl.tax,100)*100).toFixed(1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Shapley–Shubik Power: Who Turns the Coalition Key?</title>
+<meta name="description" content="Adjust 3 party weights and quota to see exact pivotal coalition orderings">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #902 · Constitutional Math, Fair Division, Deterrence &amp; Regulatory Design</div>
+  <h1>Adjust 3 party weights and quota to see exact pivotal coalition orderings</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Party A <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="1" max="70" step="1" value="45"></div>
+<div class="ctl"><label>Party B <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="1" max="70" step="1" value="45"></div>
+<div class="ctl"><label>Party C <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="1" max="40" step="1" value="10"></div>
+<div class="ctl"><label>Quota fraction <span class="v" id="l-q"></span></label><input id="r-q" type="range" min="0.50" max="0.90" step="0.01" value="0.51"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Seat share (gray) vs. Shapley–Shubik power (teal/terracotta)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { shapleyShubik } from './js/model.js';
+renderChrome({"brandMain": "φᵢ = piv / n!", "brandSub": "Shapley-Shubik", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra = document.getElementById('r-a'), rb = document.getElementById('r-b'), rc = document.getElementById('r-c'), rq = document.getElementById('r-q');
+function render() {
+  const w = [+ra.value, +rb.value, +rc.value], tot = w[0] + w[1] + w[2];
+  const q = Math.min(tot, Math.floor(tot * +rq.value) + 1);
+  const r = shapleyShubik(w, q);
+  document.getElementById('l-a').textContent = w[0]; document.getElementById('l-b').textContent = w[1];
+  document.getElementById('l-c').textContent = w[2]; document.getElementById('l-q').textContent = `${q} / ${tot}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi"><b>${fmt.pct(r.power[0], 1)}</b><span>A power</span></div><div class="kpi"><b>${fmt.pct(r.power[1], 1)}</b><span>B power</span></div><div class="kpi ${r.power[2]===0?'bad':'good'}"><b>${fmt.pct(r.power[2], 1)}</b><span>C power</span></div><div class="kpi warn"><b>${r.piv.join('/')}</b><span>Pivots (of 6)</span></div>`;
+  document.getElementById('cc-note').textContent = r.power[2] > r.seatShare[2] * 1.1 ? `Party C punches ${(r.power[2]/r.seatShare[2]).toFixed(2)}× above its seat weight!` : `Power sums exactly to 100.0% across all players.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 180, sy = scale(0, 1, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  ['A', 'B', 'C'].forEach((nm, i) => {
+    const x = 90 + i * 160;
+    svg('rect', { x, y: sy(r.seatShare[i]), width: 36, height: Math.max(2, 145 - sy(r.seatShare[i])), rx: 3, fill: COL.line2 }, g);
+    svg('rect', { x: x + 42, y: sy(r.power[i]), width: 36, height: Math.max(2, 145 - sy(r.power[i])), rx: 3, fill: r.power[i] === 0 ? COL.terra : COL.teal }, g);
+    text(g, x + 39, 165, `Party ${nm}`, { 'text-anchor': 'middle', 'font-size': 11 });
+    text(g, x + 60, sy(r.power[i]) - 4, fmt.pct(r.power[i], 0), { 'text-anchor': 'middle', 'font-size': 10 });
+  });
+}
+[ra, rb, rc, rq].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

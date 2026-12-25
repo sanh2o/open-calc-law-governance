@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "num": 902,
+    "slug": "shapley-shubik-coalition-power-index",
+    "title": "Shapley–Shubik Power: Who Turns the Coalition Key?",
+    "question": "If parties join a governing coalition one by one in random order, how often is each party the decisive closer?",
+    "parent": "VidhiAtlas",
+    "section": "BS",
+    "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "presets": [
+    {
+      "name": "45 / 45 / 10 (q=51)",
+      "weights": [
+        45,
+        45,
+        10
+      ],
+      "quota": 51
+    },
+    {
+      "name": "51 / 25 / 24 (q=51)",
+      "weights": [
+        51,
+        25,
+        24
+      ],
+      "quota": 51
+    },
+    {
+      "name": "40 / 35 / 15 / 10 (q=51)",
+      "weights": [
+        40,
+        35,
+        15,
+        10
+      ],
+      "quota": 51
+    },
+    {
+      "name": "50 / 30 / 15 / 5 (q=51)",
+      "weights": [
+        50,
+        30,
+        15,
+        5
+      ],
+      "quota": 51
+    },
+    {
+      "name": "35 / 35 / 20 / 10 (q=67)",
+      "weights": [
+        35,
+        35,
+        20,
+        10
+      ],
+      "quota": 67
+    },
+    {
+      "name": "25 / 25 / 25 / 25 (q=51)",
+      "weights": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "quota": 51
+    }
+  ]
+}

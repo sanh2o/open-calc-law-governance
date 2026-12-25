@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 909,
+    "slug": "sunset-review-statute-stock-equilibrium",
+    "title": "Statute Stock Equilibrium: Why Laws Pile Up Without Sunsets",
+    "question": "If a parliament passes 200 new rules a year and only repeals 2% of old ones, how big does the rulebook grow?",
+    "parent": "VidhiAtlas",
+    "section": "BS",
+    "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "regimes": [
+    {
+      "name": "No sunset (μ=1%)",
+      "mu": 0.01
+    },
+    {
+      "name": "Rare repeal (μ=2%)",
+      "mu": 0.02
+    },
+    {
+      "name": "20-yr review (μ=5%)",
+      "mu": 0.05
+    },
+    {
+      "name": "10-yr sunset (μ=10%)",
+      "mu": 0.1
+    },
+    {
+      "name": "7-yr sunset (μ=14.3%)",
+      "mu": 0.14285714285714285
+    },
+    {
+      "name": "5-yr sunset (μ=20%)",
+      "mu": 0.2
+    }
+  ]
+}

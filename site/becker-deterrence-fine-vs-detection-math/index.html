@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Becker’s Deterrence Equation: Fine vs. Catch Rate</title>
+<meta name="description" content="If illegal gain is $1,000 and you only catch 5% of violators, how huge must the fine be just to break even?">
+<meta property="og:title" content="Becker’s Deterrence Equation: Fine vs. Catch Rate">
+<meta property="og:description" content="If illegal gain is $1,000 and you only catch 5% of violators, how huge must the fine be just to break even?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #903 · Constitutional Math, Fair Division, Deterrence &amp; Regulatory Design · VidhiAtlas · GLOBAL · US · IN</div>
+  <h1>If illegal gain is $1,000 and you only catch 5% of violators, how huge must the fine be just to break even?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Statutory fine vs. Becker break-even fine (p·F ≥ G) ratio across violations</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Values below 1.0× (terracotta) mean crime pays in expected value!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Expected penalty vs. illicit gain across 6 real-world scenarios</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Becker's famous trade-off explains why societies rarely push fines to infinity even though fines are cheaper to raise than policing: <strong>judgment-proof offenders</strong> can't pay a $10M ticket for speeding, and extreme fines erode public legitimacy.</p><p>In practice, raising audit rates from 2% to 10% slashes the required fine by 5× instantly.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Break-even fine <strong>F* = G / p</strong> explodes hyperbolically as enforcement weakens.</li><li>Raising catch rate from <strong>2% → 10%</strong> cuts required fine by <strong>5×</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { expectedFine, breakEvenFine, deters } from './js/model.js';
+renderChrome({"brandMain": "E = p · F", "brandSub": "Becker Deterrence", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const fe0 = breakEvenFine(1000, 0.05), fe1 = breakEvenFine(1000, 0.5);
+document.getElementById('thesis').innerHTML = `To deter a <strong>$1,000</strong> violation, catching 50% requires a <strong>$${fe1.toLocaleString()}</strong> fine. Drop enforcement to 5% and the break-even fine explodes 10× to <strong>$${fe0.toLocaleString()}</strong> — showing why weak audits force extreme penalties!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>$${fe1.toLocaleString()}</b><span>Fine @ p=50%</span></div><div class="kpi bad"><b>$${fe0.toLocaleString()}</b><span>Fine @ p=5%</span></div><div class="kpi warn"><b>${(expectedFine(0.02,10000)/5000).toFixed(2)}×</b><span>Tax audit ratio</span></div><div class="kpi good"><b>${(expectedFine(0.1,100)/3).toFixed(1)}×</b><span>Fare check ratio</span></div>`;
+const W = 680, H = 220, sy = scale(0, 4, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 45, y1: sy(1), x2: W - 20, y2: sy(1), stroke: COL.ink2, 'stroke-dasharray': '4 3' }, g);
+data.presets.forEach((pr, i) => {
+  const ratio = Math.min(4, expectedFine(pr.p, pr.fine) / pr.gain);
+  const x = 58 + i * 100;
+  svg('rect', { x, y: sy(ratio), width: 44, height: Math.max(2, 180 - sy(ratio)), rx: 3, fill: deters(pr.gain, pr.p, pr.fine) ? COL.teal : COL.terra }, g);
+  text(g, x + 22, 198, pr.name.split(' (')[0].slice(0, 11), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 22, sy(ratio) - 5, `${(expectedFine(pr.p, pr.fine)/pr.gain).toFixed(2)}×`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Violation</th><th class="n">Gain</th><th class="n">Catch p</th><th class="n">Fine</th><th class="n">p·F / G</th><th>Deters?</th></tr></thead><tbody>` + data.presets.map(pr => {
+  const r = expectedFine(pr.p, pr.fine) / pr.gain;
+  return `<tr><td>${pr.name}</td><td class="n">$${pr.gain.toLocaleString()}</td><td class="n">${(pr.p*100).toFixed(0)}%</td><td class="n">$${pr.fine.toLocaleString()}</td><td class="n">${r.toFixed(2)}×</td><td>${r >= 1 ? 'Yes' : 'No'}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

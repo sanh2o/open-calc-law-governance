@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 907,
+    "slug": "pigouvian-carbon-tax-deadweight-welfare",
+    "title": "Pigouvian Carbon Tax: Harberger Triangle in Reverse",
+    "question": "Why does raising a carbon tax from $0 to $50 save society far more damage than jumping from $50 to $100?",
+    "parent": "Setu",
+    "section": "BS",
+    "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "CA"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "taxLevels": [
+    {
+      "name": "$0 / t (none)",
+      "tax": 0
+    },
+    {
+      "name": "$25 / t (25%)",
+      "tax": 25
+    },
+    {
+      "name": "$50 / t (50%)",
+      "tax": 50
+    },
+    {
+      "name": "$75 / t (75%)",
+      "tax": 75
+    },
+    {
+      "name": "$100 / t (optimal)",
+      "tax": 100
+    },
+    {
+      "name": "$125 / t (overshoot)",
+      "tax": 125
+    }
+  ]
+}

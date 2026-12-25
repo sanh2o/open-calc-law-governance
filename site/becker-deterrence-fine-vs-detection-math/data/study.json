@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 903,
+    "slug": "becker-deterrence-fine-vs-detection-math",
+    "title": "Becker’s Deterrence Equation: Fine vs. Catch Rate",
+    "question": "If illegal gain is $1,000 and you only catch 5% of violators, how huge must the fine be just to break even?",
+    "parent": "VidhiAtlas",
+    "section": "BS",
+    "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "presets": [
+    {
+      "name": "Fare evasion (G=$3, p=10%)",
+      "gain": 3,
+      "p": 0.1,
+      "fine": 100
+    },
+    {
+      "name": "Speeding (G=$25, p=5%)",
+      "gain": 25,
+      "p": 0.05,
+      "fine": 250
+    },
+    {
+      "name": "Parking ticket (G=$20, p=25%)",
+      "gain": 20,
+      "p": 0.25,
+      "fine": 60
+    },
+    {
+      "name": "Tax underreport (G=$5,000, p=2%)",
+      "gain": 5000,
+      "p": 0.02,
+      "fine": 10000
+    },
+    {
+      "name": "Dumping waste (G=$10,000, p=8%)",
+      "gain": 10000,
+      "p": 0.08,
+      "fine": 50000
+    },
+    {
+      "name": "Insider trade (G=$50,000, p=15%)",
+      "gain": 50000,
+      "p": 0.15,
+      "fine": 150000
+    }
+  ]
+}

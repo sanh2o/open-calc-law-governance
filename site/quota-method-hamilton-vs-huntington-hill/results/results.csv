@@ -1,0 +1,7 @@
+name,pops,seats
+"4-state test (10 seats)",[550,260,120,70],10
+"Skewed 4-state (15 seats)",[620,210,110,60],15
+"Balanced 4-state (12 seats)",[300,280,230,190],12
+"Micro-state (8 seats)",[700,180,90,30],8
+"Close tie (11 seats)",[400,310,175,115],11
+"Large house (25 seats)",[510,260,150,80],25

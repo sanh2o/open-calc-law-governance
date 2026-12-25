@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "num": 905,
+    "slug": "fair-division-adjusted-winner-point-split",
+    "title": "Adjusted Winner: Envy-Free Split With One Fractional Asset",
+    "question": "How can two disputing parties divide assets with 100 points each so both end up strictly happier than 50%?",
+    "parent": "VidhiAtlas",
+    "section": "BS",
+    "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cases": [
+    {
+      "name": "Divorce estate",
+      "items": [
+        "House",
+        "Car",
+        "Savings",
+        "Art"
+      ],
+      "a": [
+        45,
+        10,
+        35,
+        10
+      ],
+      "b": [
+        25,
+        25,
+        30,
+        20
+      ]
+    },
+    {
+      "name": "Startup breakup",
+      "items": [
+        "IP",
+        "Brand",
+        "Cash",
+        "Clients"
+      ],
+      "a": [
+        50,
+        20,
+        20,
+        10
+      ],
+      "b": [
+        20,
+        35,
+        30,
+        15
+      ]
+    },
+    {
+      "name": "Border treaty",
+      "items": [
+        "Port",
+        "Valley",
+        "Rail",
+        "Water"
+      ],
+      "a": [
+        40,
+        15,
+        20,
+        25
+      ],
+      "b": [
+        15,
+        40,
+        20,
+        25
+      ]
+    },
+    {
+      "name": "Roommate move",
+      "items": [
+        "Sofa",
+        "Desk",
+        "TV",
+        "Kitchen"
+      ],
+      "a": [
+        35,
+        30,
+        20,
+        15
+      ],
+      "b": [
+        20,
+        10,
+        45,
+        25
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Pigouvian Carbon Tax: Harberger Triangle in Reverse</title>
+<meta name="description" content="Vary the tax rate relative to social damage to explore the quadratic peak">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #907 · Constitutional Math, Fair Division, Deterrence &amp; Regulatory Design</div>
+  <h1>Vary the tax rate relative to social damage to explore the quadratic peak</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Social cost of carbon D ($/t) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="40" max="200" step="10" value="100"></div>
+<div class="ctl"><label>Actual tax t ($/t) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="0" max="250" step="5" value="50"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Net welfare curve (peaks flatly at t = D)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { abatementQ, netWelfareGain, shareOfMaxGain } from './js/model.js';
+renderChrome({"brandMain": "ΔW = ½·Δt·ΔQ", "brandSub": "Pigouvian Tax", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd=document.getElementById('r-d'), rt=document.getElementById('r-t');
+function render() {
+  const D=+rd.value, t=+rt.value, pct=shareOfMaxGain(t,D), gNet=netWelfareGain(t,D,2), gMax=netWelfareGain(D,D,2);
+  document.getElementById('l-d').textContent=`$${D}/t`; document.getElementById('l-t').textContent=`$${t}/t`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${pct>0.7?'good':'warn'}"><b>${(pct*100).toFixed(1)}%</b><span>Share of peak gain</span></div><div class="kpi"><b>$${Math.round(gNet).toLocaleString()}</b><span>Net welfare gain</span></div><div class="kpi warn"><b>$${Math.round(gMax-gNet).toLocaleString()}</b><span>Residual DWL</span></div><div class="kpi"><b>${t>D?'OVER':'UNDER'}</b><span>vs SCC</span></div>`;
+  document.getElementById('cc-note').textContent = `Because the peak is flat, missing the true SCC by ±25% still captures 93.8% of maximum welfare!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(0,250,48,W-20), sy=scale(-0.5,1.08,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('line',{x1:48,y1:sy(0),x2:W-20,y2:sy(0),stroke:COL.line2},g);
+  let d=''; for(let x=0;x<=250;x+=5) d+=`${x===0?'M':'L'}${sx(x)},${sy(Math.max(-0.5,shareOfMaxGain(x,D)))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(t),cy:sy(Math.max(-0.5,pct)),r:5.5,fill:t>D?COL.terra:COL.teal},g);
+  text(g,W/2,165,'Carbon tax ($/t) — vertical peak at t = D',{'text-anchor':'middle','font-size':10});
+}
+[rd,rt].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

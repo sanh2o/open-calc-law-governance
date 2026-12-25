@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 910,
+    "slug": "citizens-assembly-stratified-sampling-moe",
+    "title": "Citizens’ Assemblies: How Tiny Can a Mirror of a Nation Be?",
+    "question": "Can a random room of 100 citizens really represent 50 million people — and how wide is its margin of error?",
+    "parent": "VidhiAtlas",
+    "section": "BS",
+    "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "CA"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "panels": [
+    {
+      "name": "Jury (12)",
+      "n": 12
+    },
+    {
+      "name": "Mini-public (50)",
+      "n": 50
+    },
+    {
+      "name": "Ireland Assembly (99)",
+      "n": 99
+    },
+    {
+      "name": "France Climate (150)",
+      "n": 150
+    },
+    {
+      "name": "Large panel (400)",
+      "n": 400
+    },
+    {
+      "name": "National poll (1,067)",
+      "n": 1067
+    }
+  ]
+}

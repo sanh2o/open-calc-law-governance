@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 908,
+    "slug": "regulatory-compliance-fixed-cost-sme-cliff",
+    "title": "Regulatory Fixed Costs: The Silent Small-Business Moat",
+    "question": "Why does a single $50,000 annual compliance audit barely tickle a giant firm while crushing a 5-person startup?",
+    "parent": "Setu",
+    "section": "BS",
+    "section_name": "Constitutional Math, Fair Division, Deterrence & Regulatory Design",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "firms": [
+    {
+      "name": "Micro (3 staff)",
+      "staff": 3
+    },
+    {
+      "name": "Startup (5 staff)",
+      "staff": 5
+    },
+    {
+      "name": "Small (15 staff)",
+      "staff": 15
+    },
+    {
+      "name": "Mid (50 staff)",
+      "staff": 50
+    },
+    {
+      "name": "Large (200 staff)",
+      "staff": 200
+    },
+    {
+      "name": "Giant (1,000 staff)",
+      "staff": 1000
+    }
+  ]
+}

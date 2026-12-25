@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Shapley–Shubik Power: Who Turns the Coalition Key?</title>
+<meta name="description" content="If parties join a governing coalition one by one in random order, how often is each party the decisive closer?">
+<meta property="og:title" content="Shapley–Shubik Power: Who Turns the Coalition Key?">
+<meta property="og:description" content="If parties join a governing coalition one by one in random order, how often is each party the decisive closer?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #902 · Constitutional Math, Fair Division, Deterrence &amp; Regulatory Design · VidhiAtlas · GLOBAL · EU · US</div>
+  <h1>If parties join a governing coalition one by one in random order, how often is each party the decisive closer?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Party 1 (gray) vs. smallest party Shapley–Shubik power (teal/terracotta)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Shapley–Shubik counts how often each member crosses the quota in all n! arrival orders.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact permutation power index across 6 parliaments</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Unlike Banzhaf (which assumes all subsets equally likely), Shapley–Shubik tracks <strong>sequential bargaining</strong> — directly matching how coalition governments actually assemble one partner at a time!</p><p>Notice the efficiency property: every permutation has exactly ONE pivotal player, so Shapley–Shubik shares always partition 100% of the pie cleanly.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Crossing the <strong>dictator quota (50%+)</strong> drops every other party to <strong>0%</strong>.</li><li>In a hung <strong>[45, 45, 10]</strong> body, power splits <strong>1/3 each</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { shapleyShubik } from './js/model.js';
+renderChrome({"brandMain": "φᵢ = piv / n!", "brandSub": "Shapley-Shubik", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const r0 = shapleyShubik([45, 45, 10], 51), r1 = shapleyShubik([51, 25, 24], 51);
+document.getElementById('thesis').innerHTML = `In <strong>[45, 45, 10] (q=51)</strong>, the 10-seat party is pivotal in <strong>${fmt.pct(r0.power[2], 1)}</strong> of all 6 coalition orders (<strong>3.3×</strong> its seat share!). Cross 50% to <strong>[51, 25, 24]</strong> and the minority parties crash straight to <strong>${fmt.pct(r1.power[2], 1)}</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.pct(r0.power[2], 1)}</b><span>10-seat kingmaker</span></div><div class="kpi bad"><b>${fmt.pct(r1.power[1], 1)}</b><span>25-seat minority</span></div><div class="kpi"><b>3.33×</b><span>Leverage ratio</span></div><div class="kpi warn"><b>n! exact</b><span>All orderings</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.presets.forEach((pr, i) => {
+  const res = shapleyShubik(pr.weights, pr.quota);
+  const x = 50 + i * 102;
+  svg('rect', { x, y: sy(res.power[0]), width: 26, height: Math.max(2, 180 - sy(res.power[0])), rx: 3, fill: COL.line2 }, g);
+  svg('rect', { x: x + 30, y: sy(res.power.at(-1)), width: 26, height: Math.max(2, 180 - sy(res.power.at(-1))), rx: 3, fill: res.power.at(-1) === 0 ? COL.terra : COL.teal }, g);
+  text(g, x + 28, 198, pr.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Parliament</th><th class="n">Quota</th><th class="n">n!</th><th>Seat %</th><th>Shapley–Shubik %</th></tr></thead><tbody>` + data.presets.map(pr => {
+  const r = shapleyShubik(pr.weights, pr.quota);
+  return `<tr><td>${pr.name}</td><td class="n">${pr.quota}</td><td class="n">${r.totalPerms}</td><td>${r.seatShare.map(x=>(x*100).toFixed(0)).join(' / ')}</td><td>${r.power.map(x=>(x*100).toFixed(1)).join(' / ')}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

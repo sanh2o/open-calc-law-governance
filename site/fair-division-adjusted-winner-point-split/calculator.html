@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Adjusted Winner: Envy-Free Split With One Fractional Asset</title>
+<meta name="description" content="Adjust Alice&#x27;s weights on Item 1 vs. Item 2 (normalized to 100 each)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #905 · Constitutional Math, Fair Division, Deterrence &amp; Regulatory Design</div>
+  <h1>Adjust Alice&#x27;s weights on Item 1 vs. Item 2 (normalized to 100 each)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Alice Item 1 weight <span class="v" id="l-a1"></span></label><input id="r-a1" type="range" min="10" max="60" step="1" value="45"></div>
+<div class="ctl"><label>Alice Item 2 weight <span class="v" id="l-a2"></span></label><input id="r-a2" type="range" min="5" max="40" step="1" value="10"></div>
+<div class="ctl"><label>Bob Item 1 weight <span class="v" id="l-b1"></span></label><input id="r-b1" type="range" min="10" max="60" step="1" value="25"></div>
+<div class="ctl"><label>Bob Item 2 weight <span class="v" id="l-b2"></span></label><input id="r-b2" type="range" min="5" max="40" step="1" value="25"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Fraction of each item awarded to Alice (teal) vs. Bob (slate)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { adjustedWinner } from './js/model.js';
+renderChrome({"brandMain": "u₁ = u₂", "brandSub": "Adjusted Winner", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra1=document.getElementById('r-a1'), ra2=document.getElementById('r-a2'), rb1=document.getElementById('r-b1'), rb2=document.getElementById('r-b2');
+function render() {
+  const a1=+ra1.value, a2=+ra2.value, b1=+rb1.value, b2=+rb2.value;
+  const remA = Math.max(2, 100 - a1 - a2), remB = Math.max(2, 100 - b1 - b2);
+  const a = [a1, a2, Math.round(remA * 0.6), remA - Math.round(remA * 0.6)];
+  const b = [b1, b2, Math.round(remB * 0.6), remB - Math.round(remB * 0.6)];
+  const r = adjustedWinner(a, b);
+  document.getElementById('l-a1').textContent = a[0]; document.getElementById('l-a2').textContent = a[1];
+  document.getElementById('l-b1').textContent = b[0]; document.getElementById('l-b2').textContent = b[1];
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${r.totA.toFixed(1)}</b><span>Alice points</span></div><div class="kpi good"><b>${r.totB.toFixed(1)}</b><span>Bob points</span></div><div class="kpi warn"><b>${r.splitIdx>=0?'Item #'+(r.splitIdx+1):'Exact'}</b><span>Fractional item</span></div><div class="kpi"><b>+${(r.totA-50).toFixed(1)}</b><span>Gain vs 50/50</span></div>`;
+  document.getElementById('cc-note').textContent = `Items sorted by value ratio so the single fractional trade maximizes joint surplus.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 180, sx = scale(0, 1, 90, W - 30);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  r.shareA.forEach((f, i) => {
+    const y = 26 + i * 34;
+    svg('rect', { x: 90, y, width: sx(1) - 90, height: 22, rx: 3, fill: COL.line2 }, g);
+    svg('rect', { x: 90, y, width: (sx(1) - 90) * f, height: 22, rx: 3, fill: COL.teal }, g);
+    text(g, 80, y + 15, `Item ${i+1}`, { 'text-anchor': 'end', 'font-size': 11 });
+    text(g, sx(1) - 8, y + 15, `${(f*100).toFixed(0)}% A`, { 'text-anchor': 'end', 'font-size': 10, fill: '#fff' });
+  });
+}
+[ra1, ra2, rb1, rb2].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

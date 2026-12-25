@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Regulatory Fixed Costs: The Silent Small-Business Moat</title>
+<meta name="description" content="Why does a single $50,000 annual compliance audit barely tickle a giant firm while crushing a 5-person startup?">
+<meta property="og:title" content="Regulatory Fixed Costs: The Silent Small-Business Moat">
+<meta property="og:description" content="Why does a single $50,000 annual compliance audit barely tickle a giant firm while crushing a 5-person startup?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #908 · Constitutional Math, Fair Division, Deterrence &amp; Regulatory Design · Setu · GLOBAL · IN · EU · US</div>
+  <h1>Why does a single $50,000 annual compliance audit barely tickle a giant firm while crushing a 5-person startup?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Compliance cost as % of revenue (F=$50k/yr, $100k rev/employee)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Flat rules scale strictly as 1/N — hurting micro-firms 200× harder than incumbents!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Burden across firm sizes ($50,000 flat annual audit)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Even identical rules on paper are economically <strong>regressive</strong> when compliance costs are fixed per entity — creating what economists call a 'regulatory moat' where large incumbents quietly welcome complex rules that crush smaller rivals.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Flat rules scale strictly as <strong>1/N</strong> of firm revenue.</li><li>A <strong>$50k</strong> audit hits a 5-person firm <strong>200× harder</strong> than a 1,000-person giant.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { complianceShare, costPerEmployee, handicapRatio } from './js/model.js';
+renderChrome({"brandMain": "c / N", "brandSub": "SME Cost Cliff", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const s5 = complianceShare(50000, 5), s1000 = complianceShare(50000, 1000);
+document.getElementById('thesis').innerHTML = `A flat <strong>$50,000/yr</strong> audit eats <strong>${fmt.pct(s5,1)}</strong> of a 5-person startup's revenue — vs. just <strong>${fmt.pct(s1000,2)}</strong> for a 1,000-person incumbent. That is a <strong>${handicapRatio(5,1000)}× cost handicap</strong> disguised as a "neutral" rule!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.pct(s5,1)}</b><span>5-staff revenue %</span></div><div class="kpi warn"><b>${fmt.pct(complianceShare(50000,50),1)}</b><span>50-staff revenue %</span></div><div class="kpi good"><b>${fmt.pct(s1000,2)}</b><span>1,000-staff rev %</span></div><div class="kpi bad"><b>200×</b><span>Moat ratio</span></div>`;
+const W = 680, H = 220, sy = scale(0, 0.18, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.firms.forEach((f, i) => {
+  const sh = Math.min(0.18, complianceShare(50000, f.staff)), x = 58 + i * 100;
+  svg('rect', { x, y: sy(sh), width: 44, height: Math.max(2, 180 - sy(sh)), rx: 3, fill: sh > 0.03 ? COL.terra : COL.teal }, g);
+  text(g, x + 22, 198, `${f.staff} ppl`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 22, sy(sh) - 5, fmt.pct(sh, sh < 0.01 ? 2 : 1), { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Firm</th><th class="n">Staff</th><th class="n">Cost/staff</th><th class="n">% of Rev</th><th class="n">vs 1,000-staff</th></tr></thead><tbody>` + data.firms.map(f => `<tr><td>${f.name}</td><td class="n">${f.staff}</td><td class="n">$${Math.round(costPerEmployee(50000,f.staff)).toLocaleString()}</td><td class="n">${(complianceShare(50000,f.staff)*100).toFixed(2)}%</td><td class="n">${handicapRatio(f.staff,1000).toFixed(1)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

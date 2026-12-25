@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Hamilton vs. Huntington–Hill: Who Gets the Last Seat?</title>
+<meta name="description" content="Change 4 state populations and house size to hunt for Hamilton vs. HH flips">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #904 · Constitutional Math, Fair Division, Deterrence &amp; Regulatory Design</div>
+  <h1>Change 4 state populations and house size to hunt for Hamilton vs. HH flips</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>State A pop <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="100" max="800" step="10" value="550"></div>
+<div class="ctl"><label>State B pop <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="80" max="400" step="10" value="260"></div>
+<div class="ctl"><label>State C pop <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="40" max="250" step="10" value="120"></div>
+<div class="ctl"><label>State D pop <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="15" max="150" step="5" value="30"></div>
+<div class="ctl"><label>Total seats <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="5" max="30" step="1" value="8"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Hamilton (gray) vs. Huntington–Hill (teal) seat counts</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hamilton, huntingtonHill, hhThreshold } from './js/model.js';
+renderChrome({"brandMain": "√(n(n+1))", "brandSub": "Apportionment", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra = document.getElementById('r-a'), rb = document.getElementById('r-b'), rc = document.getElementById('r-c'), rd = document.getElementById('r-d'), rs = document.getElementById('r-s');
+function render() {
+  const pops = [+ra.value, +rb.value, +rc.value, +rd.value], seats = +rs.value;
+  const ha = hamilton(pops, seats), hh = huntingtonHill(pops, seats);
+  document.getElementById('l-a').textContent = pops[0]; document.getElementById('l-b').textContent = pops[1];
+  document.getElementById('l-c').textContent = pops[2]; document.getElementById('l-d').textContent = pops[3];
+  document.getElementById('l-s').textContent = seats;
+  const same = ha.every((v, i) => v === hh[i]);
+  document.getElementById('ck').innerHTML = `<div class="kpi"><b>[${ha.join(',')}]</b><span>Hamilton</span></div><div class="kpi good"><b>[${hh.join(',')}]</b><span>Huntington–Hill</span></div><div class="kpi ${same?'good':'warn'}"><b>${same?'IDENTICAL':'FLIP!'}</b><span>Comparison</span></div><div class="kpi"><b>${hh[3]}</b><span>Smallest state</span></div>`;
+  document.getElementById('cc-note').textContent = same ? 'Both formulas agree on this union.' : 'A seat shifted between states because √(n(n+1)) sits below n+0.5!';
+  const host = clear(document.getElementById('cc')), W = 560, H = 180, mx = Math.max(...ha, ...hh, 1), sy = scale(0, mx, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  ['A','B','C','D'].forEach((nm, i) => {
+    const x = 75 + i * 118;
+    svg('rect', { x, y: sy(ha[i]), width: 28, height: Math.max(2, 145 - sy(ha[i])), rx: 3, fill: COL.line2 }, g);
+    svg('rect', { x: x + 32, y: sy(hh[i]), width: 28, height: Math.max(2, 145 - sy(hh[i])), rx: 3, fill: ha[i]!==hh[i] ? COL.terra : COL.teal }, g);
+    text(g, x + 30, 165, `State ${nm}`, { 'text-anchor': 'middle', 'font-size': 11 });
+  });
+}
+[ra, rb, rc, rd, rs].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

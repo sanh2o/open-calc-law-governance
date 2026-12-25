@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Citizens’ Assemblies: How Tiny Can a Mirror of a Nation Be?</title>
+<meta name="description" content="Can a random room of 100 citizens really represent 50 million people — and how wide is its margin of error?">
+<meta property="og:title" content="Citizens’ Assemblies: How Tiny Can a Mirror of a Nation Be?">
+<meta property="og:description" content="Can a random room of 100 citizens really represent 50 million people — and how wide is its margin of error?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #910 · Constitutional Math, Fair Division, Deterrence &amp; Regulatory Design · VidhiAtlas · GLOBAL · EU · CA</div>
+  <h1>Can a random room of 100 citizens really represent 50 million people — and how wide is its margin of error?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>95% margin of error (± percentage points) at p = 0.5 across panel sizes</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Halving margin of error always requires 4× as many citizens — independent of country population!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Precision of classic juries, assemblies, and polls</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That is the pure miracle of probability theory: a tiny 1,000-person room drawn fairly from 1.4 billion citizens holds the exact same sampling precision as one drawn from a small city!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Precision improves as <strong>1/√n</strong> — independent of country size!</li><li><strong>n = 1,067</strong> locks in <strong>±3.0 pp</strong> at 95% confidence.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { marginOfError, fpcFactor, requiredSample } from './js/model.js';
+renderChrome({"brandMain": "±1.96√(pq/n)", "brandSub": "Civic Sortition", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+document.getElementById('thesis').innerHTML = `A <strong>99-person citizens’ assembly</strong> mirrors 5 million or 1.4 billion citizens within <strong>±${(marginOfError(99)*100).toFixed(1)} pp</strong> (95% CI)! To slice that error in half to <strong>±3.0 pp</strong>, you need <strong>${requiredSample(0.03).toLocaleString()} citizens</strong> — regardless of how huge the country is!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>±${(marginOfError(12)*100).toFixed(1)} pp</b><span>12-person jury</span></div><div class="kpi warn"><b>±${(marginOfError(99)*100).toFixed(1)} pp</b><span>99-seat assembly</span></div><div class="kpi good"><b>±${(marginOfError(400)*100).toFixed(1)} pp</b><span>400-seat panel</span></div><div class="kpi good"><b>±${(marginOfError(1067)*100).toFixed(1)} pp</b><span>1,067-person poll</span></div>`;
+const W = 680, H = 220, sy = scale(0, 0.30, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.panels.forEach((pl, i) => {
+  const m = marginOfError(pl.n), x = 58 + i * 100;
+  svg('rect', { x, y: sy(m), width: 44, height: Math.max(2, 180 - sy(m)), rx: 3, fill: m > 0.08 ? COL.terra : COL.teal }, g);
+  text(g, x + 22, 198, `n=${pl.n}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 22, sy(m) - 5, `±${(m*100).toFixed(1)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Panel</th><th class="n">Size n</th><th class="n">95% MOE (p=0.5)</th><th class="n">FPC (N=1,000)</th><th class="n">FPC (N=50M)</th></tr></thead><tbody>` + data.panels.map(pl => {
+  const m = marginOfError(pl.n);
+  return `<tr><td>${pl.name}</td><td class="n">${pl.n}</td><td class="n">±${(m*100).toFixed(2)} pp</td><td class="n">${fpcFactor(pl.n,1000).toFixed(3)}</td><td class="n">${fpcFactor(pl.n,50e6).toFixed(5)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Adjusted Winner: Envy-Free Split With One Fractional Asset</title>
+<meta name="description" content="How can two disputing parties divide assets with 100 points each so both end up strictly happier than 50%?">
+<meta property="og:title" content="Adjusted Winner: Envy-Free Split With One Fractional Asset">
+<meta property="og:description" content="How can two disputing parties divide assets with 100 points each so both end up strictly happier than 50%?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #905 · Constitutional Math, Fair Division, Deterrence &amp; Regulatory Design · VidhiAtlas · GLOBAL · US · EU</div>
+  <h1>How can two disputing parties divide assets with 100 points each so both end up strictly happier than 50%?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Equalized utility points (out of 100) won by BOTH parties</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Values above 50 prove both sides strictly gain from trading on preference differences!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact Adjusted Winner settlements across 4 disputes</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Adjusted Winner actually beats Solomon's sword mathematically: instead of chopping everything in half (50/50 each), trading the items you care less about lets BOTH sides walk away feeling like they won the majority!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Guarantees <strong>envy-free, equitable, Pareto-optimal</strong> division for 2 players.</li><li>Splits <strong>at most one</strong> contested item by ratio order.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { adjustedWinner } from './js/model.js';
+renderChrome({"brandMain": "u₁ = u₂", "brandSub": "Adjusted Winner", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const c0 = adjustedWinner([45,10,35,10], [25,25,30,20]);
+document.getElementById('thesis').innerHTML = `In the classic <strong>Divorce estate</strong> dispute, Adjusted Winner leaves BOTH parties with <strong>${c0.totA.toFixed(1)} out of 100 points</strong> — beating a naive 50/50 split by <strong>+${(c0.totA-50).toFixed(1)} points each</strong> while splitting only ONE item!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${c0.totA.toFixed(1)} pts</b><span>Alice utility</span></div><div class="kpi good"><b>${c0.totB.toFixed(1)} pts</b><span>Bob utility</span></div><div class="kpi warn"><b>1 item</b><span>At most split</span></div><div class="kpi"><b>Envy-free</b><span>Equitable + PO</span></div>`;
+const W = 680, H = 220, sy = scale(0, 100, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 45, y1: sy(50), x2: W - 20, y2: sy(50), stroke: COL.terra, 'stroke-dasharray': '4 3' }, g);
+data.cases.forEach((cs, i) => {
+  const r = adjustedWinner(cs.a, cs.b), x = 80 + i * 145;
+  svg('rect', { x, y: sy(r.totA), width: 48, height: Math.max(2, 180 - sy(r.totA)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 24, 198, cs.name, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(r.totA) - 5, `${r.totA.toFixed(1)}`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Dispute</th><th class="n">Both win</th><th>Split item</th><th>Alice shares (%)</th></tr></thead><tbody>` + data.cases.map(cs => {
+  const r = adjustedWinner(cs.a, cs.b);
+  return `<tr><td>${cs.name}</td><td class="n">${r.totA.toFixed(1)} pts</td><td>${r.splitIdx >= 0 ? cs.items[r.splitIdx] : 'None'}</td><td>${r.shareA.map(v=>(v*100).toFixed(0)).join(' / ')}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>
