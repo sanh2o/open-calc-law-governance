@@ -1,0 +1,7 @@
+name,n,rate
+"Single drug (3 patents)",3,0.05
+"Basic gadget (10 patents)",10,0.025
+"Smartphone (15 holders)",15,0.03
+"5G modem stack (25)",25,0.02
+"Heavy SEP stack (30)",30,0.03
+"Extreme stack (50)",50,0.03

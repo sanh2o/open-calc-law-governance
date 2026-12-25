@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 803,
+    "slug": "penrose-square-root-voting-weight-law",
+    "title": "Penrose Square-Root Voting Law",
+    "question": "To give every citizen inside a union equal voting power, should a 100× bigger state get 100× the votes — or only 10×?",
+    "parent": "VidhiAtlas",
+    "section": "BI",
+    "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+    "places": [
+      "EU",
+      "IN",
+      "US",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "unions": [
+    {
+      "name": "Large vs. Small (100:1)",
+      "popA": 100,
+      "popB": 1
+    },
+    {
+      "name": "Germany vs. Malta (160:1)",
+      "popA": 84,
+      "popB": 0.53
+    },
+    {
+      "name": "UP vs. Sikkim (340:1)",
+      "popA": 235,
+      "popB": 0.69
+    },
+    {
+      "name": "California vs. Wyoming (68:1)",
+      "popA": 39,
+      "popB": 0.58
+    },
+    {
+      "name": "Ontario vs. PEI (90:1)",
+      "popA": 15.8,
+      "popB": 0.18
+    },
+    {
+      "name": "Brazil SP vs. RR (68:1)",
+      "popA": 44.4,
+      "popB": 0.65
+    }
+  ]
+}

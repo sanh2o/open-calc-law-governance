@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>International Treaties &amp; The Free-Rider Cliff</title>
+<meta name="description" content="If every nation benefits from cleaning the sky, why do global climate treaties collapse unless benefit-to-cost ratio passes a sharp threshold?">
+<meta property="og:title" content="International Treaties &amp; The Free-Rider Cliff">
+<meta property="og:description" content="If every nation benefits from cleaning the sky, why do global climate treaties collapse unless benefit-to-cost ratio passes a sharp threshold?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #809 · Voting Power, Courts, Treaties, Antitrust &amp; Constitutional Math · VidhiAtlas · GLOBAL · EU · US · IN</div>
+  <h1>If every nation benefits from cleaning the sky, why do global climate treaties collapse unless benefit-to-cost ratio passes a sharp threshold?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Minimum self-enforcing coalition size k* = ⌈c / b⌉ vs. total benefit-to-cost multiple (N·b/c)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">When social return N·b exceeds c but individual return b &lt; c, full cooperation is optimal yet individually unstable.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Public-goods treaty thresholds across 6 benefit/cost ratios</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>The Montreal Protocol succeeded largely because <strong>b/c looked high for major CFC producers</strong> and it used trade bans against non-parties — converting a classic free-rider trap into a self-enforcing club!</p><p>Notice why William Nordhaus championed 'climate clubs': small border tariffs turn the gap c − b negative.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Without trade sanctions or side payments, any pure public-goods treaty with <strong>b &lt; c</strong> invites free-riding.</li><li>Small penalty tariffs that exceed <strong>(c − b)</strong> flip defecting into a losing strategy.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { treatyStats } from './js/model.js';
+renderChrome({"brandMain": "k* = c / b", "brandSub": "Treaty Free-Rider", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const t1 = treatyStats(20, 0.20, 1.0), t2 = treatyStats(20, 0.10, 1.0);
+document.getElementById('thesis').innerHTML = `At <strong>N = 20 nations, b = 0.2, c = 1</strong>, joining together generates <strong>4× the cost</strong> socially — yet every single nation gains <strong>+${fmt.n(t1.freeRiderGap, 2)}</strong> by defecting and free-riding!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(t1.socialBenefit, 1)}×</b><span>Social return (N·b/c)</span></div><div class="kpi bad"><b>+${fmt.n(t1.freeRiderGap, 2)}</b><span>Free-rider bonus</span></div><div class="kpi warn"><b>${t1.minCoalition}</b><span>Min coalition (b=0.2)</span></div><div class="kpi"><b>${t2.minCoalition}</b><span>Min coalition (b=0.1)</span></div>`;
+const W = 680, H = 220, sy = scale(0, 20, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.treaties.forEach((tr, i) => {
+  const s = treatyStats(tr.n, tr.b, tr.c), x = 58 + i * 100;
+  svg('rect', { x, y: sy(Math.min(20, s.minCoalition)), width: 48, height: Math.max(2, 180 - sy(Math.min(20, s.minCoalition))), rx: 3, fill: s.minCoalition > tr.n / 2 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, tr.name.split(' (')[0].slice(0, 12), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(Math.min(20, s.minCoalition)) - 5, `k*=${s.minCoalition}`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Treaty Case</th><th class="n">N</th><th class="n">b / c</th><th class="n">Social N·b/c</th><th class="n">k* Min Club</th></tr></thead><tbody>` + data.treaties.map(tr => {
+  const s = treatyStats(tr.n, tr.b, tr.c);
+  return `<tr><td>${tr.name}</td><td class="n">${tr.n}</td><td class="n">${(tr.b / tr.c).toFixed(2)}</td><td class="n">${(s.socialBenefit / tr.c).toFixed(1)}×</td><td class="n">${s.minCoalition}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

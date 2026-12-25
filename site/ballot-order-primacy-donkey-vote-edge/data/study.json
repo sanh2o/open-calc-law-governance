@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 810,
+    "slug": "ballot-order-primacy-donkey-vote-edge",
+    "title": "Ballot Order Bias: The Top-Line 'Donkey Vote' Edge",
+    "question": "If just 3% of voters blindly mark the very first name on a ballot, how often does that tiny nudge flip a close race?",
+    "parent": "VidhiAtlas",
+    "section": "BI",
+    "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+    "places": [
+      "AU",
+      "US",
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "races": [
+    {
+      "name": "2-way race, 2% edge",
+      "k": 2,
+      "bias": 0.02
+    },
+    {
+      "name": "3-way race, 2% edge",
+      "k": 3,
+      "bias": 0.02
+    },
+    {
+      "name": "5-way race, 3% edge",
+      "k": 5,
+      "bias": 0.03
+    },
+    {
+      "name": "8-way race, 3% edge",
+      "k": 8,
+      "bias": 0.03
+    },
+    {
+      "name": "10-way local, 4% edge",
+      "k": 10,
+      "bias": 0.04
+    },
+    {
+      "name": "Rotated ballot (0% net)",
+      "k": 5,
+      "bias": 0.0
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+name,a,e
+"Inelastic labor (e=0.15)",1.5,0.15
+"Moderate US est. (e=0.25)",1.5,0.25
+"Higher mobility (e=0.40)",1.5,0.4
+"High avoidance (e=0.60)",1.5,0.6
+"Thinner tail (a=2.0, e=0.25)",2,0.25
+"Extreme flight (e=1.0)",1.5,1

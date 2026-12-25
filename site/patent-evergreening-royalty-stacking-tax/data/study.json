@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 806,
+    "slug": "patent-evergreening-royalty-stacking-tax",
+    "title": "Patent Royalty Stacking: The Hidden Product Tax",
+    "question": "If 15 separate patent holders each demand a 'modest' 3% royalty on a single smartphone, how much total revenue disappears?",
+    "parent": "VidhiAtlas",
+    "section": "BI",
+    "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+    "places": [
+      "US",
+      "EU",
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "stacks": [
+    {
+      "name": "Single drug (3 patents)",
+      "n": 3,
+      "rate": 0.05
+    },
+    {
+      "name": "Basic gadget (10 patents)",
+      "n": 10,
+      "rate": 0.025
+    },
+    {
+      "name": "Smartphone (15 holders)",
+      "n": 15,
+      "rate": 0.03
+    },
+    {
+      "name": "5G modem stack (25)",
+      "n": 25,
+      "rate": 0.02
+    },
+    {
+      "name": "Heavy SEP stack (30)",
+      "n": 30,
+      "rate": 0.03
+    },
+    {
+      "name": "Extreme stack (50)",
+      "n": 50,
+      "rate": 0.03
+    }
+  ]
+}

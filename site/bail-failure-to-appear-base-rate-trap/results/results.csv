@@ -1,0 +1,7 @@
+name,prev,sens,spec
+"Low FTA (10%)",0.1,0.8,0.8
+"Typical FTA (15%)",0.15,0.8,0.8
+"Moderate FTA (25%)",0.25,0.8,0.8
+"High-accuracy (15%)",0.15,0.9,0.9
+"Noisy tool (15%)",0.15,0.7,0.7
+"High-risk cohort (40%)",0.4,0.8,0.8

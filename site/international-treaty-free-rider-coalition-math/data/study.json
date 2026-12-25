@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 809,
+    "slug": "international-treaty-free-rider-coalition-math",
+    "title": "International Treaties & The Free-Rider Cliff",
+    "question": "If every nation benefits from cleaning the sky, why do global climate treaties collapse unless benefit-to-cost ratio passes a sharp threshold?",
+    "parent": "VidhiAtlas",
+    "section": "BI",
+    "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "treaties": [
+    {
+      "name": "Strong payoff (b/c=0.6)",
+      "n": 20,
+      "b": 0.6,
+      "c": 1.0
+    },
+    {
+      "name": "Ozone-like (b/c=0.35)",
+      "n": 20,
+      "b": 0.35,
+      "c": 1.0
+    },
+    {
+      "name": "Moderate (b/c=0.20)",
+      "n": 20,
+      "b": 0.2,
+      "c": 1.0
+    },
+    {
+      "name": "Tough climate (b/c=0.10)",
+      "n": 20,
+      "b": 0.1,
+      "c": 1.0
+    },
+    {
+      "name": "Hard global (b/c=0.06)",
+      "n": 20,
+      "b": 0.06,
+      "c": 1.0
+    },
+    {
+      "name": "Easy club (b/c=0.50)",
+      "n": 10,
+      "b": 0.5,
+      "c": 1.0
+    }
+  ]
+}

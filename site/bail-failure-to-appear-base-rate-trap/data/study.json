@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 805,
+    "slug": "bail-failure-to-appear-base-rate-trap",
+    "title": "Pretrial Risk Scores & The Base-Rate Trap",
+    "question": "If a courtroom risk tool is 80% accurate, why can more than half of the people it flags as 'high risk' still show up for trial?",
+    "parent": "VidhiAtlas",
+    "section": "BI",
+    "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+    "places": [
+      "US",
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low FTA (10%)",
+      "prev": 0.1,
+      "sens": 0.8,
+      "spec": 0.8
+    },
+    {
+      "name": "Typical FTA (15%)",
+      "prev": 0.15,
+      "sens": 0.8,
+      "spec": 0.8
+    },
+    {
+      "name": "Moderate FTA (25%)",
+      "prev": 0.25,
+      "sens": 0.8,
+      "spec": 0.8
+    },
+    {
+      "name": "High-accuracy (15%)",
+      "prev": 0.15,
+      "sens": 0.9,
+      "spec": 0.9
+    },
+    {
+      "name": "Noisy tool (15%)",
+      "prev": 0.15,
+      "sens": 0.7,
+      "spec": 0.7
+    },
+    {
+      "name": "High-risk cohort (40%)",
+      "prev": 0.4,
+      "sens": 0.8,
+      "spec": 0.8
+    }
+  ]
+}

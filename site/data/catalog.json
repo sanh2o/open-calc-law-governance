@@ -1,9 +1,9 @@
 {
   "schema": "open-calc-theme-v1",
-  "repo": "sanh2o/open-calc-law-governance",
+  "repo": "open-calc-law-governance",
   "theme": "Law, tax & governance",
-  "title": "Law, Tax & Governance Studies (30)",
-  "count": 30,
+  "title": "Law, Tax & Governance Studies (40)",
+  "count": 40,
   "studies": [
     {
       "num": 165,
@@ -774,6 +774,274 @@
       "tone": "slate",
       "status": "published",
       "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 801,
+      "slug": "banzhaf-voting-power-dummy-voter-paradox",
+      "chunk": 71,
+      "section": "BI",
+      "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+      "title": "Banzhaf Voting Power: The Dummy Voter Paradox",
+      "question": "Why can a voting bloc holding 25% of the seats end up with literally 0% of the actual voting power?",
+      "hook": "In a [49, 49, 2] committee with a 51-vote quota, the tiny 2-vote member has the EXACT same",
+      "key_stat": "In a [49, 49, 2] committee with a 51-vote quota, the tiny 2-vote member has the EXACT same Banzhaf power (33.3%) as each 49-vote giant! Flip to a [10, 10, 3] body with quota 15 (majority=65%) and the 3-vote bloc drops to 0.0% — a complete dummy voter!",
+      "blurb": "Exact coalition-enumeration Banzhaf power index showing when seat weights mislead and dummy voters vanish to zero swing power.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 802,
+      "slug": "herfindahl-hhi-merger-monopoly-jump",
+      "chunk": 71,
+      "section": "BI",
+      "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+      "title": "Antitrust HHI Jump: Why 2·s₁·s₂ Explodes",
+      "question": "When two rivals merge, why does market concentration jump by TWICE the product of their market shares?",
+      "hook": "Squaring shares after a merger creates the exact cross-term ΔHHI = (s₁+s₂)² − s₁² − s₂² =",
+      "key_stat": "Squaring shares after a merger creates the exact cross-term ΔHHI = (s₁+s₂)² − s₁² − s₂² = 2·s₁·s₂! Two tiny 5% firms add only +50 points, whereas two 25% leaders slam the index up by +1,250 points — 25× larger than the small merger!",
+      "blurb": "Exact Herfindahl-Hirschman Index pre/post-merger engine comparing US DOJ/FTC 2023 guidelines (1,800 / Δ100) and classic 2,500 thresholds.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "US",
+        "EU",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 803,
+      "slug": "penrose-square-root-voting-weight-law",
+      "chunk": 71,
+      "section": "BI",
+      "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+      "title": "Penrose Square-Root Voting Law",
+      "question": "To give every citizen inside a union equal voting power, should a 100× bigger state get 100× the votes — or only 10×?",
+      "hook": "Under random independent voting, a single voter’s chance of being pivotal drops as 1 / √P",
+      "key_stat": "Under random independent voting, a single voter’s chance of being pivotal drops as 1 / √P (Stirling’s formula). So giving a state voting weight proportional to √P — just 10× for a 100× bigger state — equalizes citizen pivotality!",
+      "blurb": "Penrose–Banzhaf square-root law calculator comparing linear (P), square-root (√P), and one-state-one-vote (P⁰) representation across federal unions.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "EU",
+        "IN",
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 804,
+      "slug": "cube-root-law-legislature-size-formula",
+      "chunk": 71,
+      "section": "BI",
+      "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+      "title": "Cube-Root Law of Legislature Size",
+      "question": "Why do almost all democracies end up with a parliament roughly equal to the cube root of their population?",
+      "hook": "Taagepera’s 1972 cube-root law balances constituency contacts (∝ P/S) against intra-parliament",
+      "key_stat": "Taagepera’s 1972 cube-root law balances constituency contacts (∝ P/S) against intra-parliament communication channels (∝ S), predicting S ≈ ∛P! Most nations track closely — while India (543 vs 1,127) and the US House (435 vs 695) look notably undersized!",
+      "blurb": "Compares Taagepera's cube-root assembly optimum S = ∛P against actual lower-house seat counts across 8 major democracies.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "CA"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 805,
+      "slug": "bail-failure-to-appear-base-rate-trap",
+      "chunk": 71,
+      "section": "BI",
+      "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+      "title": "Pretrial Risk Scores & The Base-Rate Trap",
+      "question": "If a courtroom risk tool is 80% accurate, why can more than half of the people it flags as 'high risk' still show up for trial?",
+      "hook": "When only 15% of defendants actually skip court, even an 80% sensitive & 80% specific risk",
+      "key_stat": "When only 15% of defendants actually skip court, even an 80% sensitive & 80% specific risk score yields a Positive Predictive Value of just 41.4% — meaning 58.6% of detained 'high-risk' defendants are false positives who would have appeared!",
+      "blurb": "Bayes confusion-matrix calculator exposing false-positive shares in pretrial detention and bail risk-assessment tools across realistic base rates.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "US",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 806,
+      "slug": "patent-evergreening-royalty-stacking-tax",
+      "chunk": 71,
+      "section": "BI",
+      "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+      "title": "Patent Royalty Stacking: The Hidden Product Tax",
+      "question": "If 15 separate patent holders each demand a 'modest' 3% royalty on a single smartphone, how much total revenue disappears?",
+      "hook": "Multiplicative royalty stacking at r = 3% across 15 holders takes 36.7% (additive 45%!), while",
+      "key_stat": "Multiplicative royalty stacking at r = 3% across 15 holders takes 36.7% (additive 45%!), while 30 holders grab 59.9% — and stacking just 50 holders swallows 78.2% of price, showing the Cournot complements trap!",
+      "blurb": "Compares additive vs. multiplicative patent royalty stacking and effective Cournot-complements markup across n independent rights holders.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "US",
+        "EU",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 807,
+      "slug": "eminent-domain-holdout-last-parcel-leverage",
+      "chunk": 71,
+      "section": "BI",
+      "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+      "title": "Land Assembly & The Last-Parcel Holdout Trap",
+      "question": "When a rail or highway needs 20 contiguous plots, why can the very last owner rationally demand nearly the entire project's surplus?",
+      "hook": "If 20 plots worth $1 each assemble into a $60 corridor (surplus $40), plot #20 becomes an",
+      "key_stat": "If 20 plots worth $1 each assemble into a $60 corridor (surplus $40), plot #20 becomes an essential monopoly: buying plots 1–19 turns $40 of surplus into pure ransom leverage — 100% of remaining value depends on that single final deed!",
+      "blurb": "Models sequential vs. simultaneous land assembly, showing how the final unacquired parcel captures up to 100% of corridor surplus.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "IN",
+        "US",
+        "CA",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 808,
+      "slug": "progressive-tax-laffer-elasticity-peak",
+      "chunk": 71,
+      "section": "BI",
+      "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+      "title": "Revenue-Maximizing Top Tax Rate (Saez Formula)",
+      "question": "Where does the Laffer curve actually peak for the top 1% — and why does the answer hinge on just two numbers?",
+      "hook": "Emmanuel Saez’s exact top-bracket formula τ* = 1 / (1 + a·e) shows that with Pareto tail a =",
+      "key_stat": "Emmanuel Saez’s exact top-bracket formula τ* = 1 / (1 + a·e) shows that with Pareto tail a = 1.5 and taxable-income elasticity e = 0.25, peak revenue sits at 72.7%! Double elasticity to 0.50 and the peak drops to 57.1%!",
+      "blurb": "Exact Saez revenue-maximizing top marginal tax rate calculator exploring Pareto income tail shape (a) and behavioral elasticity (e).",
+      "parent": "Setu",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 809,
+      "slug": "international-treaty-free-rider-coalition-math",
+      "chunk": 71,
+      "section": "BI",
+      "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+      "title": "International Treaties & The Free-Rider Cliff",
+      "question": "If every nation benefits from cleaning the sky, why do global climate treaties collapse unless benefit-to-cost ratio passes a sharp threshold?",
+      "hook": "In a symmetric N-nation linear public-goods game with benefit b per contributor and cost c",
+      "key_stat": "In a symmetric N-nation linear public-goods game with benefit b per contributor and cost c, voluntary cooperation happens only when b ≥ c — otherwise defecting always beats joining! A treaty coalition stabilizes only above k* = ⌈c / b⌉ signatories!",
+      "blurb": "Symmetric N-country public-goods treaty simulator revealing the exact stable coalition size k* = ⌈c/b⌉ and free-rider temptation payoff gap.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 810,
+      "slug": "ballot-order-primacy-donkey-vote-edge",
+      "chunk": 71,
+      "section": "BI",
+      "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+      "title": "Ballot Order Bias: The Top-Line 'Donkey Vote' Edge",
+      "question": "If just 3% of voters blindly mark the very first name on a ballot, how often does that tiny nudge flip a close race?",
+      "hook": "In a 5-candidate race with 3% straight-top 'donkey' votes, candidate #1 starts with a +2.4",
+      "key_stat": "In a 5-candidate race with 3% straight-top 'donkey' votes, candidate #1 starts with a +2.4 percentage-point head start over everyone else — enough to flip over 70% of races decided within ±2 points!",
+      "blurb": "Quantifies top-of-ballot primacy edge across candidate counts and straight-ticket donkey-vote shares, vs. randomized ballot rotation.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "AU",
+        "US",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-25",
       "tab_labels": [
         "Overview",
         "Calculator",

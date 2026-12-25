@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "num": 802,
+    "slug": "herfindahl-hhi-merger-monopoly-jump",
+    "title": "Antitrust HHI Jump: Why 2·s₁·s₂ Explodes",
+    "question": "When two rivals merge, why does market concentration jump by TWICE the product of their market shares?",
+    "parent": "FinanceAtlas",
+    "section": "BI",
+    "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+    "places": [
+      "US",
+      "EU",
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "markets": [
+    {
+      "name": "10 equal firms (10% ea)",
+      "shares": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "m1": 0,
+      "m2": 1
+    },
+    {
+      "name": "5 equal firms (20% ea)",
+      "shares": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "m1": 0,
+      "m2": 1
+    },
+    {
+      "name": "4 leaders + tail",
+      "shares": [
+        25,
+        25,
+        20,
+        15,
+        10,
+        5
+      ],
+      "m1": 0,
+      "m2": 1
+    },
+    {
+      "name": "Duopoly + fringe",
+      "shares": [
+        40,
+        35,
+        15,
+        10
+      ],
+      "m1": 2,
+      "m2": 3
+    },
+    {
+      "name": "Two 5% challengers",
+      "shares": [
+        35,
+        30,
+        25,
+        5,
+        5
+      ],
+      "m1": 3,
+      "m2": 4
+    },
+    {
+      "name": "Near-monopoly",
+      "shares": [
+        70,
+        20,
+        10
+      ],
+      "m1": 1,
+      "m2": 2
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "num": 804,
+    "slug": "cube-root-law-legislature-size-formula",
+    "title": "Cube-Root Law of Legislature Size",
+    "question": "Why do almost all democracies end up with a parliament roughly equal to the cube root of their population?",
+    "parent": "VidhiAtlas",
+    "section": "BI",
+    "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "CA"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "countries": [
+    {
+      "name": "India (Lok Sabha)",
+      "pop": 1430000000,
+      "actual": 543
+    },
+    {
+      "name": "USA (House)",
+      "pop": 335000000,
+      "actual": 435
+    },
+    {
+      "name": "UK (Commons)",
+      "pop": 68000000,
+      "actual": 650
+    },
+    {
+      "name": "Germany (Bundestag)",
+      "pop": 84000000,
+      "actual": 630
+    },
+    {
+      "name": "Japan (Reps)",
+      "pop": 124000000,
+      "actual": 465
+    },
+    {
+      "name": "France (Assembly)",
+      "pop": 68000000,
+      "actual": 577
+    },
+    {
+      "name": "Canada (Commons)",
+      "pop": 41000000,
+      "actual": 343
+    },
+    {
+      "name": "Australia (House)",
+      "pop": 27000000,
+      "actual": 151
+    }
+  ]
+}

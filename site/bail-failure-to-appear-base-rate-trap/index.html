@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Pretrial Risk Scores &amp; The Base-Rate Trap</title>
+<meta name="description" content="If a courtroom risk tool is 80% accurate, why can more than half of the people it flags as &#x27;high risk&#x27; still show up for trial?">
+<meta property="og:title" content="Pretrial Risk Scores &amp; The Base-Rate Trap">
+<meta property="og:description" content="If a courtroom risk tool is 80% accurate, why can more than half of the people it flags as &#x27;high risk&#x27; still show up for trial?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #805 · Voting Power, Courts, Treaties, Antitrust &amp; Constitutional Math · VidhiAtlas · US · IN · GLOBAL</div>
+  <h1>If a courtroom risk tool is 80% accurate, why can more than half of the people it flags as &#x27;high risk&#x27; still show up for trial?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Of every 100 defendants flagged &#x27;high risk&#x27;: true non-appearances (teal) vs. false alarms (terracotta)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Low base rates amplify false positives even when nominal sensitivity and specificity look impressive.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Confusion-matrix breakdown per 1,000 defendants</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Courtroom risk scores face an inescapable theorem: <strong>you cannot simultaneously equalize false-positive rates, false-negative rates, and PPV</strong> across groups with different base rates (Chouldechova / Kleinberg impossibility theorem).</p><p>Even a genuinely fair algorithm flags mostly innocent people when the event being predicted is rare.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Never accept headline 'accuracy %' without computing <strong>PPV at the true base rate</strong>.</li><li>When false positives outnumber true positives, low-cost nudges beat harsh binary detention.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { bayesMatrix } from './js/model.js';
+renderChrome({"brandMain": "PPV = TP / (TP+FP)", "brandSub": "Bail Bayes Trap", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const base = bayesMatrix(0.15, 0.80, 0.80);
+document.getElementById('thesis').innerHTML = `At a <strong>15% failure-to-appear rate</strong> with an <strong>80% / 80% tool</strong>, only <strong>${fmt.pct(base.ppv, 1)}</strong> of flagged defendants actually miss court — <strong>${fmt.pct(base.fdr, 1)}</strong> are false positives!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.pct(base.fdr, 1)}</b><span>False-alarm share</span></div><div class="kpi good"><b>${fmt.pct(base.ppv, 1)}</b><span>PPV at 15% base</span></div><div class="kpi"><b>${Math.round(base.fp)}</b><span>FP per 1,000 cases</span></div><div class="kpi warn"><b>${Math.round(base.tp)}</b><span>TP per 1,000 cases</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.scenarios.forEach((s, i) => {
+  const m = bayesMatrix(s.prev, s.sens, s.spec), x = 58 + i * 100;
+  svg('rect', { x, y: sy(m.ppv), width: 48, height: Math.max(2, 180 - sy(m.ppv)), fill: COL.teal }, g);
+  svg('rect', { x, y: sy(1), width: 48, height: Math.max(2, sy(m.ppv) - sy(1)), fill: COL.terra }, g);
+  text(g, x + 24, 198, s.name.split(' (')[0], { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(m.ppv) + 14, fmt.pct(m.ppv, 0), { 'text-anchor': 'middle', 'font-size': 10, fill: '#fff' });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Scenario</th><th class="n">Base %</th><th class="n">Sens/Spec</th><th class="n">TP</th><th class="n">FP</th><th class="n">PPV %</th></tr></thead><tbody>` + data.scenarios.map(s => {
+  const m = bayesMatrix(s.prev, s.sens, s.spec);
+  return `<tr><td>${s.name}</td><td class="n">${fmt.pct(s.prev, 0)}</td><td class="n">${fmt.pct(s.sens, 0)} / ${fmt.pct(s.spec, 0)}</td><td class="n">${Math.round(m.tp)}</td><td class="n">${Math.round(m.fp)}</td><td class="n">${fmt.pct(m.ppv, 1)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

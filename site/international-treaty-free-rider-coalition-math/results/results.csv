@@ -1,0 +1,7 @@
+name,n,b,c
+"Strong payoff (b/c=0.6)",20,0.6,1
+"Ozone-like (b/c=0.35)",20,0.35,1
+"Moderate (b/c=0.20)",20,0.2,1
+"Tough climate (b/c=0.10)",20,0.1,1
+"Hard global (b/c=0.06)",20,0.06,1
+"Easy club (b/c=0.50)",10,0.5,1

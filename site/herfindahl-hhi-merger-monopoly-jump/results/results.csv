@@ -1,0 +1,7 @@
+name,shares,m1,m2
+"10 equal firms (10% ea)",[10,10,10,10,10,10,10,10,10,10],0,1
+"5 equal firms (20% ea)",[20,20,20,20,20],0,1
+"4 leaders + tail",[25,25,20,15,10,5],0,1
+"Duopoly + fringe",[40,35,15,10],2,3
+"Two 5% challengers",[35,30,25,5,5],3,4
+"Near-monopoly",[70,20,10],1,2

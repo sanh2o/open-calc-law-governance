@@ -1,0 +1,7 @@
+name,k,bias
+"2-way race, 2% edge",2,0.02
+"3-way race, 2% edge",3,0.02
+"5-way race, 3% edge",5,0.03
+"8-way race, 3% edge",8,0.03
+"10-way local, 4% edge",10,0.04
+"Rotated ballot (0% net)",5,0

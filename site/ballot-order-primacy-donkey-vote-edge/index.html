@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ballot Order Bias: The Top-Line &#x27;Donkey Vote&#x27; Edge</title>
+<meta name="description" content="If just 3% of voters blindly mark the very first name on a ballot, how often does that tiny nudge flip a close race?">
+<meta property="og:title" content="Ballot Order Bias: The Top-Line &#x27;Donkey Vote&#x27; Edge">
+<meta property="og:description" content="If just 3% of voters blindly mark the very first name on a ballot, how often does that tiny nudge flip a close race?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #810 · Voting Power, Courts, Treaties, Antitrust &amp; Constitutional Math · VidhiAtlas · AU · US · IN · GLOBAL</div>
+  <h1>If just 3% of voters blindly mark the very first name on a ballot, how often does that tiny nudge flip a close race?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Vote share of candidate #1 (teal) vs. each lower-ranked candidate (gray) under tie true support</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Randomized ballot rotation drives net expected position bias straight to 0.0 percentage points.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">First-slot advantage across 6 ballot sizes &amp; primacy shares</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Non-partisan local races, school boards, and compulsory-voting elections suffer the largest ballot-order effects because voters have less party-label anchoring.</p><p>Tasmania’s <strong>Robson Rotation</strong> prints K distinct ballot orders so every candidate holds the top slot equally often — wiping out net bias for pennies per ballot!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Slot #1 beats every other tied candidate by the <strong>entire primacy share b</strong> — regardless of how many candidates run!</li><li>Printing rotated ballot batches eliminates top-slot bias almost for free.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ballotEdge } from './js/model.js';
+renderChrome({"brandMain": "Δp = e_pos / K", "brandSub": "Ballot Primacy", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const b5 = ballotEdge(5, 0.03), b10 = ballotEdge(10, 0.04);
+document.getElementById('thesis').innerHTML = `With <strong>5 tied candidates</strong> and <strong>3% top-line voting</strong>, ballot slot #1 jumps from <strong>20.0% → ${fmt.pct(b5.firstShare, 1)}</strong> (a <strong>+${fmt.n(b5.gapVsOther * 100, 1)} pp</strong> edge!). In a 10-way race at 4%, slot #1 leads by <strong>+${fmt.n(b10.gapVsOther * 100, 1)} pp</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>+${fmt.n(b5.gapVsOther * 100, 1)} pp</b><span>5-way, 3% bias gap</span></div><div class="kpi bad"><b>+${fmt.n(b10.gapVsOther * 100, 1)} pp</b><span>10-way, 4% bias gap</span></div><div class="kpi good"><b>0.0 pp</b><span>With Robson rotation</span></div><div class="kpi"><b>${fmt.n(b10.multVsOther, 2)}×</b><span>Slot #1 / #2 ratio (10-way)</span></div>`;
+const W = 680, H = 220, sy = scale(0, 0.55, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.races.forEach((rc, i) => {
+  const r = ballotEdge(rc.k, rc.bias), x = 58 + i * 100;
+  svg('rect', { x, y: sy(r.otherShare), width: 26, height: Math.max(2, 180 - sy(r.otherShare)), rx: 3, fill: COL.line2 }, g);
+  svg('rect', { x: x + 30, y: sy(r.firstShare), width: 26, height: Math.max(2, 180 - sy(r.firstShare)), rx: 3, fill: rc.bias === 0 ? COL.sage : COL.teal }, g);
+  text(g, x + 28, 198, rc.name.split(', ')[0].slice(0, 11), { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Race</th><th class="n">K</th><th class="n">Donkey %</th><th class="n">Slot #1 %</th><th class="n">Others %</th><th class="n">Gap (pp)</th></tr></thead><tbody>` + data.races.map(rc => {
+  const r = ballotEdge(rc.k, rc.bias);
+  return `<tr><td>${rc.name}</td><td class="n">${rc.k}</td><td class="n">${fmt.pct(rc.bias, 1)}</td><td class="n">${fmt.pct(r.firstShare, 1)}</td><td class="n">${fmt.pct(r.otherShare, 1)}</td><td class="n">+${fmt.n(r.gapVsOther * 100, 2)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

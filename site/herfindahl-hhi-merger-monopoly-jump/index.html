@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Antitrust HHI Jump: Why 2·s₁·s₂ Explodes</title>
+<meta name="description" content="When two rivals merge, why does market concentration jump by TWICE the product of their market shares?">
+<meta property="og:title" content="Antitrust HHI Jump: Why 2·s₁·s₂ Explodes">
+<meta property="og:description" content="When two rivals merge, why does market concentration jump by TWICE the product of their market shares?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #802 · Voting Power, Courts, Treaties, Antitrust &amp; Constitutional Math · FinanceAtlas · US · EU · IN · GLOBAL</div>
+  <h1>When two rivals merge, why does market concentration jump by TWICE the product of their market shares?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Pre-merger HHI vs. post-merger HHI jump (dashed line = 1,800 DOJ/FTC threshold)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Terracotta cap shows the exact 2·s₁·s₂ concentration jump from merging the two highlighted firms.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact HHI pre/post-merger audit across 6 market shapes</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Because HHI sums squared shares, a market's concentration scales like <strong>1 / N</strong> for N equal firms (10 firms = 1,000; 4 firms = 2,500; 1 firm = 10,000).</p><p>Notice ΔHHI = 2·s₁·s₂ doesn't even care about the rest of the industry — only the two merging firms determine the jump!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Mental shortcut: <strong>multiply the two merging percentages and double it</strong> to get ΔHHI instantly.</li><li>Any merger pushing past <strong>1,800 HHI with ΔHHI &gt; 100</strong> triggers the 2023 DOJ/FTC structural presumption.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hhi, mergerDelta, postMergerHHI } from './js/model.js';
+renderChrome({"brandMain": "ΔHHI = 2 · s₁ · s₂", "brandSub": "HHI Merger Math", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const big = mergerDelta(25, 25), small = mergerDelta(5, 5);
+document.getElementById('thesis').innerHTML = `Two <strong>5% firms</strong> merging add only <strong>+${fmt.n(small, 0)} HHI</strong>, while two <strong>25% leaders</strong> jump <strong>+${fmt.n(big, 0)} HHI</strong> — a <strong>${fmt.n(big / small, 0)}× bigger</strong> concentration shock!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>+${big}</b><span>25% + 25% ΔHHI</span></div><div class="kpi good"><b>+${small}</b><span>5% + 5% ΔHHI</span></div><div class="kpi warn"><b>1,800</b><span>2023 DOJ/FTC line</span></div><div class="kpi"><b>10,000</b><span>Pure monopoly</span></div>`;
+const rows = data.markets.map(m => ({ ...m, ...postMergerHHI(m.shares, m.m1, m.m2) }));
+const W = 680, H = 220, sy = scale(0, 10000, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 50, y1: sy(1800), x2: W - 20, y2: sy(1800), stroke: COL.ochre, 'stroke-dasharray': '5 3', 'stroke-width': 1.5 }, g);
+rows.forEach((r, i) => {
+  const x = 68 + i * 98;
+  svg('rect', { x, y: sy(r.pre), width: 46, height: Math.max(2, 180 - sy(r.pre)), fill: COL.teal }, g);
+  svg('rect', { x, y: sy(r.post), width: 46, height: Math.max(2, sy(r.pre) - sy(r.post)), fill: COL.terra }, g);
+  text(g, x + 23, 198, r.name.slice(0, 11), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, sy(r.post) - 5, `+${r.delta}`, { 'text-anchor': 'middle', 'font-size': 9.5, fill: COL.terra });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Market</th><th class="n">Merging %</th><th class="n">Pre HHI</th><th class="n">ΔHHI (2s₁s₂)</th><th class="n">Post HHI</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.shares[r.m1]}% + ${r.shares[r.m2]}%</td><td class="n">${r.pre}</td><td class="n">+${r.delta}</td><td class="n">${r.post}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

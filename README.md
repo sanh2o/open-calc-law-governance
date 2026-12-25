@@ -1,12 +1,12 @@
-# Law, Tax & Governance Studies (30)
+# Law, Tax & Governance Studies (40)
 
-30 interactive open-data calculation studies covering statute inflation, tax float, tribunal backlogs, stamp duties, electoral formulas, copyright terms, and land fragmentation.
+40 interactive open-data calculation studies covering statute inflation, tax float, tribunal backlogs, stamp duties, electoral formulas, copyright terms, and land fragmentation.
 
 - **Live Scrollable Hub:** https://sanh2o.github.io/open-calc-law-governance/
 - **Portfolio Index:** https://sanh2o.github.io/
 - **Machine-readable Catalog:** `site/data/catalog.json`
 
-## Studies (30)
+## Studies (40)
 
 | # | Study | Question | Calculator |
 |---:|---|---|---|
@@ -40,7 +40,13 @@
 | #468 | [Why Old Land Titles Break: (1−e)ⁿ Math](https://sanh2o.github.io/open-calc-law-governance/property-title-chain-error-compounding/) | If every single property deed transfer is 98% accurate, why is a 20-link chain of old paper titles a lawsuit waiting to happen? | [property-title-chain-error-compounding](https://sanh2o.github.io/open-calc-law-governance/property-title-chain-error-compounding/calculator.html) |
 | #469 | [Anatomy of a 24-Hour Filibuster](https://sanh2o.github.io/open-calc-law-governance/parliament-filibuster-words-per-hour/) | If a senator talks nonstop for 24 hours, how many novels do they recite — and how many times do their vocal folds slap together? | [parliament-filibuster-words-per-hour](https://sanh2o.github.io/open-calc-law-governance/parliament-filibuster-words-per-hour/calculator.html) |
 | #470 | [High-Rise Winter-Shadow Tax by Latitude](https://sanh2o.github.io/open-calc-law-governance/zoning-far-shadow-envelope-sunlight/) | How far does a 100 m apartment tower cast a midday shadow on the winter solstice in Mumbai vs. Tokyo vs. Edmonton? | [zoning-far-shadow-envelope-sunlight](https://sanh2o.github.io/open-calc-law-governance/zoning-far-shadow-envelope-sunlight/calculator.html) |
-
-## License & Limits
-
-MIT License. All calculators use static client-side JavaScript and open benchmark parameters; each study includes a *What This Calculation Cannot Say* section in its `results/RESULTS.md`.
+| #801 | [Banzhaf Voting Power: The Dummy Voter Paradox](https://sanh2o.github.io/open-calc-law-governance/banzhaf-voting-power-dummy-voter-paradox/) | Why can a voting bloc holding 25% of the seats end up with literally 0% of the actual voting power? | [banzhaf-voting-power-dummy-voter-paradox](https://sanh2o.github.io/open-calc-law-governance/banzhaf-voting-power-dummy-voter-paradox/calculator.html) |
+| #802 | [Antitrust HHI Jump: Why 2·s₁·s₂ Explodes](https://sanh2o.github.io/open-calc-law-governance/herfindahl-hhi-merger-monopoly-jump/) | When two rivals merge, why does market concentration jump by TWICE the product of their market shares? | [herfindahl-hhi-merger-monopoly-jump](https://sanh2o.github.io/open-calc-law-governance/herfindahl-hhi-merger-monopoly-jump/calculator.html) |
+| #803 | [Penrose Square-Root Voting Law](https://sanh2o.github.io/open-calc-law-governance/penrose-square-root-voting-weight-law/) | To give every citizen inside a union equal voting power, should a 100× bigger state get 100× the votes — or only 10×? | [penrose-square-root-voting-weight-law](https://sanh2o.github.io/open-calc-law-governance/penrose-square-root-voting-weight-law/calculator.html) |
+| #804 | [Cube-Root Law of Legislature Size](https://sanh2o.github.io/open-calc-law-governance/cube-root-law-legislature-size-formula/) | Why do almost all democracies end up with a parliament roughly equal to the cube root of their population? | [cube-root-law-legislature-size-formula](https://sanh2o.github.io/open-calc-law-governance/cube-root-law-legislature-size-formula/calculator.html) |
+| #805 | [Pretrial Risk Scores & The Base-Rate Trap](https://sanh2o.github.io/open-calc-law-governance/bail-failure-to-appear-base-rate-trap/) | If a courtroom risk tool is 80% accurate, why can more than half of the people it flags as 'high risk' still show up for trial? | [bail-failure-to-appear-base-rate-trap](https://sanh2o.github.io/open-calc-law-governance/bail-failure-to-appear-base-rate-trap/calculator.html) |
+| #806 | [Patent Royalty Stacking: The Hidden Product Tax](https://sanh2o.github.io/open-calc-law-governance/patent-evergreening-royalty-stacking-tax/) | If 15 separate patent holders each demand a 'modest' 3% royalty on a single smartphone, how much total revenue disappears? | [patent-evergreening-royalty-stacking-tax](https://sanh2o.github.io/open-calc-law-governance/patent-evergreening-royalty-stacking-tax/calculator.html) |
+| #807 | [Land Assembly & The Last-Parcel Holdout Trap](https://sanh2o.github.io/open-calc-law-governance/eminent-domain-holdout-last-parcel-leverage/) | When a rail or highway needs 20 contiguous plots, why can the very last owner rationally demand nearly the entire project's surplus? | [eminent-domain-holdout-last-parcel-leverage](https://sanh2o.github.io/open-calc-law-governance/eminent-domain-holdout-last-parcel-leverage/calculator.html) |
+| #808 | [Revenue-Maximizing Top Tax Rate (Saez Formula)](https://sanh2o.github.io/open-calc-law-governance/progressive-tax-laffer-elasticity-peak/) | Where does the Laffer curve actually peak for the top 1% — and why does the answer hinge on just two numbers? | [progressive-tax-laffer-elasticity-peak](https://sanh2o.github.io/open-calc-law-governance/progressive-tax-laffer-elasticity-peak/calculator.html) |
+| #809 | [International Treaties & The Free-Rider Cliff](https://sanh2o.github.io/open-calc-law-governance/international-treaty-free-rider-coalition-math/) | If every nation benefits from cleaning the sky, why do global climate treaties collapse unless benefit-to-cost ratio passes a sharp threshold? | [international-treaty-free-rider-coalition-math](https://sanh2o.github.io/open-calc-law-governance/international-treaty-free-rider-coalition-math/calculator.html) |
+| #810 | [Ballot Order Bias: The Top-Line 'Donkey Vote' Edge](https://sanh2o.github.io/open-calc-law-governance/ballot-order-primacy-donkey-vote-edge/) | If just 3% of voters blindly mark the very first name on a ballot, how often does that tiny nudge flip a close race? | [ballot-order-primacy-donkey-vote-edge](https://sanh2o.github.io/open-calc-law-governance/ballot-order-primacy-donkey-vote-edge/calculator.html) |

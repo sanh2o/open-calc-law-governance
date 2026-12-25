@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Land Assembly &amp; The Last-Parcel Holdout Trap</title>
+<meta name="description" content="When a rail or highway needs 20 contiguous plots, why can the very last owner rationally demand nearly the entire project&#x27;s surplus?">
+<meta property="og:title" content="Land Assembly &amp; The Last-Parcel Holdout Trap">
+<meta property="og:description" content="When a rail or highway needs 20 contiguous plots, why can the very last owner rationally demand nearly the entire project&#x27;s surplus?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #807 · Voting Power, Courts, Treaties, Antitrust &amp; Constitutional Math · VidhiAtlas · IN · US · CA · GLOBAL</div>
+  <h1>When a rail or highway needs 20 contiguous plots, why can the very last owner rationally demand nearly the entire project&#x27;s surplus?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Standalone plot value (1×) vs. fair equal-surplus share (teal) vs. last-parcel holdout ceiling (terracotta)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Under sequential buying, sunk value turns the last plot into a bilateral monopoly controlling 100% of surplus.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Fair share vs. last-parcel leverage across 6 corridor sizes</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every single parcel in a contiguous corridor is an <strong>irreplaceable complement</strong>. That creates the exact mirror image of the anticommons / patent-stacking trap — just in physical space.</p><p>This is why public-land laws pair secret shell purchases, land pooling (like Gujarat TPS), or compulsory acquisition with fair solatium multiples.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Even at <strong>95% acceptance per owner</strong>, assembling 50 plots voluntarily succeeds only <strong>7.7%</strong> of the time.</li><li>Land pooling and pre-committed collective offers prevent late holdouts from extracting 100% of surplus.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { holdoutStats, assemblyProb } from './js/model.js';
+renderChrome({"brandMain": "S_last = V_proj − C", "brandSub": "Holdout Problem", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const m20 = holdoutStats(20, 1, 60);
+document.getElementById('thesis').innerHTML = `For a <strong>20-plot corridor</strong> turning $20 of land into <strong>$60 of value</strong>, the fair equal-split price is <strong>${fmt.n(m20.fairMultiple, 1)}×</strong> per plot — yet the last holdout can threaten the whole project to demand up to <strong>${fmt.n(m20.captureMultiple, 0)}×</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(m20.captureMultiple, 0)}×</b><span>Last-plot ceiling (20)</span></div><div class="kpi good"><b>${fmt.n(m20.fairMultiple, 1)}×</b><span>Fair split price</span></div><div class="kpi warn"><b>${fmt.pct(assemblyProb(20, 0.90), 1)}</b><span>Chance all 20 say yes</span></div><div class="kpi"><b>$${m20.surplus}</b><span>Assembly surplus</span></div>`;
+const W = 680, H = 220, sy = scale(0, 360, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.projects.forEach((p, i) => {
+  const s = holdoutStats(p.n, p.base, p.assembled), x = 58 + i * 100;
+  svg('rect', { x, y: sy(s.fairMultiple), width: 26, height: Math.max(2, 180 - sy(s.fairMultiple)), rx: 3, fill: COL.teal }, g);
+  svg('rect', { x: x + 30, y: sy(s.captureMultiple), width: 26, height: Math.max(2, 180 - sy(s.captureMultiple)), rx: 3, fill: COL.terra }, g);
+  text(g, x + 28, 198, p.name.split(' (')[0].slice(0, 11), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 43, sy(s.captureMultiple) - 5, `${Math.round(s.captureMultiple)}×`, { 'text-anchor': 'middle', 'font-size': 9.5, fill: COL.terra });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Corridor</th><th class="n">Plots</th><th class="n">Fair ×</th><th class="n">Holdout Max ×</th><th class="n">P(all yes @90%)</th></tr></thead><tbody>` + data.projects.map(p => {
+  const s = holdoutStats(p.n, p.base, p.assembled);
+  return `<tr><td>${p.name}</td><td class="n">${p.n}</td><td class="n">${fmt.n(s.fairMultiple, 1)}×</td><td class="n">${fmt.n(s.captureMultiple, 0)}×</td><td class="n">${fmt.pct(assemblyProb(p.n, 0.90), 1)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

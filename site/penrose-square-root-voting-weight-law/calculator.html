@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Penrose Square-Root Voting Law</title>
+<meta name="description" content="Slide population ratio and weighting exponent (0 = equal states, 0.5 = Penrose, 1 = linear)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #803 · Voting Power, Courts, Treaties, Antitrust &amp; Constitutional Math</div>
+  <h1>Slide population ratio and weighting exponent (0 = equal states, 0.5 = Penrose, 1 = linear)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Population ratio (A / B) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="2" max="400" step="2" value="100"></div>
+<div class="ctl"><label>Weight exponent α (w = Pᵅ) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="0" max="1" step="0.05" value="0.5"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Council vote ratio (Pᵅ) vs. resulting per-citizen power ratio</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { weightRatio, citizenPowerRatio } from './js/model.js';
+renderChrome({"brandMain": "w ∝ √P", "brandSub": "Penrose Sqrt Law", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rr = document.getElementById('r-r'), ra = document.getElementById('r-a');
+function render() {
+  const r = +rr.value, a = +ra.value;
+  const wr = weightRatio(r, 1, a), cp = citizenPowerRatio(r, 1, a);
+  document.getElementById('l-r').textContent = `${r}:1`;
+  document.getElementById('l-a').textContent = a.toFixed(2);
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(wr, 1)}×</b><span>Vote weight ratio</span></div><div class="kpi ${Math.abs(cp - 1) < 0.15 ? 'good' : 'warn'}"><b>${fmt.n(cp, 2)}×</b><span>Citizen power A/B</span></div><div class="kpi"><b>${fmt.n(Math.sqrt(r), 1)}×</b><span>Ideal √P ratio</span></div><div class="kpi"><b>${a === 0.5 ? 'Equal' : a < 0.5 ? 'Favors Small' : 'Favors Large'}</b><span>Bias direction</span></div>`;
+  document.getElementById('cc-note').textContent = a === 0.5 ? 'Exact Penrose equilibrium: every individual citizen enjoys identical indirect pivotality!' : `At α=${a.toFixed(2)}, a citizen in State A has ${cp.toFixed(2)}× the indirect voting power of one in State B.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0, 1, 56, W - 28), sy = scale(-3, 3, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 56, y1: sy(0), x2: W - 28, y2: sy(0), stroke: COL.sage, 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }, g);
+  let d = '';
+  for (let i = 0; i <= 40; i++) {
+    const e = i / 40, lv = Math.log10(citizenPowerRatio(r, 1, e));
+    d += `${i === 0 ? 'M' : 'L'}${sx(e)},${sy(Math.max(-3, Math.min(3, lv)))}`;
+  }
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(a), cy: sy(Math.max(-3, Math.min(3, Math.log10(cp)))), r: 6, fill: COL.terra }, g);
+  text(g, sx(0.5), 165, 'α = 0.5 (Penrose balance)', { 'text-anchor': 'middle', 'font-size': 10, fill: COL.sage });
+}
+[rr, ra].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

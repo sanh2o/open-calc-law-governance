@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 808,
+    "slug": "progressive-tax-laffer-elasticity-peak",
+    "title": "Revenue-Maximizing Top Tax Rate (Saez Formula)",
+    "question": "Where does the Laffer curve actually peak for the top 1% — and why does the answer hinge on just two numbers?",
+    "parent": "Setu",
+    "section": "BI",
+    "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cases": [
+    {
+      "name": "Inelastic labor (e=0.15)",
+      "a": 1.5,
+      "e": 0.15
+    },
+    {
+      "name": "Moderate US est. (e=0.25)",
+      "a": 1.5,
+      "e": 0.25
+    },
+    {
+      "name": "Higher mobility (e=0.40)",
+      "a": 1.5,
+      "e": 0.4
+    },
+    {
+      "name": "High avoidance (e=0.60)",
+      "a": 1.5,
+      "e": 0.6
+    },
+    {
+      "name": "Thinner tail (a=2.0, e=0.25)",
+      "a": 2.0,
+      "e": 0.25
+    },
+    {
+      "name": "Extreme flight (e=1.0)",
+      "a": 1.5,
+      "e": 1.0
+    }
+  ]
+}

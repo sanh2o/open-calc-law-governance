@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Antitrust HHI Jump: Why 2·s₁·s₂ Explodes</title>
+<meta name="description" content="Adjust merging firm shares and baseline market HHI to test merger scrutiny triggers">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #802 · Voting Power, Courts, Treaties, Antitrust &amp; Constitutional Math</div>
+  <h1>Adjust merging firm shares and baseline market HHI to test merger scrutiny triggers</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Firm 1 share (%) <span class="v" id="l-s1"></span></label><input id="r-s1" type="range" min="1" max="50" step="1" value="20"></div>
+<div class="ctl"><label>Firm 2 share (%) <span class="v" id="l-s2"></span></label><input id="r-s2" type="range" min="1" max="50" step="1" value="15"></div>
+<div class="ctl"><label>Other firms count <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="1" max="20" step="1" value="5"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Pre-merger vs. post-merger HHI against 1,000 and 1,800 guideline lines</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { mergerDelta, dojFlag } from './js/model.js';
+renderChrome({"brandMain": "ΔHHI = 2 · s₁ · s₂", "brandSub": "HHI Merger Math", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs1 = document.getElementById('r-s1'), rs2 = document.getElementById('r-s2'), rn = document.getElementById('r-n');
+function render() {
+  let s1 = +rs1.value, s2 = +rs2.value;
+  if (s1 + s2 > 99) s2 = 99 - s1;
+  const n = +rn.value, rest = (100 - s1 - s2) / n;
+  const pre = s1 * s1 + s2 * s2 + n * rest * rest;
+  const delta = mergerDelta(s1, s2), post = pre + delta;
+  document.getElementById('l-s1').textContent = s1 + '%';
+  document.getElementById('l-s2').textContent = s2 + '%';
+  document.getElementById('l-n').textContent = n;
+  document.getElementById('ck').innerHTML = `<div class="kpi"><b>${Math.round(pre)}</b><span>Pre-merger HHI</span></div><div class="kpi warn"><b>+${Math.round(delta)}</b><span>ΔHHI = 2s₁s₂</span></div><div class="kpi ${post > 1800 && delta > 100 ? 'bad' : 'good'}"><b>${Math.round(post)}</b><span>Post-merger HHI</span></div><div class="kpi"><b>${s1 + s2}%</b><span>Combined share</span></div>`;
+  document.getElementById('cc-note').textContent = dojFlag(post, delta);
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0, 6000, 75, W - 30);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('rect', { x: 75, y: 38, width: Math.max(2, sx(Math.min(6000, pre)) - 75), height: 34, rx: 4, fill: COL.teal }, g);
+  svg('rect', { x: 75, y: 92, width: Math.max(2, sx(Math.min(6000, pre)) - 75), height: 34, rx: 4, fill: COL.teal }, g);
+  svg('rect', { x: sx(Math.min(6000, pre)), y: 92, width: Math.max(2, sx(Math.min(6000, post)) - sx(Math.min(6000, pre))), height: 34, rx: 4, fill: COL.terra }, g);
+  svg('line', { x1: sx(1800), y1: 20, x2: sx(1800), y2: 145, stroke: COL.ochre, 'stroke-dasharray': '4 3', 'stroke-width': 2 }, g);
+  text(g, 68, 60, 'Pre', { 'text-anchor': 'end', 'font-size': 11 });
+  text(g, 68, 114, 'Post', { 'text-anchor': 'end', 'font-size': 11 });
+  text(g, sx(1800), 158, '1,800 line', { 'text-anchor': 'middle', 'font-size': 10, fill: COL.ochre });
+}
+[rs1, rs2, rn].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

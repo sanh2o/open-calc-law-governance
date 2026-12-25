@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 807,
+    "slug": "eminent-domain-holdout-last-parcel-leverage",
+    "title": "Land Assembly & The Last-Parcel Holdout Trap",
+    "question": "When a rail or highway needs 20 contiguous plots, why can the very last owner rationally demand nearly the entire project's surplus?",
+    "parent": "VidhiAtlas",
+    "section": "BI",
+    "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+    "places": [
+      "IN",
+      "US",
+      "CA",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "projects": [
+    {
+      "name": "Small road (5 plots)",
+      "n": 5,
+      "base": 1,
+      "assembled": 12
+    },
+    {
+      "name": "Urban block (10 plots)",
+      "n": 10,
+      "base": 1,
+      "assembled": 30
+    },
+    {
+      "name": "Metro station (20)",
+      "n": 20,
+      "base": 1,
+      "assembled": 60
+    },
+    {
+      "name": "Bypass highway (40)",
+      "n": 40,
+      "base": 1,
+      "assembled": 140
+    },
+    {
+      "name": "Airport runway (60)",
+      "n": 60,
+      "base": 1,
+      "assembled": 240
+    },
+    {
+      "name": "High-speed rail (100)",
+      "n": 100,
+      "base": 1,
+      "assembled": 450
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+name,n,base,assembled
+"Small road (5 plots)",5,1,12
+"Urban block (10 plots)",10,1,30
+"Metro station (20)",20,1,60
+"Bypass highway (40)",40,1,140
+"Airport runway (60)",60,1,240
+"High-speed rail (100)",100,1,450

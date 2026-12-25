@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Cube-Root Law of Legislature Size</title>
+<meta name="description" content="Dial country population and assembly size to balance district scale vs. chamber chatter">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #804 · Voting Power, Courts, Treaties, Antitrust &amp; Constitutional Math</div>
+  <h1>Dial country population and assembly size to balance district scale vs. chamber chatter</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Population (millions) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="1" max="1500" step="5" value="335"></div>
+<div class="ctl"><label>Assembly seats <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="50" max="1200" step="5" value="435"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Total communication load (people/MP + intra-chamber links) along seat count S</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { cubeRootSeats, loadMetrics } from './js/model.js';
+renderChrome({"brandMain": "S ≈ P^(1/3)", "brandSub": "Cube-Root Law", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rp = document.getElementById('r-p'), rs = document.getElementById('r-s');
+function render() {
+  const p = +rp.value * 1e6, s = +rs.value;
+  const m = loadMetrics(p, s);
+  document.getElementById('l-p').textContent = `${+rp.value}M`;
+  document.getElementById('l-s').textContent = s;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${Math.round(m.ideal)}</b><span>Cube-root ideal</span></div><div class="kpi"><b>${Math.round(m.votersPerRep).toLocaleString()}</b><span>People / rep</span></div><div class="kpi warn"><b>${Math.round(m.pairLinks).toLocaleString()}</b><span>MP-to-MP pairs</span></div><div class="kpi ${m.ratio < 0.7 ? 'bad' : 'good'}"><b>${fmt.n(m.ratio, 2)}×</b><span>Actual / ∛P</span></div>`;
+  document.getElementById('cc-note').textContent = m.ratio < 0.75 ? 'Undersized relative to ∛P — each MP represents unusually many citizens.' : m.ratio > 1.35 ? 'Oversized relative to ∛P — quadratic pairwise links rise fast inside the chamber.' : 'Close to Taagepera’s empirical cube-root band.';
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(50, 1200, 48, W - 24);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const maxC = Math.max(2000, m.ideal * 1.4);
+  const sy = scale(0, 1200, 145, 22);
+  let d = '';
+  for (let i = 0; i <= 40; i++) {
+    const pp = (1 + i * 37.5) * 1e6, yy = cubeRootSeats(pp);
+    d += `${i === 0 ? 'M' : 'L'}${scale(1e6, 1500e6, 48, W - 24)(pp)},${sy(yy)}`;
+  }
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: scale(1e6, 1500e6, 48, W - 24)(p), cy: sy(Math.min(1200, s)), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Population (1M → 1.5B) vs. ∛P curve (dot = your assembly)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rp, rs].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

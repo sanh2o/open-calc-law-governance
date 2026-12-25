@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Banzhaf Voting Power: The Dummy Voter Paradox</title>
+<meta name="description" content="Why can a voting bloc holding 25% of the seats end up with literally 0% of the actual voting power?">
+<meta property="og:title" content="Banzhaf Voting Power: The Dummy Voter Paradox">
+<meta property="og:description" content="Why can a voting bloc holding 25% of the seats end up with literally 0% of the actual voting power?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #801 · Voting Power, Courts, Treaties, Antitrust &amp; Constitutional Math · VidhiAtlas · GLOBAL · US · EU</div>
+  <h1>Why can a voting bloc holding 25% of the seats end up with literally 0% of the actual voting power?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Seat-weight share vs. exact Banzhaf swing power across voting presets</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Gray bar = nominal weight share; colored bar = exact share of all winning-coalition swings.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Preset committee coalition counts (exhaustive 2ⁿ enumeration)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Seats are additive, but <strong>coalition leverage is combinatorial</strong>! The famous historic example was the 1960s Nassau County Board of Supervisors, where three towns literally held 0% Banzhaf power despite paying taxes.</p><p>Lowering or raising a supermajority threshold by a single vote can turn a tiny swing party from a kingmaker into a zero-power bystander overnight.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Never assume a 10% seat share equals 10% influence — check which coalitions actually cross the quota.</li><li>Before adopting weighted voting on a board or HOA, enumerate swings to catch accidental dummy voters.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { banzhafPower } from './js/model.js';
+renderChrome({"brandMain": "βᵢ = swing / Σswing", "brandSub": "Banzhaf Power", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const p0 = banzhafPower([49, 49, 2], 51);
+const p1 = banzhafPower([10, 10, 3], 15);
+document.getElementById('thesis').innerHTML = `In <strong>[49, 49, 2] (q=51)</strong>, the 2-vote member wields <strong>${fmt.pct(p0.powers[2], 1)} power</strong> — identical to each 49-vote giant! In <strong>[10, 10, 3] (q=15)</strong>, the 3-vote bloc drops to <strong>${fmt.pct(p1.powers[2], 1)}</strong> (a dummy voter)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.pct(p0.powers[2], 1)}</b><span>Power of 2% kingmaker</span></div><div class="kpi bad"><b>${fmt.pct(p1.powers[2], 1)}</b><span>Power of 13% dummy</span></div><div class="kpi"><b>${p0.totalSwings}</b><span>Swings in [49,49,2]</span></div><div class="kpi warn"><b>2ⁿ exact</b><span>Coalition sweep</span></div>`;
+const rows = data.presets.map(pr => ({ ...pr, res: banzhafPower(pr.weights, pr.quota) }));
+const W = 680, H = 220, sy = scale(0, 1, 180, 26);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+const bw = 28, grpW = 100;
+rows.forEach((r, i) => {
+  const x0 = 52 + i * grpW;
+  const last = r.res.weights.length - 1;
+  const ws = r.res.weightShares[last], bp = r.res.powers[last];
+  svg('rect', { x: x0, y: sy(ws), width: bw, height: Math.max(2, 180 - sy(ws)), rx: 3, fill: COL.line2 }, g);
+  svg('rect', { x: x0 + bw + 4, y: sy(bp), width: bw, height: Math.max(2, 180 - sy(bp)), rx: 3, fill: bp === 0 ? COL.terra : COL.teal }, g);
+  text(g, x0 + bw, 198, r.name.split(' (')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x0 + bw + 18, sy(bp) - 5, fmt.pct(bp, 0), { 'text-anchor': 'middle', 'font-size': 10, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Preset</th><th class="n">Weights</th><th class="n">Quota</th><th class="n">Smallest seat %</th><th class="n">Smallest Banzhaf %</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">[${r.weights.join(', ')}]</td><td class="n">${r.quota}</td><td class="n">${fmt.pct(r.res.weightShares.at(-1), 1)}</td><td class="n">${fmt.pct(r.res.powers.at(-1), 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

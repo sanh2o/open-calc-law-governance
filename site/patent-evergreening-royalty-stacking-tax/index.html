@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Patent Royalty Stacking: The Hidden Product Tax</title>
+<meta name="description" content="If 15 separate patent holders each demand a &#x27;modest&#x27; 3% royalty on a single smartphone, how much total revenue disappears?">
+<meta property="og:title" content="Patent Royalty Stacking: The Hidden Product Tax">
+<meta property="og:description" content="If 15 separate patent holders each demand a &#x27;modest&#x27; 3% royalty on a single smartphone, how much total revenue disappears?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #806 · Voting Power, Courts, Treaties, Antitrust &amp; Constitutional Math · VidhiAtlas · US · EU · IN · GLOBAL</div>
+  <h1>If 15 separate patent holders each demand a &#x27;modest&#x27; 3% royalty on a single smartphone, how much total revenue disappears?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total royalty burden: multiplicative 1 − (1−r)ⁿ (teal) vs. naive additive n·r (ochre)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Even seemingly tiny 2–3% per-patent rates compound steeply across complex devices with dozens of claimants.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Royalty-stacking burden across 6 product archetypes</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Antoine Cournot spotted this in 1838 with brass makers (copper + zinc): when separate monopolists each price an essential complement independently, the combined price rises <strong>higher than even a single unified monopoly would charge</strong>.</p><p>That is why patent pools and FRAND aggregate caps exist in standards like 5G, Wi-Fi, and video codecs.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Always ask for the <strong>aggregate top-down royalty cap</strong>, not just one licensor's 'small' percentage.</li><li>Multiplicative stacking avoids absurd &gt;100% claims yet still drains half of revenue at ~23 × 3%.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { royaltyStack } from './js/model.js';
+renderChrome({"brandMain": "R_eff = 1 − Π(1−rᵢ)", "brandSub": "Royalty Stacking", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const s15 = royaltyStack(15, 0.03), s30 = royaltyStack(30, 0.03);
+document.getElementById('thesis').innerHTML = `At <strong>3% per holder</strong>, <strong>15 holders</strong> take <strong>${fmt.pct(s15.effective, 1)}</strong> multiplicatively (<strong>${fmt.pct(s15.additive, 0)}</strong> additive!). At <strong>30 holders</strong>, it leaps to <strong>${fmt.pct(s30.effective, 1)}</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${fmt.pct(s15.effective, 1)}</b><span>15 × 3% effective</span></div><div class="kpi bad"><b>${fmt.pct(s30.effective, 1)}</b><span>30 × 3% effective</span></div><div class="kpi"><b>${fmt.pct(s15.netRetained, 1)}</b><span>Maker keeps (15)</span></div><div class="kpi"><b>${fmt.pct(royaltyStack(50, 0.03).effective, 1)}</b><span>50 × 3% cliff</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1.5, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 50, y1: sy(1), x2: W - 20, y2: sy(1), stroke: COL.terra, 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }, g);
+data.stacks.forEach((st, i) => {
+  const r = royaltyStack(st.n, st.rate), x = 58 + i * 100;
+  svg('rect', { x, y: sy(Math.min(1.5, r.additive)), width: 28, height: Math.max(2, 180 - sy(Math.min(1.5, r.additive))), rx: 3, fill: COL.ochre }, g);
+  svg('rect', { x: x + 32, y: sy(r.effective), width: 28, height: Math.max(2, 180 - sy(r.effective)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 30, 198, st.name.split(' (')[0].slice(0, 12), { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Stack</th><th class="n">Holders</th><th class="n">Rate ea</th><th class="n">Additive %</th><th class="n">Effective %</th></tr></thead><tbody>` + data.stacks.map(st => {
+  const r = royaltyStack(st.n, st.rate);
+  return `<tr><td>${st.name}</td><td class="n">${st.n}</td><td class="n">${fmt.pct(st.rate, 1)}</td><td class="n">${fmt.pct(r.additive, 1)}</td><td class="n">${fmt.pct(r.effective, 1)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

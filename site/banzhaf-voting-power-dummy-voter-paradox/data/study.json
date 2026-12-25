@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "num": 801,
+    "slug": "banzhaf-voting-power-dummy-voter-paradox",
+    "title": "Banzhaf Voting Power: The Dummy Voter Paradox",
+    "question": "Why can a voting bloc holding 25% of the seats end up with literally 0% of the actual voting power?",
+    "parent": "VidhiAtlas",
+    "section": "BI",
+    "section_name": "Voting Power, Courts, Treaties, Antitrust & Constitutional Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "presets": [
+    {
+      "name": "49 / 49 / 2 (q=51)",
+      "weights": [
+        49,
+        49,
+        2
+      ],
+      "quota": 51
+    },
+    {
+      "name": "10 / 10 / 3 (q=15)",
+      "weights": [
+        10,
+        10,
+        3
+      ],
+      "quota": 15
+    },
+    {
+      "name": "4 / 3 / 2 / 1 (q=6)",
+      "weights": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "quota": 6
+    },
+    {
+      "name": "UN-style 5+1 (q=9)",
+      "weights": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        1
+      ],
+      "quota": 9
+    },
+    {
+      "name": "US-like 50 / 30 / 20 (q=51)",
+      "weights": [
+        50,
+        30,
+        20
+      ],
+      "quota": 51
+    },
+    {
+      "name": "Equal 1 / 1 / 1 (q=2)",
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "quota": 2
+    }
+  ]
+}
