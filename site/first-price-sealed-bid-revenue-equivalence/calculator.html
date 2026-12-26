@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · First-Price Auctions: Exact Bid Shading &amp; Revenue Equivalence</title>
+<meta name="description" content="Test bidder count n and your private valuation">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1002 · Law, Public Choice, Auctions &amp; Regulatory Math II</div>
+  <h1>Test bidder count n and your private valuation</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Competing bidders n <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="2" max="25" step="1" value="5"></div>
+<div class="ctl"><label>Your private value ($k) <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="50" max="500" step="10" value="200"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Optimal bid vs. bidder count n</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { optimalFirstPriceBid, expectedRevenue, expectedMaxVal, sellerCaptureShare } from './js/model.js';
+renderChrome({"brandMain": "b(v) = (n−1)/n · v", "brandSub": "Auction Theory", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn=document.getElementById('r-n'), rv=document.getElementById('r-v');
+function render() {
+  const n=+rn.value, v=+rv.value, b=optimalFirstPriceBid(v,n);
+  document.getElementById('l-n').textContent=n; document.getElementById('l-v').textContent=`$${v}k`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>$${b.toFixed(1)}k</b><span>Optimal 1st-price bid</span></div><div class="kpi warn"><b>$${(v-b).toFixed(1)}k</b><span>Profit if you win</span></div><div class="kpi"><b>${fmt.pct(expectedRevenue(n),1)}</b><span>E[Rev] / max</span></div><div class="kpi"><b>${fmt.pct((n-1)/n,1)}</b><span>Bid / value</span></div>`;
+  document.getElementById('cc-note').textContent = `Bulow–Klemperer theorem: 1 extra bidder in a plain auction beats the optimal reserve price every single time!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(2,25,48,W-20), sy=scale(0,1,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let nx=2;nx<=25;nx++) d+=`${nx===2?'M':'L'}${sx(nx)},${sy(expectedRevenue(nx))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(n),cy:sy(expectedRevenue(n)),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Number of symmetric bidders n (2 → 25)',{'text-anchor':'middle','font-size':10});
+}
+[rn,rv].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

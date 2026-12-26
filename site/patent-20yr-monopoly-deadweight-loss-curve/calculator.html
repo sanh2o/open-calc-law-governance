@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · The 20-Year Patent Trade-Off: Monopoly Profit vs. Deadweight Loss</title>
+<meta name="description" content="Vary patent length T and discount rate r">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1003 · Law, Public Choice, Auctions &amp; Regulatory Math II</div>
+  <h1>Vary patent length T and discount rate r</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Patent term T (years) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="1" max="50" step="1" value="20"></div>
+<div class="ctl"><label>Discount rate r (%) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="1" max="15" step="0.5" value="5"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Cumulative fraction of perpetual monopoly value captured by year T</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { linearMonopolySplit, pvAnnuityFactor } from './js/model.js';
+renderChrome({"brandMain": "DWL = ½·(P_m−c)·ΔQ", "brandSub": "Patent Triangle", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rt=document.getElementById('r-t'), rr=document.getElementById('r-r');
+function render() {
+  const t=+rt.value, r=+rr.value, pvf=pvAnnuityFactor(t,r), inf=100/r, sh=pvf/inf;
+  document.getElementById('l-t').textContent=`${t} yr`; document.getElementById('l-r').textContent=`${r.toFixed(1)}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.pct(sh,1)}</b><span>PV share vs ∞</span></div><div class="kpi warn"><b>${pvf.toFixed(2)} yr</b><span>Eff. undiscounted</span></div><div class="kpi"><b>${fmt.pct(1-sh,1)}</b><span>Deferred to public</span></div><div class="kpi bad"><b>25%</b><span>DWL while active</span></div>`;
+  document.getElementById('cc-note').textContent = `Because early cash flows dominate present value, extending a patent from 20 to 40 years adds surprisingly little R&D incentive!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(1,50,48,W-20), sy=scale(0,1,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let tx=1;tx<=50;tx++) d+=`${tx===1?'M':'L'}${sx(tx)},${sy(pvAnnuityFactor(tx,r)/inf)}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(t),cy:sy(sh),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Patent duration T (1 → 50 years)',{'text-anchor':'middle','font-size':10});
+}
+[rt,rr].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

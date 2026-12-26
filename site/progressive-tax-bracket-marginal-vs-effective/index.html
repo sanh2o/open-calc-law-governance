@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Marginal vs. Effective Tax: Why a Raise Can Never Shrink Take-Home Pay</title>
+<meta name="description" content="If crossing into the 30% bracket only taxes the NEXT dollar at 30%, how wide is the gap between your headline bracket and what you actually pay?">
+<meta property="og:title" content="Marginal vs. Effective Tax: Why a Raise Can Never Shrink Take-Home Pay">
+<meta property="og:description" content="If crossing into the 30% bracket only taxes the NEXT dollar at 30%, how wide is the gap between your headline bracket and what you actually pay?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1004 · Law, Public Choice, Auctions &amp; Regulatory Math II · KarKaaran · GLOBAL · IN · US · GB</div>
+  <h1>If crossing into the 30% bracket only taxes the NEXT dollar at 30%, how wide is the gap between your headline bracket and what you actually pay?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Headline marginal bracket (slate) vs. actual effective rate (teal)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Because lower brackets stay protected, net take-home pay is strictly increasing at every dollar!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact tax owed, effective rate, and marginal bracket across 6 incomes</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>The single most expensive money myth is 'turning down a raise to avoid a higher bracket' — only welfare benefit cliffs ever shrink take-home, never pure progressive brackets!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>$110k gross</strong> sits in the <strong>30% bracket</strong> but pays just <strong>15.0% effective</strong>.</li><li>Pure progressive brackets guarantee <strong>higher gross ⇒ higher net</strong> everywhere.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { progressiveTax } from './js/model.js';
+renderChrome({"brandMain": "τ_eff < τ_marg", "brandSub": "Tax Brackets", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const t110 = progressiveTax(110000);
+document.getElementById('thesis').innerHTML = `Earning <strong>$110,000</strong> puts you inside the <strong>30% marginal bracket</strong> — yet your actual bill is <strong>$${t110.tax.toLocaleString()}</strong>, an effective rate of just <strong>${fmt.pct(t110.effective,1)}</strong>! Every extra dollar earns you 70¢ net.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>30.0%</b><span>Marginal @$110k</span></div><div class="kpi good"><b>${fmt.pct(t110.effective,1)}</b><span>Effective @$110k</span></div><div class="kpi"><b>$${t110.tax.toLocaleString()}</b><span>Tax owed</span></div><div class="kpi good"><b>100%</b><span>Monotonic net</span></div>`;
+const W = 680, H = 220, sy = scale(0, 0.35, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.incomes.forEach((inc, i) => {
+  const r = progressiveTax(inc.income), x = 50 + i * 102;
+  svg('rect', { x, y: sy(r.marginal), width: 24, height: Math.max(2, 180 - sy(r.marginal)), rx: 3, fill: COL.line2 }, g);
+  svg('rect', { x: x + 28, y: sy(r.effective), width: 24, height: Math.max(2, 180 - sy(r.effective)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 26, 198, inc.label, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 40, sy(r.effective) - 4, fmt.pct(r.effective, 0), { 'text-anchor': 'middle', 'font-size': 9 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Gross income</th><th class="n">Tax</th><th class="n">Take-home</th><th class="n">Effective</th><th class="n">Marginal</th></tr></thead><tbody>` + data.incomes.map(inc => {
+  const r = progressiveTax(inc.income);
+  return `<tr><td>${inc.label} (${inc.note})</td><td class="n">$${r.tax.toLocaleString()}</td><td class="n">$${r.net.toLocaleString()}</td><td class="n">${fmt.pct(r.effective,1)}</td><td class="n">${fmt.pct(r.marginal,0)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

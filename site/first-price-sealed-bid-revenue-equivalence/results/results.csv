@@ -1,0 +1,7 @@
+n,label,shadePct,revPct
+2,"2 bidders",50,33.3
+3,"3 bidders",66.7,50
+4,"4 bidders",75,60
+5,"5 bidders",80,66.7
+10,"10 bidders",90,81.8
+20,"20 bidders",95,90.5

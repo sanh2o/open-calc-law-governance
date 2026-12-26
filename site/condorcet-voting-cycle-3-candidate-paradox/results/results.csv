@@ -1,0 +1,7 @@
+name,abc,bca,cab
+"Symmetric cycle",33,33,34
+"Tilted cycle",40,35,25
+"Plurality winner A",45,30,25
+"Clear majority A",55,25,20
+"Narrow cycle",38,34,28
+"Polarized A vs B",52,48,0

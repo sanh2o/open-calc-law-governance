@@ -1,0 +1,7 @@
+label,income,note
+"$15k",15000,"Zero-tax floor"
+"$35k",35000,"Early career"
+"$60k",60000,"Mid-income"
+"$110k",110000,"30% bracket entry"
+"$200k",200000,"Upper professional"
+"$500k",500000,"High earner"

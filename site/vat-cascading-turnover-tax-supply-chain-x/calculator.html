@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · VAT/GST vs. Turnover Tax: The Hidden Tax-on-Tax Multiplier</title>
+<meta name="description" content="Adjust supply-chain length and statutory tax rate">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1005 · Law, Public Choice, Auctions &amp; Regulatory Math II</div>
+  <h1>Adjust supply-chain length and statutory tax rate</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Supply-chain stages <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="1" max="8" step="1" value="5"></div>
+<div class="ctl"><label>Statutory rate (%) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="2" max="20" step="1" value="10"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Effective tax % on final pre-tax value across chain depths 1 → 8</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { chainTaxes } from './js/model.js';
+renderChrome({"brandMain": "VAT = r·P vs Cascading", "brandSub": "GST vs Turnover", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs=document.getElementById('r-s'), rr=document.getElementById('r-r');
+function render() {
+  const s=+rs.value, r=+rr.value, res=chainTaxes(s,r,100);
+  document.getElementById('l-s').textContent=s; document.getElementById('l-r').textContent=`${r}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>$${res.vatTax.toFixed(2)}</b><span>VAT / GST</span></div><div class="kpi bad"><b>$${res.turnoverTax.toFixed(2)}</b><span>Turnover tax</span></div><div class="kpi warn"><b>${res.multiplier.toFixed(2)}×</b><span>Cascade ratio</span></div><div class="kpi"><b>${res.effectivePct.toFixed(1)}%</b><span>Eff. turnover %</span></div>`;
+  document.getElementById('cc-note').textContent = `India's 2017 GST and Europe's VAT exist precisely to erase this compounding wedge via input tax credits!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(1,8,48,W-24), sy=scale(0,Math.max(25,chainTaxes(8,r,100).effectivePct*1.05),135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let k=1;k<=8;k++) d+=`${k===1?'M':'L'}${sx(k)},${sy(chainTaxes(k,r,100).effectivePct)}`;
+  svg('path',{d,fill:'none',stroke:COL.terra,'stroke-width':2.5},g);
+  svg('line',{x1:sx(1),y1:sy(r),x2:sx(8),y2:sy(r),stroke:COL.teal,'stroke-width':2.2,'stroke-dasharray':'4 3'},g);
+  svg('circle',{cx:sx(s),cy:sy(res.effectivePct),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Supply-chain handoffs (1 → 8 stages)',{'text-anchor':'middle','font-size':10});
+}
+[rs,rr].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

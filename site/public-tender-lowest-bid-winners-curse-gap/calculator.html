@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Public Tenders &amp; The Winner&#x27;s Curse: Why Lowest Bid Runs Over Budget</title>
+<meta name="description" content="Adjust bidder count n and cost-estimate uncertainty σ">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1009 · Law, Public Choice, Auctions &amp; Regulatory Math II</div>
+  <h1>Adjust bidder count n and cost-estimate uncertainty σ</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Number of honest bids n <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="1" max="20" step="1" value="10"></div>
+<div class="ctl"><label>Estimate error σ (%) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="5" max="30" step="1" value="15"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Winner&#x27;s-curse discount (% below true cost) vs. bid count n</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { zMinApprox, expectedLowestBid, expectedShortfallPct } from './js/model.js';
+renderChrome({"brandMain": "E[min Xᵢ] ≈ μ − c(n)·σ", "brandSub": "Winner's Curse", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn=document.getElementById('r-n'), rs=document.getElementById('r-s');
+function render() {
+  const n=+rn.value, s=+rs.value, sf=expectedShortfallPct(s,n), win=expectedLowestBid(100,s,n);
+  document.getElementById('l-n').textContent=n; document.getElementById('l-s').textContent=`±${s}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi bad"><b>$${win.toFixed(1)}M</b><span>E[lowest bid]</span></div><div class="kpi warn"><b>−${sf.toFixed(1)}%</b><span>Built-in gap</span></div><div class="kpi"><b>+${((100/Math.max(1,win)-1)*100).toFixed(1)}%</b><span>Implied overrun</span></div><div class="kpi"><b>${zMinApprox(n).toFixed(2)}σ</b><span>Normal offset</span></div>`;
+  document.getElementById('cc-note').textContent = `That's why seasoned agencies discard abnormally low bids or switch to second-lowest / trimmed-mean scoring!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(1,20,48,W-20), sy=scale(0,Math.max(25,expectedShortfallPct(s,20)*1.1),135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(const nx of [1,2,3,4,5,6,8,10,15,20]) d+=`${nx===1?'M':'L'}${sx(nx)},${sy(expectedShortfallPct(s,nx))}`;
+  svg('path',{d,fill:'none',stroke:COL.terra,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(n),cy:sy(sf),r:5.5,fill:COL.teal},g);
+  text(g,W/2,155,'Competing tender bids n (1 → 20)',{'text-anchor':'middle','font-size':10});
+}
+[rn,rs].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

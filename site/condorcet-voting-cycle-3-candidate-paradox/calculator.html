@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Condorcet Paradox: When Rational Voters Create a Majority Loop</title>
+<meta name="description" content="Adjust ballot shares for the three cyclic voter blocs">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1001 · Law, Public Choice, Auctions &amp; Regulatory Math II</div>
+  <h1>Adjust ballot shares for the three cyclic voter blocs</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Bloc A>B>C (%) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="0" max="65" step="1" value="40"></div>
+<div class="ctl"><label>Bloc B>C>A (%) <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="0" max="65" step="1" value="35"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Pairwise majority margins (all 3 positive = Condorcet loop!)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { pairwiseMargins, condorcetResult } from './js/model.js';
+renderChrome({"brandMain": "A ≻ B ≻ C ≻ A", "brandSub": "Condorcet Paradox", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra=document.getElementById('r-a'), rb=document.getElementById('r-b');
+function render() {
+  let a=+ra.value, b=+rb.value; if (a+b>100) b=100-a; const c=100-a-b;
+  const r=condorcetResult(a,b,c);
+  document.getElementById('l-a').textContent=`${a}%`; document.getElementById('l-b').textContent=`${b}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${r.cycle?'bad':'good'}"><b>${r.cycle?'CYCLE':(r.winner?'Winner '+r.winner:'Tie')}</b><span>Majority rule</span></div><div class="kpi"><b>${(r.margins.ab*100).toFixed(0)} pp</b><span>A vs B</span></div><div class="kpi"><b>${(r.margins.bc*100).toFixed(0)} pp</b><span>B vs C</span></div><div class="kpi"><b>${(r.margins.ca*100).toFixed(0)} pp</b><span>C vs A</span></div>`;
+  document.getElementById('cc-note').textContent = `C>A>B receives ${c}%. A Condorcet cycle appears whenever NO single bloc holds ≥50%!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(-1,1,90,W-30), x0=sx(0);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('line',{x1:x0,y1:20,x2:x0,y2:150,stroke:COL.line2},g);
+  [['A vs B',r.margins.ab],['B vs C',r.margins.bc],['C vs A',r.margins.ca]].forEach(([nm,val],i)=>{
+    const y=32+i*42, lx=val>=0?x0:sx(val), w=Math.max(2,Math.abs(sx(val)-x0));
+    svg('rect',{x:lx,y,width:w,height:24,rx:3,fill:val>0?COL.terra:COL.teal},g);
+    text(g,82,y+16,nm,{'text-anchor':'end','font-size':11});
+  });
+}
+[ra,rb].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

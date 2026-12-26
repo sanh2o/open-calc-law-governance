@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Public Tenders &amp; The Winner&#x27;s Curse: Why Lowest Bid Runs Over Budget</title>
+<meta name="description" content="If 10 honest contractors estimate the true cost of a bridge with ±15% error, how far below actual cost does the winning lowest bid land?">
+<meta property="og:title" content="Public Tenders &amp; The Winner&#x27;s Curse: Why Lowest Bid Runs Over Budget">
+<meta property="og:description" content="If 10 honest contractors estimate the true cost of a bridge with ±15% error, how far below actual cost does the winning lowest bid land?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1009 · Law, Public Choice, Auctions &amp; Regulatory Math II · VidhiAtlas · GLOBAL · IN · US · EU</div>
+  <h1>If 10 honest contractors estimate the true cost of a bridge with ±15% error, how far below actual cost does the winning lowest bid land?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Expected under-bid shortfall (%) below TRUE unbiased cost (σ = 15% error)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Zero fraud needed: simply selecting min(n noisy estimates) systematically selects the biggest underestimate!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Expected winning bid on a $100M project with ±15% estimation error</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Next time you see headlines screaming 'Bridge ran 25% over winning bid!', remember: pure order statistics predict ~23% overrun even when nobody cheated or lied!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>10 unbiased bids (±15%)</strong> pick <strong>$76.9M</strong> on a $100M project.</li><li>Selection on <strong>min()</strong> turns random estimation noise into guaranteed underbidding.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { zMinApprox, expectedLowestBid, expectedShortfallPct } from './js/model.js';
+renderChrome({"brandMain": "E[min Xᵢ] ≈ μ − c(n)·σ", "brandSub": "Winner's Curse", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const b10 = expectedLowestBid(100, 15, 10), s10 = expectedShortfallPct(15, 10);
+document.getElementById('thesis').innerHTML = `Ten honest contractors bid on a <strong>$100M bridge</strong> with <strong>±15%</strong> estimation error. Picking the lowest quote automatically selects <strong>$${b10.toFixed(1)}M</strong> — creating a <strong>${s10.toFixed(1)}%</strong> built-in 'overrun' even if every estimator is perfectly unbiased!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>$100.0M</b><span>1 bid (no curse)</span></div><div class="kpi warn"><b>$${expectedLowestBid(100,15,4).toFixed(1)}M</b><span>Lowest of 4</span></div><div class="kpi bad"><b>$${b10.toFixed(1)}M</b><span>Lowest of 10</span></div><div class="kpi bad"><b>−${expectedShortfallPct(15,20).toFixed(1)}%</b><span>Lowest of 20</span></div>`;
+const W = 680, H = 220, sy = scale(0, 32, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.counts.forEach((c, i) => {
+  const sf = expectedShortfallPct(15, c.n), x = 52 + i * 102;
+  svg('rect', { x, y: sy(sf), width: 46, height: Math.max(2, 180 - sy(sf)), rx: 3, fill: sf > 15 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, c.label, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(sf) - 5, `−${sf.toFixed(1)}%`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Bids n</th><th class="n">E[Z_min]</th><th class="n">Lowest Bid</th><th class="n">Shortfall %</th></tr></thead><tbody>` + data.counts.map(c => `<tr><td>${c.label}</td><td class="n">${c.zMin.toFixed(3)}</td><td class="n">$${expectedLowestBid(100,15,c.n).toFixed(1)}M</td><td class="n">${expectedShortfallPct(15,c.n).toFixed(1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

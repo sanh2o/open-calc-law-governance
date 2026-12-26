@@ -1,0 +1,7 @@
+name,years,discountPct,note
+"5-yr term",5,5,"Short software cycle"
+"10-yr term",10,5,"Mid-range exclusivity"
+"14-yr design",14,5,"Design patent"
+"20-yr utility",20,5,"TRIPS global standard"
+"25-yr pharma+",25,5,"With extension"
+"Perpetual",100,5,"No expiry limit"

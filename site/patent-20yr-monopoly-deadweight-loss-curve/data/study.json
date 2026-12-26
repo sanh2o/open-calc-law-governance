@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1003,
+    "slug": "patent-20yr-monopoly-deadweight-loss-curve",
+    "title": "The 20-Year Patent Trade-Off: Monopoly Profit vs. Deadweight Loss",
+    "question": "When a patent lets an inventor double price above marginal cost, how much total society value gets destroyed vs. turned into profit?",
+    "parent": "VidhiAtlas",
+    "section": "CC",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "terms": [
+    {
+      "name": "5-yr term",
+      "years": 5,
+      "discountPct": 5,
+      "note": "Short software cycle"
+    },
+    {
+      "name": "10-yr term",
+      "years": 10,
+      "discountPct": 5,
+      "note": "Mid-range exclusivity"
+    },
+    {
+      "name": "14-yr design",
+      "years": 14,
+      "discountPct": 5,
+      "note": "Design patent"
+    },
+    {
+      "name": "20-yr utility",
+      "years": 20,
+      "discountPct": 5,
+      "note": "TRIPS global standard"
+    },
+    {
+      "name": "25-yr pharma+",
+      "years": 25,
+      "discountPct": 5,
+      "note": "With extension"
+    },
+    {
+      "name": "Perpetual",
+      "years": 100,
+      "discountPct": 5,
+      "note": "No expiry limit"
+    }
+  ]
+}

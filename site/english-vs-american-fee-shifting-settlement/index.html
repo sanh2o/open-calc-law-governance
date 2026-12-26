@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>English vs. American Rule: How Loser-Pays Flips Filing Decisions</title>
+<meta name="description" content="When a lawsuit costs $20k per side to fight over $50k, why does the &#x27;loser pays&#x27; English rule crush weak claims — while scaring risk-averse victims?">
+<meta property="og:title" content="English vs. American Rule: How Loser-Pays Flips Filing Decisions">
+<meta property="og:description" content="When a lawsuit costs $20k per side to fight over $50k, why does the &#x27;loser pays&#x27; English rule crush weak claims — while scaring risk-averse victims?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1010 · Law, Public Choice, Auctions &amp; Regulatory Math II · VidhiAtlas · GLOBAL · US · GB · EU</div>
+  <h1>When a lawsuit costs $20k per side to fight over $50k, why does the &#x27;loser pays&#x27; English rule crush weak claims — while scaring risk-averse victims?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Plaintiff expected value ($k) on a $50k claim with $20k fees per side</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">English rule penalizes weak suits severely while rewarding &gt;50% winners with full fee recovery!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">American vs. English rule EV ($k) across plaintiff win odds</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Both lines cross at exact p = 50% regardless of stake or fee size! That explains why nuisance plaintiffs prefer the US rule while high-certainty claimants favor loser-pays.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Exact crossover at p = 50%</strong> for any stake J and fee C.</li><li>Loser-pays deters weak suits while raising break-even from <strong>40% → 55.6%</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { americanEV, englishEV, breakEvenProb } from './js/model.js';
+renderChrome({"brandMain": "EV_win = p·J − (1−p)·2C", "brandSub": "Fee Shifting", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const beA = breakEvenProb(50, 20, 'american'), beE = breakEvenProb(50, 20, 'english');
+document.getElementById('thesis').innerHTML = `On a <strong>$50k dispute</strong> costing <strong>$20k per side</strong>, the American rule lets plaintiffs file profitably down to <strong>${fmt.pct(beA,0)} odds</strong>. The English 'loser pays' rule raises the hurdle to <strong>${fmt.pct(beE,1)}</strong> — wiping out negative-EV nuisance suits while doubling downside exposure to <strong>−$40k</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${fmt.pct(beA,0)}</b><span>American break-even</span></div><div class="kpi bad"><b>${fmt.pct(beE,1)}</b><span>English break-even</span></div><div class="kpi good"><b>+$${englishEV(0.9,50,20).toFixed(0)}k</b><span>English @90%</span></div><div class="kpi bad"><b>−$40k</b><span>English max loss</span></div>`;
+const W = 680, H = 220, sy = scale(-35, 45, 180, 24), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 45, y1: y0, x2: W - 20, y2: y0, stroke: COL.line2 }, g);
+data.probs.forEach((pr, i) => {
+  const ea = americanEV(pr.p, 50, 20), ee = englishEV(pr.p, 50, 20), x = 60 + i * 120;
+  svg('rect', { x, y: ea >= 0 ? sy(ea) : y0, width: 28, height: Math.max(2, Math.abs(sy(ea) - y0)), rx: 3, fill: COL.line2 }, g);
+  svg('rect', { x: x + 32, y: ee >= 0 ? sy(ee) : y0, width: 28, height: Math.max(2, Math.abs(sy(ee) - y0)), rx: 3, fill: ee >= 0 ? COL.teal : COL.terra }, g);
+  text(g, x + 30, 198, `${(pr.p*100).toFixed(0)}%`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Scenario</th><th class="n">Win p</th><th class="n">American EV</th><th class="n">English EV</th><th class="n">Difference</th></tr></thead><tbody>` + data.probs.map(pr => {
+  const ea = americanEV(pr.p,50,20), ee = englishEV(pr.p,50,20);
+  return `<tr><td>${pr.name}</td><td class="n">${fmt.pct(pr.p,0)}</td><td class="n">$${ea.toFixed(1)}k</td><td class="n">$${ee.toFixed(1)}k</td><td class="n">${ee-ea>=0?'+':''}$${(ee-ea).toFixed(1)}k</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

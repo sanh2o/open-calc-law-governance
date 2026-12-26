@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Malapportionment: Measuring Unequal Votes With Loosemore–Hanby</title>
+<meta name="description" content="Contrast booming giant region vs. shrinking small region (equal seats)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1008 · Law, Public Choice, Auctions &amp; Regulatory Math II</div>
+  <h1>Contrast booming giant region vs. shrinking small region (equal seats)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Largest region pop (%) <span class="v" id="l-big"></span></label><input id="r-big" type="range" min="20" max="60" step="1" value="35"></div>
+<div class="ctl"><label>Smallest region pop (%) <span class="v" id="l-sm"></span></label><input id="r-sm" type="range" min="2" max="20" step="1" value="8"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Per-voter power multiplier (1.0× = perfectly equal representation)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { loosemoreHanby } from './js/model.js';
+renderChrome({"brandMain": "LH = ½ Σ|sᵢ − pᵢ|", "brandSub": "Malapportionment", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rb=document.getElementById('r-big'), rs=document.getElementById('r-sm');
+function render() {
+  const big=+rb.value, sm=+rs.value, rem=(100-big-sm)/3;
+  const pop=[big,rem,rem,rem,sm], seats=[20,20,20,20,20], r=loosemoreHanby(pop,seats);
+  document.getElementById('l-big').textContent=`${big}%`; document.getElementById('l-sm').textContent=`${sm}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${r.index>0.15?'bad':'good'}"><b>${fmt.pct(r.index,1)}</b><span>LH Index</span></div><div class="kpi bad"><b>${r.maxMinRatio.toFixed(2)}×</b><span>Max/min ratio</span></div><div class="kpi"><b>${(20/sm).toFixed(2)}×</b><span>Small voter</span></div><div class="kpi"><b>${(20/big).toFixed(2)}×</b><span>Big voter</span></div>`;
+  document.getElementById('cc-note').textContent = `Because India froze Lok Sabha state seats at 1971 census figures, fast-growing states lose representation relative to slow-growing ones!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sy=scale(0,Math.max(3,20/sm*1.1),135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('line',{x1:45,y1:sy(1),x2:W-20,y2:sy(1),stroke:COL.line2,'stroke-dasharray':'4 3'},g);
+  ['Big','Mid 1','Mid 2','Mid 3','Small'].forEach((nm,i)=>{
+    const mult=20/Math.max(1,pop[i]), x=65+i*95;
+    svg('rect',{x,y:sy(mult),width:44,height:Math.max(2,135-sy(mult)),rx:3,fill:mult>1.2?COL.terra:COL.teal},g);
+    text(g,x+22,155,nm,{'text-anchor':'middle','font-size':10});
+  });
+}
+[rb,rs].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

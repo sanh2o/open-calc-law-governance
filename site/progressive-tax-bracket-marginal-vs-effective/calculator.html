@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Marginal vs. Effective Tax: Why a Raise Can Never Shrink Take-Home Pay</title>
+<meta name="description" content="Slide annual taxable income to compare effective vs. marginal rates">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1004 · Law, Public Choice, Auctions &amp; Regulatory Math II</div>
+  <h1>Slide annual taxable income to compare effective vs. marginal rates</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Taxable income ($k) <span class="v" id="l-i"></span></label><input id="r-i" type="range" min="10" max="500" step="5" value="110"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Effective tax rate smoothly approaching the 30% asymptote</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { progressiveTax } from './js/model.js';
+renderChrome({"brandMain": "τ_eff < τ_marg", "brandSub": "Tax Brackets", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ri=document.getElementById('r-i');
+function render() {
+  const inc=+ri.value*1000, r=progressiveTax(inc);
+  document.getElementById('l-i').textContent=`$${ri.value}k`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.pct(r.effective,1)}</b><span>Effective rate</span></div><div class="kpi warn"><b>${fmt.pct(r.marginal,0)}</b><span>Marginal bracket</span></div><div class="kpi"><b>$${r.tax.toLocaleString()}</b><span>Annual tax</span></div><div class="kpi good"><b>$${r.net.toLocaleString()}</b><span>Net take-home</span></div>`;
+  document.getElementById('cc-note').textContent = `A $1 raise always increases net take-home by $(1 − marginal rate) > $0 — zero bracket cliff!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(10,500,48,W-20), sy=scale(0,0.34,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let de='', dm=''; for(let k=10;k<=500;k+=10){const x=progressiveTax(k*1000); de+=`${k===10?'M':'L'}${sx(k)},${sy(x.effective)}`; dm+=`${k===10?'M':'L'}${sx(k)},${sy(x.marginal)}`;}
+  svg('path',{d:dm,fill:'none',stroke:COL.line2,'stroke-width':1.8,'stroke-dasharray':'4 3'},g);
+  svg('path',{d:de,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(ri.value),cy:sy(r.effective),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Taxable income ($10k → $500k)',{'text-anchor':'middle','font-size':10});
+}
+[ri].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

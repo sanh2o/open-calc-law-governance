@@ -1,0 +1,7 @@
+name,es,ed,note
+"Raw urban land",0,0.8,"Fixed supply"
+"Short-run housing",0.2,0.8,"Slow to adjust"
+"Gasoline / fuel",1.5,0.3,"Inelastic demand"
+"Long-run apartments",1.5,0.8,"Elastic supply"
+"Luxury yachts",3,2,"High DWL"
+"Commodity widget",5,1.5,"Buyer bears most"

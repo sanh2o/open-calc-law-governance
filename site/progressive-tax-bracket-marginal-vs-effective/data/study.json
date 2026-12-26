@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1004,
+    "slug": "progressive-tax-bracket-marginal-vs-effective",
+    "title": "Marginal vs. Effective Tax: Why a Raise Can Never Shrink Take-Home Pay",
+    "question": "If crossing into the 30% bracket only taxes the NEXT dollar at 30%, how wide is the gap between your headline bracket and what you actually pay?",
+    "parent": "KarKaaran",
+    "section": "CC",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "GB"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "incomes": [
+    {
+      "label": "$15k",
+      "income": 15000,
+      "note": "Zero-tax floor"
+    },
+    {
+      "label": "$35k",
+      "income": 35000,
+      "note": "Early career"
+    },
+    {
+      "label": "$60k",
+      "income": 60000,
+      "note": "Mid-income"
+    },
+    {
+      "label": "$110k",
+      "income": 110000,
+      "note": "30% bracket entry"
+    },
+    {
+      "label": "$200k",
+      "income": 200000,
+      "note": "Upper professional"
+    },
+    {
+      "label": "$500k",
+      "income": 500000,
+      "note": "High earner"
+    }
+  ]
+}

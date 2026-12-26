@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Condorcet Paradox: When Rational Voters Create a Majority Loop</title>
+<meta name="description" content="How can every single voter hold completely consistent preferences while society as a whole prefers A over B, B over C, and C over A?">
+<meta property="og:title" content="Condorcet Paradox: When Rational Voters Create a Majority Loop">
+<meta property="og:description" content="How can every single voter hold completely consistent preferences while society as a whole prefers A over B, B over C, and C over A?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1001 · Law, Public Choice, Auctions &amp; Regulatory Math II · VidhiAtlas · GLOBAL · US · EU</div>
+  <h1>How can every single voter hold completely consistent preferences while society as a whole prefers A over B, B over C, and C over A?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Minimum pairwise margin (A vs B, B vs C, C vs A) — positive = cycle!</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">If all three directional margins share the same sign, majority rule loops forever.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Pairwise margins and Condorcet winner status across 6 electorates</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Arrow's Impossibility Theorem starts right here: when all three cyclic rankings appear without any single bloc hitting 50%, majority rule literally contradicts itself!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Any profile with <strong>max(bloc) &lt; 50%</strong> traps majority rule in <strong>A ≻ B ≻ C ≻ A</strong>.</li><li>Agenda setters can manufacture ANY winner when a cycle exists.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { pairwiseMargins, condorcetResult } from './js/model.js';
+renderChrome({"brandMain": "A ≻ B ≻ C ≻ A", "brandSub": "Condorcet Paradox", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const r0 = condorcetResult(33, 33, 34), r1 = condorcetResult(40, 35, 25);
+document.getElementById('thesis').innerHTML = `With <strong>[33, 33, 34]</strong> cyclic ballots, <strong>A beats B (${fmt.pct((67)/100,0)})</strong>, <strong>B beats C (${fmt.pct(66/100,0)})</strong>, and <strong>C beats A (${fmt.pct(67/100,0)})</strong>! Even with a <strong>40% plurality</strong> in [40, 35, 25], a majority loop persists — whoever controls the ballot order picks the winner!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>CYCLE</b><span>33 / 33 / 34</span></div><div class="kpi bad"><b>CYCLE</b><span>40 / 35 / 25</span></div><div class="kpi good"><b>Winner A</b><span>55 / 25 / 20</span></div><div class="kpi warn"><b>8.77%</b><span>IC 3-cand odds</span></div>`;
+const W = 680, H = 220, sy = scale(-0.3, 0.7, 180, 24), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 45, y1: y0, x2: W - 20, y2: y0, stroke: COL.line2 }, g);
+data.profiles.forEach((p, i) => {
+  const res = condorcetResult(p.abc, p.bca, p.cab);
+  const minM = Math.min(res.margins.ab, res.margins.bc, res.margins.ca);
+  const x = 52 + i * 102, top = minM >= 0 ? sy(minM) : y0, h = Math.max(3, Math.abs(sy(minM) - y0));
+  svg('rect', { x, y: top, width: 46, height: h, rx: 3, fill: res.cycle ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, p.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, minM >= 0 ? top - 5 : top + h + 11, res.cycle ? 'Loop' : (res.winner || 'Tie'), { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Profile</th><th class="n">A≻B</th><th class="n">B≻C</th><th class="n">C≻A</th><th>Outcome</th></tr></thead><tbody>` + data.profiles.map(p => {
+  const r = condorcetResult(p.abc, p.bca, p.cab);
+  return `<tr><td>${p.name}</td><td class="n">${(r.margins.ab*100).toFixed(1)} pp</td><td class="n">${(r.margins.bc*100).toFixed(1)} pp</td><td class="n">${(r.margins.ca*100).toFixed(1)} pp</td><td>${r.cycle ? 'Cycle' : (r.winner ? 'Winner ' + r.winner : 'Tie')}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Land Value Tax: Why Zero Supply Elasticity Gives Zero Deadweight Loss</title>
+<meta name="description" content="Adjust supply elasticity, demand elasticity, and tax rate">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1007 · Law, Public Choice, Auctions &amp; Regulatory Math II</div>
+  <h1>Adjust supply elasticity, demand elasticity, and tax rate</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Supply elasticity ε_S <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="0" max="4" step="0.2" value="1.0"></div>
+<div class="ctl"><label>Demand |ε_D| <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0.2" max="4" step="0.2" value="0.8"></div>
+<div class="ctl"><label>Tax rate t (%) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="5" max="40" step="5" value="20"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Harberger DWL (% of market value) vs. supply elasticity ε_S</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { buyerBurdenShare, harbergerDwlPct } from './js/model.js';
+renderChrome({"brandMain": "ε_S = 0 ⇒ DWL = 0", "brandSub": "Land Value Tax", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs=document.getElementById('r-s'), rd=document.getElementById('r-d'), rt=document.getElementById('r-t');
+function render() {
+  const es=+rs.value, ed=+rd.value, t=+rt.value/100;
+  const bs=buyerBurdenShare(es,ed), dwl=harbergerDwlPct(t,es,ed);
+  document.getElementById('l-s').textContent=es.toFixed(1); document.getElementById('l-d').textContent=ed.toFixed(1); document.getElementById('l-t').textContent=`${rt.value}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.pct(bs,0)}</b><span>Buyer burden</span></div><div class="kpi"><b>${fmt.pct(1-bs,0)}</b><span>Seller burden</span></div><div class="kpi ${dwl<0.5?'good':'bad'}"><b>${dwl.toFixed(2)}%</b><span>DWL (% rev)</span></div><div class="kpi warn"><b>4×</b><span>If tax doubles</span></div>`;
+  document.getElementById('cc-note').textContent = `Doubling any tax rate quadruples its excess burden (DWL ∝ t²) — unless supply is fixed like land!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(0,4,48,W-20), sy=scale(0,Math.max(2,harbergerDwlPct(t,4,ed)*1.1),135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let sxv=0;sxv<=4.01;sxv+=0.2) d+=`${sxv===0?'M':'L'}${sx(sxv)},${sy(harbergerDwlPct(t,sxv,ed))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(es),cy:sy(dwl),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Supply elasticity ε_S (0 = raw land → 4 = elastic)',{'text-anchor':'middle','font-size':10});
+}
+[rs,rd,rt].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

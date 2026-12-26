@@ -1,0 +1,7 @@
+k,label,note
+1,"1 stage (direct)","No cascading gap"
+2,"2 stages","Light handoff"
+3,"3 stages","Factory→Wholesaler→Retail"
+4,"4 stages","Raw→Part→Assembly→Retail"
+5,"5 stages","Full modern chain"
+7,"7 stages","Global complex chain"

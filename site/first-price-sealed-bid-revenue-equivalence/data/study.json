@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1002,
+    "slug": "first-price-sealed-bid-revenue-equivalence",
+    "title": "First-Price Auctions: Exact Bid Shading & Revenue Equivalence",
+    "question": "If everyone shaves their bid down in a first-price sealed auction, why does the seller still earn the EXACT same expected revenue as a second-price auction?",
+    "parent": "VidhiAtlas",
+    "section": "CC",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "counts": [
+    {
+      "n": 2,
+      "label": "2 bidders",
+      "shadePct": 50.0,
+      "revPct": 33.3
+    },
+    {
+      "n": 3,
+      "label": "3 bidders",
+      "shadePct": 66.7,
+      "revPct": 50.0
+    },
+    {
+      "n": 4,
+      "label": "4 bidders",
+      "shadePct": 75.0,
+      "revPct": 60.0
+    },
+    {
+      "n": 5,
+      "label": "5 bidders",
+      "shadePct": 80.0,
+      "revPct": 66.7
+    },
+    {
+      "n": 10,
+      "label": "10 bidders",
+      "shadePct": 90.0,
+      "revPct": 81.8
+    },
+    {
+      "n": 20,
+      "label": "20 bidders",
+      "shadePct": 95.0,
+      "revPct": 90.5
+    }
+  ]
+}

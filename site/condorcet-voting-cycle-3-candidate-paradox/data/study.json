@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 1001,
+    "slug": "condorcet-voting-cycle-3-candidate-paradox",
+    "title": "Condorcet Paradox: When Rational Voters Create a Majority Loop",
+    "question": "How can every single voter hold completely consistent preferences while society as a whole prefers A over B, B over C, and C over A?",
+    "parent": "VidhiAtlas",
+    "section": "CC",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "profiles": [
+    {
+      "name": "Symmetric cycle",
+      "abc": 33,
+      "bca": 33,
+      "cab": 34
+    },
+    {
+      "name": "Tilted cycle",
+      "abc": 40,
+      "bca": 35,
+      "cab": 25
+    },
+    {
+      "name": "Plurality winner A",
+      "abc": 45,
+      "bca": 30,
+      "cab": 25
+    },
+    {
+      "name": "Clear majority A",
+      "abc": 55,
+      "bca": 25,
+      "cab": 20
+    },
+    {
+      "name": "Narrow cycle",
+      "abc": 38,
+      "bca": 34,
+      "cab": 28
+    },
+    {
+      "name": "Polarized A vs B",
+      "abc": 52,
+      "bca": 48,
+      "cab": 0
+    }
+  ]
+}

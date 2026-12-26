@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Banzhaf Power Index: The Classic 1958 EU Council Dummy Voter</title>
+<meta name="description" content="Test a 4-member council quota to hunt for dummy voters">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1006 · Law, Public Choice, Auctions &amp; Regulatory Math II</div>
+  <h1>Test a 4-member council quota to hunt for dummy voters</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Member A votes <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="1" max="10" step="1" value="5"></div>
+<div class="ctl"><label>Member B votes <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="1" max="10" step="1" value="4"></div>
+<div class="ctl"><label>Member C votes <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="1" max="10" step="1" value="2"></div>
+<div class="ctl"><label>Quota q <span class="v" id="l-q"></span></label><input id="r-q" type="range" min="4" max="12" step="1" value="7"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Vote share (gray) vs. Banzhaf swing power (teal/terracotta)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { banzhafIndex } from './js/model.js';
+renderChrome({"brandMain": "βᵢ = swingᵢ / Σswing", "brandSub": "Banzhaf Power", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra=document.getElementById('r-a'), rb=document.getElementById('r-b'), rc=document.getElementById('r-c'), rq=document.getElementById('r-q');
+function render() {
+  const w=[+ra.value,+rb.value,+rc.value,1], sum=w.reduce((a,b)=>a+b,0), q=Math.min(sum,+rq.value);
+  const r=banzhafIndex(w,q);
+  document.getElementById('l-a').textContent=w[0]; document.getElementById('l-b').textContent=w[1];
+  document.getElementById('l-c').textContent=w[2]; document.getElementById('l-q').textContent=`${q}/${sum}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi"><b>${fmt.pct(r.power[0],1)}</b><span>A power</span></div><div class="kpi"><b>${fmt.pct(r.power[1],1)}</b><span>B power</span></div><div class="kpi"><b>${fmt.pct(r.power[2],1)}</b><span>C power</span></div><div class="kpi ${r.power[3]===0?'bad':'good'}"><b>${fmt.pct(r.power[3],1)}</b><span>D(1) power</span></div>`;
+  document.getElementById('cc-note').textContent = r.power[3] === 0 ? `Member D (1 vote) is a complete dummy voter — flipping D never changes any winning coalition!` : `Notice vote counts rarely equal real coalition-blocking leverage.`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sy=scale(0,1,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  ['A','B','C','D'].forEach((nm,i)=>{
+    const x=70+i*120, ws=w[i]/sum;
+    svg('rect',{x,y:sy(ws),width:28,height:Math.max(2,135-sy(ws)),rx:3,fill:COL.line2},g);
+    svg('rect',{x:x+32,y:sy(r.power[i]),width:28,height:Math.max(2,135-sy(r.power[i])),rx:3,fill:r.power[i]===0?COL.terra:COL.teal},g);
+    text(g,x+30,155,`${nm} (${w[i]})`,{'text-anchor':'middle','font-size':10});
+  });
+}
+[ra,rb,rc,rq].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

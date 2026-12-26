@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-law-governance",
   "theme": "Law, tax & governance",
-  "title": "Law, Tax & Governance Studies (50)",
-  "count": 50,
+  "title": "Law, Tax & Governance Studies (60)",
+  "count": 60,
   "studies": [
     {
       "num": 165,
@@ -1303,6 +1303,273 @@
       "tone": "teal",
       "status": "published",
       "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1001,
+      "slug": "condorcet-voting-cycle-3-candidate-paradox",
+      "chunk": 91,
+      "section": "CC",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+      "title": "Condorcet Paradox: When Rational Voters Create a Majority Loop",
+      "question": "How can every single voter hold completely consistent preferences while society as a whole prefers A over B, B over C, and C over A?",
+      "hook": "Under the classic symmetric profile (1/3 A>B>C, 1/3 B>C>A, 1/3 C>A>B), EVERY candidate loses a",
+      "key_stat": "Under the classic symmetric profile (1/3 A>B>C, 1/3 B>C>A, 1/3 C>A>B), EVERY candidate loses a 2-to-1 (66.7%) head-to-head race — proving agenda order alone can crown whichever candidate the chair prefers!",
+      "blurb": "Exact pairwise-majority matrix evaluator detecting Condorcet winners vs. intransitive A > B > C > A voting cycles.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1002,
+      "slug": "first-price-sealed-bid-revenue-equivalence",
+      "chunk": 91,
+      "section": "CC",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+      "title": "First-Price Auctions: Exact Bid Shading & Revenue Equivalence",
+      "question": "If everyone shaves their bid down in a first-price sealed auction, why does the seller still earn the EXACT same expected revenue as a second-price auction?",
+      "hook": "With n symmetric Uniform[0,1] bidders, Bayes–Nash shading cuts each bid to (n−1)/n × value (50%",
+      "key_stat": "With n symmetric Uniform[0,1] bidders, Bayes–Nash shading cuts each bid to (n−1)/n × value (50% at n=2, 80% at n=5, 90% at n=10!). Yet expected revenue equals (n−1)/(n+1) in BOTH first-price and second-price auctions!",
+      "blurb": "Exact symmetric Uniform[0,1] auction calculator comparing optimal first-price bid shading, winner profit, and revenue equivalence.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1003,
+      "slug": "patent-20yr-monopoly-deadweight-loss-curve",
+      "chunk": 91,
+      "section": "CC",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+      "title": "The 20-Year Patent Trade-Off: Monopoly Profit vs. Deadweight Loss",
+      "question": "When a patent lets an inventor double price above marginal cost, how much total society value gets destroyed vs. turned into profit?",
+      "hook": "Under linear demand P = a − bQ with constant marginal cost c, monopoly pricing cuts output",
+      "key_stat": "Under linear demand P = a − bQ with constant marginal cost c, monopoly pricing cuts output cleanly in HALF — capturing 50% of competitive surplus as profit while destroying exact 25% as pure deadweight loss (DWL)!",
+      "blurb": "Microeconomic patent-welfare calculator comparing competitive surplus, monopoly profit, consumer surplus, and deadweight loss over patent life T.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1004,
+      "slug": "progressive-tax-bracket-marginal-vs-effective",
+      "chunk": 91,
+      "section": "CC",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+      "title": "Marginal vs. Effective Tax: Why a Raise Can Never Shrink Take-Home Pay",
+      "question": "If crossing into the 30% bracket only taxes the NEXT dollar at 30%, how wide is the gap between your headline bracket and what you actually pay?",
+      "hook": "On a classic progressive ladder (0% to $15k, 10% to $50k, 20% to $100k, 30% above), someone",
+      "key_stat": "On a classic progressive ladder (0% to $15k, 10% to $50k, 20% to $100k, 30% above), someone earning $110,000 sits in the 30% bracket — yet pays only $16,500 total, an effective tax rate of just 15.0%!",
+      "blurb": "Piecewise-linear progressive income-tax calculator separating marginal tax bracket, effective tax rate, and take-home slope.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "GB"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1005,
+      "slug": "vat-cascading-turnover-tax-supply-chain-x",
+      "chunk": 91,
+      "section": "CC",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+      "title": "VAT/GST vs. Turnover Tax: The Hidden Tax-on-Tax Multiplier",
+      "question": "Why does a 'simple' 10% gross-receipts turnover tax charge MUCH more than 10% across a 5-stage supply chain — while VAT/GST stays locked at exact 10%?",
+      "hook": "If a $100 good adds equal value across 5 stages, a 10% VAT/GST charges exact $10.00 (10.0%). A",
+      "key_stat": "If a $100 good adds equal value across 5 stages, a 10% VAT/GST charges exact $10.00 (10.0%). A cascading 10% turnover tax charges tax-on-tax at every handoff — ballooning the hidden burden to $34.31 (3.43× higher!)",
+      "blurb": "Multi-stage supply-chain tax simulator contrasting non-cascading VAT/GST input credits against compounding gross-turnover taxes.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1006,
+      "slug": "banzhaf-weighted-voting-swing-coalition-idx",
+      "chunk": 91,
+      "section": "CC",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+      "title": "Banzhaf Power Index: The Classic 1958 EU Council Dummy Voter",
+      "question": "In a 6-nation council where every country casts real votes, how can a member with 1 vote hold literally 0.0% mathematical voting power?",
+      "hook": "In the historic 1958 EEC Council [4, 4, 4, 2, 2, 1] with quota 12, Luxembourg held 1 of 17",
+      "key_stat": "In the historic 1958 EEC Council [4, 4, 4, 2, 2, 1] with quota 12, Luxembourg held 1 of 17 votes (5.9%) — yet out of ALL 64 possible coalitions, Luxembourg was decisive EXACTLY ZERO times (0.0% Banzhaf power)!",
+      "blurb": "Exact 2ⁿ coalition enumeration computing normalized Banzhaf swing power indices and spotting zero-power dummy voters.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1007,
+      "slug": "land-value-tax-henry-george-supply-incidence",
+      "chunk": 91,
+      "section": "CC",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+      "title": "Land Value Tax: Why Zero Supply Elasticity Gives Zero Deadweight Loss",
+      "question": "Why do economists call a tax on raw land location 'the least bad tax' while taxing buildings destroys housing supply?",
+      "hook": "Classic Harberger incidence proves tax burden splits by elasticity: share_buyer = ε_S / (ε_S +",
+      "key_stat": "Classic Harberger incidence proves tax burden splits by elasticity: share_buyer = ε_S / (ε_S + |ε_D|). Because raw land cannot flee or shrink (ε_S = 0), landlords absorb 100% of a Land Value Tax — and deadweight loss equals EXACTLY ZERO!",
+      "blurb": "Tax-incidence and Harberger deadweight-loss calculator comparing inelastic land (ε_S = 0) against elastic housing/labor markets.",
+      "parent": "MahaRealtyCrawl",
+      "places": [
+        "GLOBAL",
+        "US",
+        "AU",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1008,
+      "slug": "malapportionment-loosemore-hanby-seat-index",
+      "chunk": 91,
+      "section": "CC",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+      "title": "Malapportionment: Measuring Unequal Votes With Loosemore–Hanby",
+      "question": "How many percentage points of seats sit in the 'wrong' chamber when rural states or growing cities diverge sharply in population?",
+      "hook": "Loosemore–Hanby M = ½·Σ|sᵢ − pᵢ| directly reads the exact fraction of seats shifted away from",
+      "key_stat": "Loosemore–Hanby M = ½·Σ|sᵢ − pᵢ| directly reads the exact fraction of seats shifted away from equal-population representation! On a stylized 5-region chamber where 10% of people hold 25% of seats, M hits 20% — 1 in 5 seats displaced!",
+      "blurb": "Exact Loosemore–Hanby malapportionment calculator measuring seat-to-population distortion and max-to-min vote-weight ratios.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1009,
+      "slug": "public-tender-lowest-bid-winners-curse-gap",
+      "chunk": 91,
+      "section": "CC",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+      "title": "Public Tenders & The Winner's Curse: Why Lowest Bid Runs Over Budget",
+      "question": "If 10 honest contractors estimate the true cost of a bridge with ±15% error, how far below actual cost does the winning lowest bid land?",
+      "hook": "Even when EVERY bidder is completely honest and unbiased (mean = $100M, σ = $15M), picking the",
+      "key_stat": "Even when EVERY bidder is completely honest and unbiased (mean = $100M, σ = $15M), picking the lowest of 10 quotes expects to select $76.9M — a guaranteed 23.1% built-in cost-overrun illusion BEFORE a single shovel hits dirt!",
+      "blurb": "Gaussian order-statistic estimator quantifying the procurement winner's curse (expected minimum bid shortfall) vs. bidder count n and cost uncertainty σ.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1010,
+      "slug": "english-vs-american-fee-shifting-settlement",
+      "chunk": 91,
+      "section": "CC",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+      "title": "English vs. American Rule: How Loser-Pays Flips Filing Decisions",
+      "question": "When a lawsuit costs $20k per side to fight over $50k, why does the 'loser pays' English rule crush weak claims — while scaring risk-averse victims?",
+      "hook": "Fighting over a $50k claim at $20k legal fees each: under the American rule, a 45% plaintiff",
+      "key_stat": "Fighting over a $50k claim at $20k legal fees each: under the American rule, a 45% plaintiff breaks even ($2.5k EV). Under the English loser-pays rule, you need a 55.6% win chance just to break even — AND risk losing $40k!",
+      "blurb": "Litigation expected-value calculator comparing American (each pays own) vs. English (loser pays both) break-even win probabilities and settlement bands.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-26",
       "tab_labels": [
         "Overview",
         "Calculator",

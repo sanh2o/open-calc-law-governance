@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1009,
+    "slug": "public-tender-lowest-bid-winners-curse-gap",
+    "title": "Public Tenders & The Winner's Curse: Why Lowest Bid Runs Over Budget",
+    "question": "If 10 honest contractors estimate the true cost of a bridge with ±15% error, how far below actual cost does the winning lowest bid land?",
+    "parent": "VidhiAtlas",
+    "section": "CC",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "counts": [
+    {
+      "n": 1,
+      "zMin": 0.0,
+      "label": "1 bid"
+    },
+    {
+      "n": 2,
+      "zMin": -0.564,
+      "label": "2 bids"
+    },
+    {
+      "n": 4,
+      "zMin": -1.029,
+      "label": "4 bids"
+    },
+    {
+      "n": 6,
+      "zMin": -1.267,
+      "label": "6 bids"
+    },
+    {
+      "n": 10,
+      "zMin": -1.539,
+      "label": "10 bids"
+    },
+    {
+      "n": 20,
+      "zMin": -1.867,
+      "label": "20 bids"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>First-Price Auctions: Exact Bid Shading &amp; Revenue Equivalence</title>
+<meta name="description" content="If everyone shaves their bid down in a first-price sealed auction, why does the seller still earn the EXACT same expected revenue as a second-price auction?">
+<meta property="og:title" content="First-Price Auctions: Exact Bid Shading &amp; Revenue Equivalence">
+<meta property="og:description" content="If everyone shaves their bid down in a first-price sealed auction, why does the seller still earn the EXACT same expected revenue as a second-price auction?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1002 · Law, Public Choice, Auctions &amp; Regulatory Math II · VidhiAtlas · GLOBAL · US · EU · IN</div>
+  <h1>If everyone shaves their bid down in a first-price sealed auction, why does the seller still earn the EXACT same expected revenue as a second-price auction?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Expected seller revenue (% of max value) across n = 2 → 20 bidders</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Adding one bidder from n=2 to n=3 boosts revenue +16.7 pp — bigger than almost any rule tweak!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Bid shading, expected revenue, and winner surplus (Uniform[0, 1])</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That is the famous Bulow–Klemperer insight for public procurement: spending effort to invite ONE extra serious bidder beats tinkering endlessly with auction fine print!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>b(v) = ((n−1)/n)·v</strong> recovers exact <strong>(n−1)/(n+1)</strong> expected revenue.</li><li>Adding competition (n: 2→5) doubles expected seller revenue from <strong>33% → 67%</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { optimalFirstPriceBid, expectedRevenue, expectedMaxVal, sellerCaptureShare } from './js/model.js';
+renderChrome({"brandMain": "b(v) = (n−1)/n · v", "brandSub": "Auction Theory", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+document.getElementById('thesis').innerHTML = `With just <strong>2 bidders</strong>, rational bidders shave their bids straight in half (<strong>50%</strong>) and the seller collects only <strong>${fmt.pct(expectedRevenue(2),1)}</strong>. Recruit <strong>8 more bidders (n=10)</strong> and revenue jumps to <strong>${fmt.pct(expectedRevenue(10),1)}</strong> — proving competition beats clever rules!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>50.0%</b><span>Bid shade @n=2</span></div><div class="kpi good"><b>90.0%</b><span>Bid shade @n=10</span></div><div class="kpi warn"><b>${fmt.pct(expectedRevenue(2),1)}</b><span>Rev @n=2</span></div><div class="kpi good"><b>${fmt.pct(expectedRevenue(10),1)}</b><span>Rev @n=10</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.counts.forEach((c, i) => {
+  const rev = expectedRevenue(c.n), x = 52 + i * 102;
+  svg('rect', { x, y: sy(rev), width: 46, height: Math.max(2, 180 - sy(rev)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 23, 198, `n=${c.n}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(rev) - 5, fmt.pct(rev, 1), { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Bidders n</th><th class="n">Optimal bid b(v)</th><th class="n">E[Revenue]</th><th class="n">E[Max v]</th><th class="n">Seller share</th></tr></thead><tbody>` + data.counts.map(c => `<tr><td>${c.label}</td><td class="n">${fmt.pct(optimalFirstPriceBid(1,c.n),1)}·v</td><td class="n">${fmt.pct(expectedRevenue(c.n),1)}</td><td class="n">${fmt.pct(expectedMaxVal(c.n),1)}</td><td class="n">${fmt.pct(sellerCaptureShare(c.n),1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

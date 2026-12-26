@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1005,
+    "slug": "vat-cascading-turnover-tax-supply-chain-x",
+    "title": "VAT/GST vs. Turnover Tax: The Hidden Tax-on-Tax Multiplier",
+    "question": "Why does a 'simple' 10% gross-receipts turnover tax charge MUCH more than 10% across a 5-stage supply chain — while VAT/GST stays locked at exact 10%?",
+    "parent": "KarKaaran",
+    "section": "CC",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "stages": [
+    {
+      "k": 1,
+      "label": "1 stage (direct)",
+      "note": "No cascading gap"
+    },
+    {
+      "k": 2,
+      "label": "2 stages",
+      "note": "Light handoff"
+    },
+    {
+      "k": 3,
+      "label": "3 stages",
+      "note": "Factory→Wholesaler→Retail"
+    },
+    {
+      "k": 4,
+      "label": "4 stages",
+      "note": "Raw→Part→Assembly→Retail"
+    },
+    {
+      "k": 5,
+      "label": "5 stages",
+      "note": "Full modern chain"
+    },
+    {
+      "k": 7,
+      "label": "7 stages",
+      "note": "Global complex chain"
+    }
+  ]
+}

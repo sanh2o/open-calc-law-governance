@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "num": 1010,
+    "slug": "english-vs-american-fee-shifting-settlement",
+    "title": "English vs. American Rule: How Loser-Pays Flips Filing Decisions",
+    "question": "When a lawsuit costs $20k per side to fight over $50k, why does the 'loser pays' English rule crush weak claims — while scaring risk-averse victims?",
+    "parent": "VidhiAtlas",
+    "section": "CC",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "probs": [
+    {
+      "name": "Weak claim (20%)",
+      "p": 0.2,
+      "note": "Long-shot suit"
+    },
+    {
+      "name": "Coin-flip (50%)",
+      "p": 0.5,
+      "note": "Even odds"
+    },
+    {
+      "name": "Modest edge (60%)",
+      "p": 0.6,
+      "note": "Favorable facts"
+    },
+    {
+      "name": "Strong (75%)",
+      "p": 0.75,
+      "note": "Clear breach"
+    },
+    {
+      "name": "Slam-dunk (90%)",
+      "p": 0.9,
+      "note": "Near certain"
+    }
+  ]
+}

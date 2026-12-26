@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "num": 1008,
+    "slug": "malapportionment-loosemore-hanby-seat-index",
+    "title": "Malapportionment: Measuring Unequal Votes With Loosemore–Hanby",
+    "question": "How many percentage points of seats sit in the 'wrong' chamber when rural states or growing cities diverge sharply in population?",
+    "parent": "VidhiAtlas",
+    "section": "CC",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "chambers": [
+    {
+      "name": "Equal census map",
+      "pop": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "seats": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "name": "Minor drift (±3%)",
+      "pop": [
+        23,
+        21,
+        20,
+        19,
+        17
+      ],
+      "seats": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "name": "Frozen delimitation",
+      "pop": [
+        30,
+        24,
+        20,
+        15,
+        11
+      ],
+      "seats": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "name": "Urban boom skew",
+      "pop": [
+        38,
+        25,
+        17,
+        12,
+        8
+      ],
+      "seats": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "name": "Federal equal-seat",
+      "pop": [
+        45,
+        25,
+        15,
+        10,
+        5
+      ],
+      "seats": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "name": "Extreme upper house",
+      "pop": [
+        55,
+        22,
+        12,
+        8,
+        3
+      ],
+      "seats": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    }
+  ]
+}

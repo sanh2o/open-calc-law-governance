@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Land Value Tax: Why Zero Supply Elasticity Gives Zero Deadweight Loss</title>
+<meta name="description" content="Why do economists call a tax on raw land location &#x27;the least bad tax&#x27; while taxing buildings destroys housing supply?">
+<meta property="og:title" content="Land Value Tax: Why Zero Supply Elasticity Gives Zero Deadweight Loss">
+<meta property="og:description" content="Why do economists call a tax on raw land location &#x27;the least bad tax&#x27; while taxing buildings destroys housing supply?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1007 · Law, Public Choice, Auctions &amp; Regulatory Math II · MahaRealtyCrawl · GLOBAL · US · AU · IN</div>
+  <h1>Why do economists call a tax on raw land location &#x27;the least bad tax&#x27; while taxing buildings destroys housing supply?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Harberger deadweight loss (% of market value) at a 20% ad-valorem tax</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Because DWL scales with tax² × harmonic elasticity, ε_S = 0 collapses waste to exactly 0%!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Buyer vs. seller tax burden share and DWL @20% tax across 6 markets</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>You can hide capital in Cayman islands and delay building apartments — but nobody can shrink or smuggle an acre of Mumbai or Manhattan land out of the city!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>ε_S = 0 (raw land)</strong> ⇒ <strong>100% owner incidence</strong> and <strong>0% DWL</strong>.</li><li><strong>DWL ∝ t²</strong>: doubling a tax rate quadruples economic waste.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { buyerBurdenShare, harbergerDwlPct } from './js/model.js';
+renderChrome({"brandMain": "ε_S = 0 ⇒ DWL = 0", "brandSub": "Land Value Tax", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const dwlLand = harbergerDwlPct(0.20, 0, 0.8), dwlYacht = harbergerDwlPct(0.20, 3.0, 2.0);
+document.getElementById('thesis').innerHTML = `Slap a <strong>20% tax</strong> on raw urban land (<strong>ε_S = 0</strong>): owners absorb <strong>100%</strong>, rents don't jump, and Harberger deadweight loss is <strong>${dwlLand.toFixed(2)}%</strong>! Put the exact same 20% tax on elastic goods (ε_S=3, |ε_D|=2) and DWL hits <strong>${dwlYacht.toFixed(2)}%</strong> of the whole market!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>0.00%</b><span>Land DWL @20%</span></div><div class="kpi good"><b>0% buyer</b><span>Land burden pass</span></div><div class="kpi bad"><b>${dwlYacht.toFixed(2)}%</b><span>Yacht DWL @20%</span></div><div class="kpi warn"><b>t² law</b><span>Quadruples w/ 2× t</span></div>`;
+const W = 680, H = 220, sy = scale(0, 3, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.goods.forEach((gd, i) => {
+  const dwl = harbergerDwlPct(0.20, gd.es, gd.ed), x = 52 + i * 102;
+  svg('rect', { x, y: sy(dwl), width: 46, height: Math.max(2, 180 - sy(dwl)), rx: 3, fill: dwl < 0.2 ? COL.teal : COL.terra }, g);
+  text(g, x + 23, 198, gd.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(dwl) - 5, `${dwl.toFixed(2)}%`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Market</th><th class="n">ε_S</th><th class="n">|ε_D|</th><th class="n">Buyer %</th><th class="n">DWL @20%</th></tr></thead><tbody>` + data.goods.map(gd => `<tr><td>${gd.name}</td><td class="n">${gd.es}</td><td class="n">${gd.ed}</td><td class="n">${fmt.pct(buyerBurdenShare(gd.es,gd.ed),0)}</td><td class="n">${harbergerDwlPct(0.20,gd.es,gd.ed).toFixed(2)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "num": 1006,
+    "slug": "banzhaf-weighted-voting-swing-coalition-idx",
+    "title": "Banzhaf Power Index: The Classic 1958 EU Council Dummy Voter",
+    "question": "In a 6-nation council where every country casts real votes, how can a member with 1 vote hold literally 0.0% mathematical voting power?",
+    "parent": "VidhiAtlas",
+    "section": "CC",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "councils": [
+    {
+      "name": "1958 EEC (q=12)",
+      "weights": [
+        4,
+        4,
+        4,
+        2,
+        2,
+        1
+      ],
+      "quota": 12
+    },
+    {
+      "name": "Weighted 3 (q=51)",
+      "weights": [
+        45,
+        45,
+        10
+      ],
+      "quota": 51
+    },
+    {
+      "name": "Dictator (q=51)",
+      "weights": [
+        51,
+        25,
+        24
+      ],
+      "quota": 51
+    },
+    {
+      "name": "Equal 4 (q=3)",
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "quota": 3
+    },
+    {
+      "name": "US-like 5 (q=6)",
+      "weights": [
+        4,
+        3,
+        2,
+        1,
+        1
+      ],
+      "quota": 6
+    },
+    {
+      "name": "Supermaj 4 (q=7)",
+      "weights": [
+        3,
+        3,
+        2,
+        1
+      ],
+      "quota": 7
+    }
+  ]
+}

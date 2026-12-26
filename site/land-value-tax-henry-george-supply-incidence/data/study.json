@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1007,
+    "slug": "land-value-tax-henry-george-supply-incidence",
+    "title": "Land Value Tax: Why Zero Supply Elasticity Gives Zero Deadweight Loss",
+    "question": "Why do economists call a tax on raw land location 'the least bad tax' while taxing buildings destroys housing supply?",
+    "parent": "MahaRealtyCrawl",
+    "section": "CC",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "AU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "goods": [
+    {
+      "name": "Raw urban land",
+      "es": 0.0,
+      "ed": 0.8,
+      "note": "Fixed supply"
+    },
+    {
+      "name": "Short-run housing",
+      "es": 0.2,
+      "ed": 0.8,
+      "note": "Slow to adjust"
+    },
+    {
+      "name": "Gasoline / fuel",
+      "es": 1.5,
+      "ed": 0.3,
+      "note": "Inelastic demand"
+    },
+    {
+      "name": "Long-run apartments",
+      "es": 1.5,
+      "ed": 0.8,
+      "note": "Elastic supply"
+    },
+    {
+      "name": "Luxury yachts",
+      "es": 3.0,
+      "ed": 2.0,
+      "note": "High DWL"
+    },
+    {
+      "name": "Commodity widget",
+      "es": 5.0,
+      "ed": 1.5,
+      "note": "Buyer bears most"
+    }
+  ]
+}
