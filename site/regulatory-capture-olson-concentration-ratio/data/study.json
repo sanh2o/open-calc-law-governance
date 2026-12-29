@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1206,
+    "slug": "regulatory-capture-olson-concentration-ratio",
+    "title": "Mancur Olson's Lobbying Math: Why 100 Producers Beat 10 Million Consumers",
+    "question": "How does a tiny trade cartel routinely win tariffs and licensing rules that inflict net losses on millions of voters?",
+    "parent": "ExecutableStandards",
+    "section": "CW",
+    "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sugar tariff (100 vs 10M)",
+      "transferM": 100,
+      "dwlPct": 20,
+      "producers": 100,
+      "consumersM": 10
+    },
+    {
+      "name": "Steel quota (12 vs 50M)",
+      "transferM": 500,
+      "dwlPct": 25,
+      "producers": 12,
+      "consumersM": 50
+    },
+    {
+      "name": "Taxi medallions (5k vs 2M)",
+      "transferM": 80,
+      "dwlPct": 30,
+      "producers": 5000,
+      "consumersM": 2
+    },
+    {
+      "name": "Pharma patent (1 vs 2M)",
+      "transferM": 300,
+      "dwlPct": 40,
+      "producers": 1,
+      "consumersM": 2
+    },
+    {
+      "name": "Local zoning (200 vs 50k)",
+      "transferM": 25,
+      "dwlPct": 15,
+      "producers": 200,
+      "consumersM": 0.05
+    },
+    {
+      "name": "B2B input (20 vs 500)",
+      "transferM": 60,
+      "dwlPct": 15,
+      "producers": 20,
+      "consumersM": 0.0005
+    }
+  ]
+}

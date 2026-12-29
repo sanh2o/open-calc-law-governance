@@ -1,0 +1,7 @@
+name,profitM,homeTaxPct,havenTaxPct,frictionGamma,shiftShare,shiftedProfitM,homeRevLostM,netArbitrageM,effTaxRate
+"0% Cayman haven (25% home)",1000,25,0,0.5,0.5,500,125,62.5,0.125
+"12.5% Ireland pre-reform",1000,25,12.5,0.5,0.25,250,62.5,15.625,0.21875
+"15% OECD Pillar Two",1000,25,15,0.5,0.2,200,50,10.000000000000002,0.22999999999999998
+"IP-heavy (low friction 0.3)",1000,25,15,0.3,0.33333333333333337,333.33333333333337,83.33333333333334,16.66666666666667,0.21666666666666667
+"High-tax 30% vs 15% floor",1000,30,15,0.5,0.3,300,90,22.5,0.255
+"Strict audit (gamma 0.8)",1000,25,5,0.8,0.25,250,62.5,25,0.2

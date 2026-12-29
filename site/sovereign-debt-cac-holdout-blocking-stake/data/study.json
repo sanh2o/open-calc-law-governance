@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1204,
+    "slug": "sovereign-debt-cac-holdout-blocking-stake",
+    "title": "Sovereign Debt CAC Holdouts: How 1.25% of Bondholders Veto a Restructuring",
+    "question": "Why did Greece's 2012 and Argentina's debt restructurings get ambushed by vulture funds holding tiny fractions of total sovereign debt?",
+    "parent": "FinanceAtlas",
+    "section": "CW",
+    "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+    "places": [
+      "GLOBAL",
+      "AR",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Unanimous (no CAC · 20 ser)",
+      "seriesCount": 20,
+      "supermajPct": 100,
+      "haircutPct": 65,
+      "debtB": 80
+    },
+    {
+      "name": "Legacy 75% CAC · 20 ser",
+      "seriesCount": 20,
+      "supermajPct": 75,
+      "haircutPct": 65,
+      "debtB": 80
+    },
+    {
+      "name": "Greek-style 40 series",
+      "seriesCount": 40,
+      "supermajPct": 75,
+      "haircutPct": 53,
+      "debtB": 200
+    },
+    {
+      "name": "Strict 85% CAC · 15 ser",
+      "seriesCount": 15,
+      "supermajPct": 85,
+      "haircutPct": 50,
+      "debtB": 50
+    },
+    {
+      "name": "Consolidated 5 series",
+      "seriesCount": 5,
+      "supermajPct": 75,
+      "haircutPct": 45,
+      "debtB": 40
+    },
+    {
+      "name": "Single-limb ICMA (1 pool)",
+      "seriesCount": 1,
+      "supermajPct": 75,
+      "haircutPct": 65,
+      "debtB": 80
+    }
+  ]
+}

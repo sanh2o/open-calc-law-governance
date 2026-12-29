@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1208,
+    "slug": "tax-haven-profit-shifting-transfer-price-wedge",
+    "title": "Corporate Profit Shifting: Why a 15% Global Minimum Tax Cuts Arbitrage by 84%",
+    "question": "If multinational transfer-pricing costs rise quadratically with shifted profit, how much offshore erosion survives a 15% OECD Pillar Two floor?",
+    "parent": "KarKaaran",
+    "section": "CW",
+    "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "0% Cayman haven (25% home)",
+      "profitM": 1000,
+      "homeTaxPct": 25,
+      "havenTaxPct": 0,
+      "frictionGamma": 0.5
+    },
+    {
+      "name": "12.5% Ireland pre-reform",
+      "profitM": 1000,
+      "homeTaxPct": 25,
+      "havenTaxPct": 12.5,
+      "frictionGamma": 0.5
+    },
+    {
+      "name": "15% OECD Pillar Two",
+      "profitM": 1000,
+      "homeTaxPct": 25,
+      "havenTaxPct": 15,
+      "frictionGamma": 0.5
+    },
+    {
+      "name": "IP-heavy (low friction 0.3)",
+      "profitM": 1000,
+      "homeTaxPct": 25,
+      "havenTaxPct": 15,
+      "frictionGamma": 0.3
+    },
+    {
+      "name": "High-tax 30% vs 15% floor",
+      "profitM": 1000,
+      "homeTaxPct": 30,
+      "havenTaxPct": 15,
+      "frictionGamma": 0.5
+    },
+    {
+      "name": "Strict audit (gamma 0.8)",
+      "profitM": 1000,
+      "homeTaxPct": 25,
+      "havenTaxPct": 5,
+      "frictionGamma": 0.8
+    }
+  ]
+}

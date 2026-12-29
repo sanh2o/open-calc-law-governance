@@ -1,0 +1,7 @@
+name,transferM,dwlPct,producers,consumersM,producerStakeUsd,consumerLossUsd,asymmetryX,consumerMobilizes
+"Sugar tariff (100 vs 10M)",100,20,100,10,1000000,12,83333.33333333333,0
+"Steel quota (12 vs 50M)",500,25,12,50,41666666.666666664,12.5,3333333.333333333,0
+"Taxi medallions (5k vs 2M)",80,30,5000,2,16000,52,307.6923076923077,1
+"Pharma patent (1 vs 2M)",300,40,1,2,300000000,210,1428571.4285714286,1
+"Local zoning (200 vs 50k)",25,15,200,0.05,125000,575,217.3913043478261,1
+"B2B input (20 vs 500)",60,15,20,0.0005,3000000,138000,21.73913043478261,1

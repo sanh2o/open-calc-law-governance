@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Forensic DNA Database Trawls: Why a 1-in-1-Million Match Can Be 91% Likely Innocent</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1205</div>
+  <h1>How Forensic DNA Database Trawls: Why a 1-in-1-Million Match Can Be 91% Likely Innocent is computed</h1>
+  <p class="thesis">Applies Bayesian cold-hit likelihood scaling (NRC II / Balding–Donnelly) balancing prior inclusion probability against expected coincidental matches N·p across the database.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">λ = N · 10^(−m)  |  P(Innocent | Cold Hit) = [(1 − π)·λ] / [π + (1 − π)·λ]</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>National Research Council (1996) &amp; Balding, D. J. (2005):</strong> The Evaluation of Forensic DNA Evidence; Weight-of-Evidence for Forensic DNA Profiles.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Ignores lab contamination/handling error rates (~10⁻³–10⁻⁴), which often dominate random match probabilities for full profiles.</li><li>Close biological relatives share far higher match probabilities than unrelated population RMP.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "DNA Trawl", "brandSub": "Cold-Hit Bayes", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

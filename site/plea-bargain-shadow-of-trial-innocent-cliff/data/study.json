@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1201,
+    "slug": "plea-bargain-shadow-of-trial-innocent-cliff",
+    "title": "The Plea-Bargain Shadow-of-Trial Trap: When Innocent Defendants Plead Guilty",
+    "question": "How large must a prosecutor's trial penalty be before a factually innocent defendant rationally accepts a guilty plea?",
+    "parent": "VidhiAtlas",
+    "section": "CW",
+    "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low risk · mild penalty",
+      "trialYrs": 5,
+      "pleaYrs": 2.5,
+      "errPct": 10,
+      "riskAlpha": 1.3
+    },
+    {
+      "name": "10y trial · 2y plea (25%)",
+      "trialYrs": 10,
+      "pleaYrs": 2.0,
+      "errPct": 25,
+      "riskAlpha": 1.5
+    },
+    {
+      "name": "Mandatory min 15y vs 3y",
+      "trialYrs": 15,
+      "pleaYrs": 3.0,
+      "errPct": 20,
+      "riskAlpha": 1.5
+    },
+    {
+      "name": "Risk-neutral benchmark",
+      "trialYrs": 10,
+      "pleaYrs": 3.0,
+      "errPct": 25,
+      "riskAlpha": 1.0
+    },
+    {
+      "name": "High-aversion parent",
+      "trialYrs": 12,
+      "pleaYrs": 3.5,
+      "errPct": 15,
+      "riskAlpha": 1.8
+    },
+    {
+      "name": "Capped 1.5x discount",
+      "trialYrs": 6,
+      "pleaYrs": 4.0,
+      "errPct": 20,
+      "riskAlpha": 1.5
+    }
+  ]
+}

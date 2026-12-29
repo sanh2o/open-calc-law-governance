@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Whistleblower Bounty Math: Why Small Rewards Never Offset Career Retaliation</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1202</div>
+  <h1>How Whistleblower Bounty Math: Why Small Rewards Never Offset Career Retaliation is computed</h1>
+  <p class="thesis">Evaluates risk-neutral expected net value of qui tam / SEC-style whistleblower reporting assuming 33% contingency counsel fees and 70% empirical career disruption probability.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">EV = p_win · b · (1 − 0.33) · F − 0.70 · L_ret  |  F_min = (0.70 · L_ret) / [0.67 · p_win · b]</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Dyck, Morse &amp; Zingales (2010); US SEC Whistleblower Program Annual Report:</strong> Who Blows the Whistle on Corporate Fraud? Journal of Finance.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Risk-averse employees demand an even higher risk premium above the risk-neutral EV floor.</li><li>Does not model multi-year payout delays (typically 4–6 years) or personal tax brackets on bounties.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Qui Tam EV", "brandSub": "Bounty Floor", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1205,
+    "slug": "forensic-dna-database-trawl-false-match",
+    "title": "Forensic DNA Database Trawls: Why a 1-in-1-Million Match Can Be 91% Likely Innocent",
+    "question": "If police trawl a 10-million-person DNA database with a degraded 1-in-1-million profile, what are the odds a cold hit is an innocent stranger?",
+    "parent": "VidhiAtlas",
+    "section": "CW",
+    "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Partial 6-loci · 10M DB",
+      "log10Rmp": 6,
+      "dbMillions": 10,
+      "priorInDbPct": 50
+    },
+    {
+      "name": "Partial 7-loci · 10M DB",
+      "log10Rmp": 7,
+      "dbMillions": 10,
+      "priorInDbPct": 50
+    },
+    {
+      "name": "Partial 7-loci · 20M DB",
+      "log10Rmp": 7,
+      "dbMillions": 20,
+      "priorInDbPct": 20
+    },
+    {
+      "name": "Partial 8-loci · 15M DB",
+      "log10Rmp": 8,
+      "dbMillions": 15,
+      "priorInDbPct": 30
+    },
+    {
+      "name": "9-loci · 10M DB",
+      "log10Rmp": 9,
+      "dbMillions": 10,
+      "priorInDbPct": 50
+    },
+    {
+      "name": "Full 12-loci · 20M DB",
+      "log10Rmp": 12,
+      "dbMillions": 20,
+      "priorInDbPct": 20
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1202,
+    "slug": "whistleblower-bounty-retaliation-ev-threshold",
+    "title": "Whistleblower Bounty Math: Why Small Rewards Never Offset Career Retaliation",
+    "question": "How massive must corporate fraud be before an insider's expected whistleblower bounty exceeds the career cost of blowing the whistle?",
+    "parent": "VidhiAtlas",
+    "section": "CW",
+    "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Mid-tier fraud ($5M)",
+      "fraudM": 5,
+      "bountyPct": 15,
+      "winPct": 25,
+      "retalLossM": 0.8
+    },
+    {
+      "name": "SEC threshold ($25M)",
+      "fraudM": 25,
+      "bountyPct": 15,
+      "winPct": 25,
+      "retalLossM": 0.8
+    },
+    {
+      "name": "Mega-fraud ($100M)",
+      "fraudM": 100,
+      "bountyPct": 20,
+      "winPct": 30,
+      "retalLossM": 1.0
+    },
+    {
+      "name": "Weak bounty (5% · $30M)",
+      "fraudM": 30,
+      "bountyPct": 5,
+      "winPct": 25,
+      "retalLossM": 0.8
+    },
+    {
+      "name": "Strong shield (low loss)",
+      "fraudM": 15,
+      "bountyPct": 20,
+      "winPct": 30,
+      "retalLossM": 0.2
+    },
+    {
+      "name": "Senior exec ($2M risk)",
+      "fraudM": 40,
+      "bountyPct": 15,
+      "winPct": 20,
+      "retalLossM": 2.0
+    }
+  ]
+}

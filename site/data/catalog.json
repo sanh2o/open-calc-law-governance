@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-law-governance",
   "theme": "Law, tax & governance",
-  "title": "Law, Tax & Governance Studies (70)",
-  "count": 70,
+  "title": "Law, Tax & Governance Studies (80)",
+  "count": 80,
   "studies": [
     {
       "num": 165,
@@ -1838,6 +1838,276 @@
         "AU"
       ],
       "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1201,
+      "slug": "plea-bargain-shadow-of-trial-innocent-cliff",
+      "chunk": 111,
+      "section": "CW",
+      "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+      "title": "The Plea-Bargain Shadow-of-Trial Trap: When Innocent Defendants Plead Guilty",
+      "question": "How large must a prosecutor's trial penalty be before a factually innocent defendant rationally accepts a guilty plea?",
+      "hook": "Under the Landes–Easterbrook shadow-of-trial model with prison disutility S^α (α = 1.5), a",
+      "key_stat": "Under the Landes–Easterbrook shadow-of-trial model with prison disutility S^α (α = 1.5), a 10-year post-trial sentence and a 25% wrongful-conviction risk push an innocent person's rational plea ceiling to 3.97 years — so a 2.0-year plea offer looks strictly safer than going to trial!",
+      "blurb": "Exact Landes–Easterbrook shadow-of-trial calculator computing expected trial exposure, risk-adjusted plea ceiling, and innocent guilty-plea thresholds.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1202,
+      "slug": "whistleblower-bounty-retaliation-ev-threshold",
+      "chunk": 111,
+      "section": "CW",
+      "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+      "title": "Whistleblower Bounty Math: Why Small Rewards Never Offset Career Retaliation",
+      "question": "How massive must corporate fraud be before an insider's expected whistleblower bounty exceeds the career cost of blowing the whistle?",
+      "hook": "If blacklisting costs $0.8M in lifetime earnings at 70% retaliation odds, attorneys take a",
+      "key_stat": "If blacklisting costs $0.8M in lifetime earnings at 70% retaliation odds, attorneys take a 33% fee, recovery odds are 25%, and the agency pays a 15% bounty, the fraud must exceed $22.3M just for an insider to break even!",
+      "blurb": "Expected-value qui tam and SEC whistleblower calculator balancing statutory bounty share, win probability, legal fees, and career retaliation risk.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1203,
+      "slug": "class-action-coupon-fee-to-payout-ratio",
+      "chunk": 111,
+      "section": "CW",
+      "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+      "title": "Class-Action Settlement Math: Why Lawyers Collect 10× More Cash Than Victims",
+      "question": "In a claims-made consumer class action with a 5% filing rate, how much cash actually reaches victims versus class counsel?",
+      "hook": "When attorney fees (30%) are pegged to a $50M headline settlement while unclaimed funds",
+      "key_stat": "When attorney fees (30%) are pegged to a $50M headline settlement while unclaimed funds revert to the defendant, a typical 5% consumer claim rate leaves victims with just $1.50M total — meaning lawyers pocket $15.0M, exactly 10.0× the cash paid to the entire injured class!",
+      "blurb": "Class-action distribution calculator contrasting common-fund pro-rata payouts against claims-made reverter settlements across claim rates.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CA",
+        "AU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1204,
+      "slug": "sovereign-debt-cac-holdout-blocking-stake",
+      "chunk": 111,
+      "section": "CW",
+      "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+      "title": "Sovereign Debt CAC Holdouts: How 1.25% of Bondholders Veto a Restructuring",
+      "question": "Why did Greece's 2012 and Argentina's debt restructurings get ambushed by vulture funds holding tiny fractions of total sovereign debt?",
+      "hook": "Under legacy series-by-series Collective Action Clauses (75% vote per bond), blocking just",
+      "key_stat": "Under legacy series-by-series Collective Action Clauses (75% vote per bond), blocking just 1 of 20 equal bond series takes only 1.25% of national debt — giving a distressed fund bought at 35¢ a 2.86× full-par windfall unless ICMA single-limb aggregation raises the veto bar 20× back to 25%!",
+      "blurb": "Sovereign bond restructuring calculator comparing series-by-series vs. single-limb ICMA Collective Action Clause blocking minorities and holdout ROI.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "AR",
+        "EU",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1205,
+      "slug": "forensic-dna-database-trawl-false-match",
+      "chunk": 111,
+      "section": "CW",
+      "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+      "title": "Forensic DNA Database Trawls: Why a 1-in-1-Million Match Can Be 91% Likely Innocent",
+      "question": "If police trawl a 10-million-person DNA database with a degraded 1-in-1-million profile, what are the odds a cold hit is an innocent stranger?",
+      "hook": "Searching a 10M-profile database with a partial 1-in-10⁶ STR profile generates 10 expected",
+      "key_stat": "Searching a 10M-profile database with a partial 1-in-10⁶ STR profile generates 10 expected innocent coincidental matches! Even with a 50% prior that the culprit is in the database, a cold-hit suspect has a 90.9% posterior probability of innocence — flipping the prosecutor's fallacy on its head!",
+      "blurb": "Balding–Donnelly Bayesian cold-hit DNA calculator comparing database trawl size, STR random match probability, and posterior innocence risk.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "EU"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1206,
+      "slug": "regulatory-capture-olson-concentration-ratio",
+      "chunk": 111,
+      "section": "CW",
+      "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+      "title": "Mancur Olson's Lobbying Math: Why 100 Producers Beat 10 Million Consumers",
+      "question": "How does a tiny trade cartel routinely win tariffs and licensing rules that inflict net losses on millions of voters?",
+      "hook": "When a $100M tariff transfer (plus $20M deadweight loss) shifts money from 10M households",
+      "key_stat": "When a $100M tariff transfer (plus $20M deadweight loss) shifts money from 10M households to 100 domestic firms, each firm has $1,000,000 at stake while each household loses just $12 — an 83,333× per-capita incentive asymmetry that guarantees one-sided lobbying!",
+      "blurb": "Mancur Olson collective-action calculator quantifying concentrated-benefit vs. diffuse-cost per-capita stakes and rational lobbying mobilization.",
+      "parent": "ExecutableStandards",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1207,
+      "slug": "joint-and-several-liability-deep-pocket-shift",
+      "chunk": 111,
+      "section": "CW",
+      "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+      "title": "Joint & Several Liability: How a 5%-at-Fault 'Deep Pocket' Pays 99% of Damages",
+      "question": "When a primary wrongdoer goes bankrupt, how drastically does joint-and-several liability multiply the payout of a minimally at-fault co-defendant?",
+      "hook": "On a $10M tort verdict where a 95%-at-fault contractor holds only $0.1M in assets, pure",
+      "key_stat": "On a $10M tort verdict where a 95%-at-fault contractor holds only $0.1M in assets, pure several liability charges a 5%-at-fault city $0.50M — while pure joint-and-several liability shifts the entire $9.90M unpaid tab onto the city, an exact 19.8× fault-to-payment multiplier!",
+      "blurb": "Tort allocation calculator contrasting pure joint-and-several, pure several, and 50%-threshold modified liability when primary wrongdoers are judgment-proof.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "CA"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1208,
+      "slug": "tax-haven-profit-shifting-transfer-price-wedge",
+      "chunk": 111,
+      "section": "CW",
+      "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+      "title": "Corporate Profit Shifting: Why a 15% Global Minimum Tax Cuts Arbitrage by 84%",
+      "question": "If multinational transfer-pricing costs rise quadratically with shifted profit, how much offshore erosion survives a 15% OECD Pillar Two floor?",
+      "hook": "Under the Hines–Rice quadratic concealment-cost model (γ = 0.50), lifting a haven's rate",
+      "key_stat": "Under the Hines–Rice quadratic concealment-cost model (γ = 0.50), lifting a haven's rate from 0% to 15% against a 25% home rate shrinks the rate wedge by 60% — cutting optimal shifted profit from 50% to 20% and slashing the firm's net tax-arbitrage surplus by exactly 84%!",
+      "blurb": "Hines–Rice corporate profit-shifting calculator modeling home-vs-haven tax differentials, convex compliance friction, and OECD Pillar Two revenue recovery.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1209,
+      "slug": "supermajority-constitutional-gridlock-veto-math",
+      "chunk": 111,
+      "section": "CW",
+      "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+      "title": "Constitutional Amendment Gridlock: Why 3 Veto Gates Block 70%-Popular Reforms",
+      "question": "If 70% of citizens support a constitutional amendment, why does it still fail 73% of the time across three 2/3-supermajority veto gates?",
+      "hook": "When a reform must clear K = 3 independent 67% supermajority chambers (each varying with σ",
+      "key_stat": "When a reform must clear K = 3 independent 67% supermajority chambers (each varying with σ = 8% ideological dispersion), a 70%-popular amendment has a 64.6% chance in one chamber — but only 0.646³ = 27.0% overall odds! Hitting a 50/50 coin flip requires 73.6% national popularity!",
+      "blurb": "Tsebelis multi-chamber supermajority calculator showing how stacked ratification gates exponentially compress passage probabilities.",
+      "parent": "ExecutableStandards",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "AU"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1210,
+      "slug": "environmental-permit-serial-veto-queue-delay",
+      "chunk": 111,
+      "section": "CW",
+      "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+      "title": "Serial Permitting Bottlenecks: Why 6 Approvals at 80% Odds Kill 74% of Projects",
+      "question": "How much calendar time and project survival does a 'single-window' parallel permitting portal save compared to sequential agency sign-offs?",
+      "hook": "Chaining 6 sequential agencies that each approve 80% of filings after an 8-month review",
+      "key_stat": "Chaining 6 sequential agencies that each approve 80% of filings after an 8-month review kills 73.8% of projects (0.8⁶ = 26.2% survival) and burns 48 months! Running the exact same 6 reviews in parallel slashes expected wait via the harmonic sum H₆ = 2.45 to 19.6 months — a 59.2% calendar cut!",
+      "blurb": "Serial vs. parallel multi-agency permitting calculator computing exponential approval decay, harmonic parallel completion times, and capital carrying drag.",
+      "parent": "MahaRealtyCrawl",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "teal",
       "status": "published",
       "built_at": "2026-12-29",
       "tab_labels": [

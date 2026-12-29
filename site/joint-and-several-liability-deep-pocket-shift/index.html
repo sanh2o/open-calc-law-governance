@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Joint &amp; Several Liability: How a 5%-at-Fault &#x27;Deep Pocket&#x27; Pays 99% of Damages</title>
+<meta name="description" content="When a primary wrongdoer goes bankrupt, how drastically does joint-and-several liability multiply the payout of a minimally at-fault co-defendant?">
+<meta property="og:title" content="Joint &amp; Several Liability: How a 5%-at-Fault &#x27;Deep Pocket&#x27; Pays 99% of Damages">
+<meta property="og:description" content="When a primary wrongdoer goes bankrupt, how drastically does joint-and-several liability multiply the payout of a minimally at-fault co-defendant?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1207 · Law, Compliance, Forensics &amp; Institutional Math IV · VidhiAtlas · GLOBAL · US · GB · CA</div>
+  <h1>When a primary wrongdoer goes bankrupt, how drastically does joint-and-several liability multiply the payout of a minimally at-fault co-defendant?</h1>
+  <p class="thesis" id="thesis">On a $10M tort verdict where a 95%-at-fault contractor holds only $0.1M in assets, pure several liability charges a 5%-at-fault city $0.50M — while pure joint-and-several liability shifts the entire $9.90M unpaid tab onto the city, an exact 19.8× fault-to-payment multiplier!</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Deep-pocket overpay multiple (Joint ÷ Several payout) across 6 tort cases</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">The smaller the solvent co-defendant&#x27;s true fault share, the steeper the leverage spike when the main culprit is judgment-proof.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Payout split under several, modified-50%, and pure joint-and-several rules</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>This is the core policy dilemma of tort reform: pure joint-and-several makes innocent victims 100% whole by turning peripheral deep pockets into involuntary insurers, whereas pure several leaves victims uncompensated when wrongdoers are broke.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style="margin:0;padding-left:18px"><li><strong>1 / f_2 blowup:</strong> when the primary defendant is broke, a 5%-at-fault deep pocket absorbs up to <strong>20×</strong> its fault share.</li><li>Over 35 US states now use <strong>modified 50% thresholds</strong> or limit joint liability to economic damages only.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "Deep Pocket", "brandSub": "Tort Shift", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenarios.map((sc) => ({ ...sc, ...compute(sc) }));
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const kpiCfg = [{"idx": 0, "key": "jointPayM", "label": "5%-fault city pays", "fmt": "n2", "suffix": "M", "cls": "bad"}, {"idx": 0, "key": "overpayMultiple", "label": "City overpay ratio", "fmt": "n1", "suffix": "\u00d7", "cls": "bad"}, {"idx": 0, "key": "severalVictimRecovery", "label": "Victim under several", "fmt": "pct0", "suffix": "", "cls": "warn"}, {"idx": 5, "key": "overpayMultiple", "label": "Solvent primary ratio", "fmt": "n1", "suffix": "\u00d7", "cls": "good"}];
+document.getElementById('kpis').innerHTML = kpiCfg.map((k) => {
+  const r = rows[k.idx];
+  const val = fmtVal(r[k.key], k.fmt) + (k.suffix || '');
+  return `<div class="kpi ${k.cls || ''}"><b>${val}</b><span>${k.label}</span></div>`;
+}).join('');
+const chartKey = "overpayMultiple";
+const chartFmt = "n1";
+const chartSuffix = "\u00d7";
+const vals = rows.map((r) => Number(r[chartKey]) || 0);
+const loV = Math.min(0, ...vals);
+const hiV = Math.max(1e-6, ...vals) * 1.15;
+const W = 680, H = 230, sy = scale(loV, hiV, 184, 26), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 42, y1: y0, x2: W - 18, y2: y0, stroke: COL.line2 }, g);
+const stepX = (W - 76) / rows.length;
+const barW = Math.min(54, stepX * 0.56);
+rows.forEach((r, i) => {
+  const v = Number(r[chartKey]) || 0;
+  const x = 48 + i * stepX + (stepX - barW) / 2;
+  const top = v >= 0 ? sy(v) : y0;
+  const h = Math.max(3, Math.abs(sy(v) - y0));
+  const fill = v < 0 ? COL.terra : (i === rows.length - 1 ? COL.ochre : COL.teal);
+  svg('rect', { x, y: top, width: barW, height: h, rx: 3, fill }, g);
+  const shortLbl = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+  text(g, x + barW / 2, 206, shortLbl, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + barW / 2, v >= 0 ? top - 5 : top + h + 12, fmtVal(v, chartFmt) + chartSuffix, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+const cols = [["Case", "name", "str", false, ""], ["Fault", "deepFaultPct", "n0", true, "%"], ["Several ($M)", "severalPayM", "n2", true, "M"], ["Joint ($M)", "jointPayM", "n2", true, "M"], ["Overpay", "overpayMultiple", "n1", true, "\u00d7"], ["Several Recov.", "severalVictimRecovery", "pct0", true, ""]];
+document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([h, , , isN]) => `<th${isN ? ' class="n"' : ''}>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + cols.map(([, key, kind, isN, suf]) => `<td${isN ? ' class="n"' : ''}>${fmtVal(r[key], kind)}${suf || ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+</body></html>

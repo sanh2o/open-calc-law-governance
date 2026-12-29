@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1210,
+    "slug": "environmental-permit-serial-veto-queue-delay",
+    "title": "Serial Permitting Bottlenecks: Why 6 Approvals at 80% Odds Kill 74% of Projects",
+    "question": "How much calendar time and project survival does a 'single-window' parallel permitting portal save compared to sequential agency sign-offs?",
+    "parent": "MahaRealtyCrawl",
+    "section": "CW",
+    "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "2 agencies · 6 mo (90%)",
+      "agencies": 2,
+      "monthsEach": 6,
+      "passPct": 90
+    },
+    {
+      "name": "4 agencies · 6 mo (85%)",
+      "agencies": 4,
+      "monthsEach": 6,
+      "passPct": 85
+    },
+    {
+      "name": "6 agencies · 8 mo (80%)",
+      "agencies": 6,
+      "monthsEach": 8,
+      "passPct": 80
+    },
+    {
+      "name": "8 agencies · 9 mo (80%)",
+      "agencies": 8,
+      "monthsEach": 9,
+      "passPct": 80
+    },
+    {
+      "name": "10-veto megaproject",
+      "agencies": 10,
+      "monthsEach": 8,
+      "passPct": 85
+    },
+    {
+      "name": "Strict 6-gate (70%)",
+      "agencies": 6,
+      "monthsEach": 10,
+      "passPct": 70
+    }
+  ]
+}

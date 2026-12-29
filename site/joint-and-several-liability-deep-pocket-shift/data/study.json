@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1207,
+    "slug": "joint-and-several-liability-deep-pocket-shift",
+    "title": "Joint & Several Liability: How a 5%-at-Fault 'Deep Pocket' Pays 99% of Damages",
+    "question": "When a primary wrongdoer goes bankrupt, how drastically does joint-and-several liability multiply the payout of a minimally at-fault co-defendant?",
+    "parent": "VidhiAtlas",
+    "section": "CW",
+    "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "CA"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "5% city · bankrupt 95%",
+      "damagesM": 10,
+      "deepFaultPct": 5,
+      "primaryAssetsM": 0.1
+    },
+    {
+      "name": "10% auditor · $1M estate",
+      "damagesM": 20,
+      "deepFaultPct": 10,
+      "primaryAssetsM": 1.0
+    },
+    {
+      "name": "20% landlord · $2M ins.",
+      "damagesM": 10,
+      "deepFaultPct": 20,
+      "primaryAssetsM": 2.0
+    },
+    {
+      "name": "40% co-builder · $1M",
+      "damagesM": 10,
+      "deepFaultPct": 40,
+      "primaryAssetsM": 1.0
+    },
+    {
+      "name": "55% major · bankrupt 45%",
+      "damagesM": 10,
+      "deepFaultPct": 55,
+      "primaryAssetsM": 0.2
+    },
+    {
+      "name": "Solvent primary ($10M)",
+      "damagesM": 10,
+      "deepFaultPct": 10,
+      "primaryAssetsM": 10.0
+    }
+  ]
+}

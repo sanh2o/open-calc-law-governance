@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Mancur Olson&#x27;s Lobbying Math: Why 100 Producers Beat 10 Million Consumers</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1206</div>
+  <h1>How Mancur Olson&#x27;s Lobbying Math: Why 100 Producers Beat 10 Million Consumers is computed</h1>
+  <p class="thesis">Quantifies Mancur Olson&#x27;s (1965) concentrated-benefit vs. diffuse-cost collective action ratio using exact per-capita stakes and a $50 mobilization threshold.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Stake_p = T / N_p  |  Loss_c = T·(1 + d) / N_c  |  Olson Ratio = Stake_p / Loss_c = (N_c / N_p) / (1 + d)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Olson, M. (1965) &amp; Stigler, G. (1971):</strong> The Logic of Collective Action; The Theory of Economic Regulation.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Treats all producers as identical; in practice a single dominant firm often funds an entire trade association.</li><li>Ignores media salience or electoral outrage that can temporarily lower consumer mobilization costs.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Olson Ratio", "brandSub": "Lobby Skew", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

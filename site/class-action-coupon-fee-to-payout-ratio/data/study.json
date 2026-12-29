@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1203,
+    "slug": "class-action-coupon-fee-to-payout-ratio",
+    "title": "Class-Action Settlement Math: Why Lawyers Collect 10× More Cash Than Victims",
+    "question": "In a claims-made consumer class action with a 5% filing rate, how much cash actually reaches victims versus class counsel?",
+    "parent": "VidhiAtlas",
+    "section": "CW",
+    "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CA",
+      "AU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "3% mail-in coupon",
+      "fundM": 50,
+      "classM": 5.0,
+      "feePct": 30,
+      "claimPct": 3
+    },
+    {
+      "name": "5% consumer claim",
+      "fundM": 50,
+      "classM": 5.0,
+      "feePct": 30,
+      "claimPct": 5
+    },
+    {
+      "name": "10% web portal",
+      "fundM": 50,
+      "classM": 5.0,
+      "feePct": 30,
+      "claimPct": 10
+    },
+    {
+      "name": "25% email notice",
+      "fundM": 50,
+      "classM": 5.0,
+      "feePct": 25,
+      "claimPct": 25
+    },
+    {
+      "name": "80% auto-deposit",
+      "fundM": 50,
+      "classM": 5.0,
+      "feePct": 25,
+      "claimPct": 80
+    },
+    {
+      "name": "Securities 45% claim",
+      "fundM": 100,
+      "classM": 0.5,
+      "feePct": 22,
+      "claimPct": 45
+    }
+  ]
+}

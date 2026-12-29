@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1209,
+    "slug": "supermajority-constitutional-gridlock-veto-math",
+    "title": "Constitutional Amendment Gridlock: Why 3 Veto Gates Block 70%-Popular Reforms",
+    "question": "If 70% of citizens support a constitutional amendment, why does it still fail 73% of the time across three 2/3-supermajority veto gates?",
+    "parent": "ExecutableStandards",
+    "section": "CW",
+    "section_name": "Law, Compliance, Forensics & Institutional Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "AU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Unicameral 50% simple",
+      "supportPct": 55,
+      "threshPct": 50,
+      "gates": 1,
+      "spreadPct": 8
+    },
+    {
+      "name": "Single 2/3 chamber",
+      "supportPct": 70,
+      "threshPct": 67,
+      "gates": 1,
+      "spreadPct": 8
+    },
+    {
+      "name": "Bicameral 2/3 (2 gates)",
+      "supportPct": 70,
+      "threshPct": 67,
+      "gates": 2,
+      "spreadPct": 8
+    },
+    {
+      "name": "Federal 3-gate 2/3",
+      "supportPct": 70,
+      "threshPct": 67,
+      "gates": 3,
+      "spreadPct": 8
+    },
+    {
+      "name": "US Art. V (75% · 3 gates)",
+      "supportPct": 75,
+      "threshPct": 75,
+      "gates": 3,
+      "spreadPct": 8
+    },
+    {
+      "name": "80% consensus · 3 gates",
+      "supportPct": 80,
+      "threshPct": 67,
+      "gates": 3,
+      "spreadPct": 8
+    }
+  ]
+}
