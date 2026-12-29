@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1102,
+    "slug": "vcg-pivotal-externality-public-good-tax",
+    "title": "Clarke–Groves Pivotal Tax: Making Public-Good Honesty Dominant",
+    "question": "How does the Vickrey–Clarke–Groves mechanism force citizens to report their true value for a public park without free-riding?",
+    "parent": "VidhiAtlas",
+    "section": "CM",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Pivotal supporter",
+      "myNet": 80,
+      "othersNet": -50
+    },
+    {
+      "name": "Non-pivotal fan",
+      "myNet": 80,
+      "othersNet": 40
+    },
+    {
+      "name": "Pivotal blocker",
+      "myNet": -90,
+      "othersNet": 60
+    },
+    {
+      "name": "Non-pivotal critic",
+      "myNet": -40,
+      "othersNet": -70
+    },
+    {
+      "name": "Knife-edge pass",
+      "myNet": 51,
+      "othersNet": -50
+    },
+    {
+      "name": "Strong consensus",
+      "myNet": 120,
+      "othersNet": 180
+    }
+  ]
+}

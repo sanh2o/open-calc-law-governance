@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1105,
+    "slug": "effective-rate-of-protection-value-added",
+    "title": "Effective Rate of Protection: Why a 10% Tariff Can Be a 40% Subsidy",
+    "question": "If imported parts make up 75% of a finished product, why does a 'modest' 10% finished-good tariff hand domestic assemblers a 40% value-added shield?",
+    "parent": "KarKaaran",
+    "section": "CM",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Flat 10% (no distortion)",
+      "tf": 10,
+      "ti": 10,
+      "inputShare": 75
+    },
+    {
+      "name": "10% final / 0% parts",
+      "tf": 10,
+      "ti": 0,
+      "inputShare": 75
+    },
+    {
+      "name": "20% auto / 5% parts",
+      "tf": 20,
+      "ti": 5,
+      "inputShare": 70
+    },
+    {
+      "name": "Inverted (10% / 15% parts)",
+      "tf": 10,
+      "ti": 15,
+      "inputShare": 75
+    },
+    {
+      "name": "High-import CKD (15% / 0%)",
+      "tf": 15,
+      "ti": 0,
+      "inputShare": 80
+    },
+    {
+      "name": "Low-import raw (12% / 4%)",
+      "tf": 12,
+      "ti": 4,
+      "inputShare": 30
+    }
+  ]
+}

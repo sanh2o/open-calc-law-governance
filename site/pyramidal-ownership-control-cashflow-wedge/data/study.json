@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1104,
+    "slug": "pyramidal-ownership-control-cashflow-wedge",
+    "title": "Corporate Pyramid Leverage: 100% Control With 6% Cash-Flow Rights",
+    "question": "How can a controlling family lock 100% voting control over a bottom-tier operating company while owning only 6.25% of its economic equity?",
+    "parent": "FinanceAtlas",
+    "section": "CM",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "KR",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Direct 51% (1 tier)",
+      "stakePct": 51,
+      "tiers": 1
+    },
+    {
+      "name": "2-tier holding (51%)",
+      "stakePct": 51,
+      "tiers": 2
+    },
+    {
+      "name": "3-tier pyramid (51%)",
+      "stakePct": 51,
+      "tiers": 3
+    },
+    {
+      "name": "4-tier pyramid (51%)",
+      "stakePct": 51,
+      "tiers": 4
+    },
+    {
+      "name": "5-tier chaebol (51%)",
+      "stakePct": 51,
+      "tiers": 5
+    },
+    {
+      "name": "3-tier supermaj (67%)",
+      "stakePct": 67,
+      "tiers": 3
+    }
+  ]
+}

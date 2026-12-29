@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1109,
+    "slug": "approval-voting-vs-plurality-center-squeeze",
+    "title": "The Center-Squeeze Effect: Why Plurality Crushes Consensus Moderates",
+    "question": "If 100% of voters rank a moderate candidate first or second, how can that consensus candidate still finish LAST under standard plurality voting?",
+    "parent": "VidhiAtlas",
+    "section": "CM",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Classic squeeze (38/25/37)",
+      "leftPct": 38,
+      "midPct": 25,
+      "crossApprove": 70
+    },
+    {
+      "name": "Polarized (42/16/42)",
+      "leftPct": 42,
+      "midPct": 16,
+      "crossApprove": 50
+    },
+    {
+      "name": "Wide center (30/40/30)",
+      "leftPct": 30,
+      "midPct": 40,
+      "crossApprove": 60
+    },
+    {
+      "name": "Asymmetric (45/25/30)",
+      "leftPct": 45,
+      "midPct": 25,
+      "crossApprove": 80
+    },
+    {
+      "name": "Zero cross-approval",
+      "leftPct": 38,
+      "midPct": 25,
+      "crossApprove": 0
+    },
+    {
+      "name": "High consensus",
+      "leftPct": 36,
+      "midPct": 28,
+      "crossApprove": 90
+    }
+  ]
+}

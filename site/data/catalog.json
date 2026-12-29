@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-law-governance",
   "theme": "Law, tax & governance",
-  "title": "Law, Tax & Governance Studies (60)",
-  "count": 60,
+  "title": "Law, Tax & Governance Studies (70)",
+  "count": 70,
   "studies": [
     {
       "num": 165,
@@ -1570,6 +1570,276 @@
       "tone": "teal",
       "status": "published",
       "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1101,
+      "slug": "borda-count-clone-spoiler-manipulation",
+      "chunk": 101,
+      "section": "CM",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+      "title": "Borda Count Clone Manipulation: How Losing Decoys Steal Elections",
+      "question": "How can a candidate who loses a 2-way majority vote win a Borda count simply by running identical losing clones?",
+      "hook": "When Candidate A holds 60% vs. B's 40%, B loses 1-on-1 by 20 points. Add just 1 losing",
+      "key_stat": "When Candidate A holds 60% vs. B's 40%, B loses 1-on-1 by 20 points. Add just 1 losing clone of B (ranked right behind B by B's voters and right behind A by A's voters), and B's Borda score leaps +0.20 pts ahead of A — while 2 clones overturn even a 70/30 landslide with zero new voters!",
+      "blurb": "Exact Borda count score calculator showing how inserting k losing clone candidates flips a majority winner without changing a single voter's mind.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1102,
+      "slug": "vcg-pivotal-externality-public-good-tax",
+      "chunk": 101,
+      "section": "CM",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+      "title": "Clarke–Groves Pivotal Tax: Making Public-Good Honesty Dominant",
+      "question": "How does the Vickrey–Clarke–Groves mechanism force citizens to report their true value for a public park without free-riding?",
+      "hook": "Under Clarke's pivotal tax, you pay ZERO extra tax unless your single ballot flips the",
+      "key_stat": "Under Clarke's pivotal tax, you pay ZERO extra tax unless your single ballot flips the collective decision — in which case you pay the exact net loss you imposed on everyone else, making truth-telling a mathematically dominant strategy!",
+      "blurb": "Interactive VCG Clarke pivotal tax calculator showing net surplus, pivotality, and exact externality payments for a shared public project.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1103,
+      "slug": "coase-bargaining-transaction-cost-deadlock",
+      "chunk": 101,
+      "section": "CM",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+      "title": "Coase Theorem vs. Transaction Costs: When Private Bargains Collapse",
+      "question": "If factory smoke causes $100k in harm and a scrubber costs $40k, how fast do legal and negotiation fees kill the private deal?",
+      "hook": "With zero friction, Coasean bargaining creates $60k of pure surplus regardless of who owns",
+      "key_stat": "With zero friction, Coasean bargaining creates $60k of pure surplus regardless of who owns the air rights. Add 12 affected neighbors each facing $6k in coordination & legal costs ($72k total), and private bargaining collapses into deadlock!",
+      "blurb": "Coasean bargaining surplus calculator comparing externality harm, abatement cost, and per-party legal/coordination friction.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1104,
+      "slug": "pyramidal-ownership-control-cashflow-wedge",
+      "chunk": 101,
+      "section": "CM",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+      "title": "Corporate Pyramid Leverage: 100% Control With 6% Cash-Flow Rights",
+      "question": "How can a controlling family lock 100% voting control over a bottom-tier operating company while owning only 6.25% of its economic equity?",
+      "hook": "Stacking 4 corporate tiers each held at 50.1% multiplies cash-flow ownership exponentially",
+      "key_stat": "Stacking 4 corporate tiers each held at 50.1% multiplies cash-flow ownership exponentially: 0.501⁴ = 6.3% economic stake — giving a 15.9× control-to-cash-flow wedge where $1 of tunneling costs the controller only 6.3¢!",
+      "blurb": "Corporate governance pyramid calculator computing effective cash-flow rights, control-to-cash-flow wedge, and minority tunneling incentives across holding tiers.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "KR",
+        "EU"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1105,
+      "slug": "effective-rate-of-protection-value-added",
+      "chunk": 101,
+      "section": "CM",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+      "title": "Effective Rate of Protection: Why a 10% Tariff Can Be a 40% Subsidy",
+      "question": "If imported parts make up 75% of a finished product, why does a 'modest' 10% finished-good tariff hand domestic assemblers a 40% value-added shield?",
+      "hook": "Corden's Effective Rate of Protection ERP = (t_f − a·t_i) / (1 − a) amplifies tariff",
+      "key_stat": "Corden's Effective Rate of Protection ERP = (t_f − a·t_i) / (1 − a) amplifies tariff escalation: with 75% imported parts at 0% duty and a 10% tariff on finished goods, domestic assembly value-added enjoys exact +40% protection — while an inverted duty (15% parts, 10% final) inflicts −5% negative protection!",
+      "blurb": "Exact Corden Effective Rate of Protection calculator exposing tariff escalation and inverted-duty structure traps across manufacturing chains.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1106,
+      "slug": "learned-hand-negligence-precaution-cliff",
+      "chunk": 101,
+      "section": "CM",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+      "title": "The Learned Hand Rule: Where Precaution Flips Into Legal Negligence",
+      "question": "When is skipping a $5,000 safety upgrade legally negligent — and how does Judge Learned Hand's 1947 inequality B < P·L draw the exact line?",
+      "hook": "In United States v. Carroll Towing (1947), Judge Hand formalized negligence as B < P·L: if",
+      "key_stat": "In United States v. Carroll Towing (1947), Judge Hand formalized negligence as B < P·L: if a $5k guardrail cuts a 2% chance of a $500k accident (expected harm $10k), skipping it fails the Hand test by 2× — making the defendant liable!",
+      "blurb": "Interactive tort law Hand-formula calculator comparing precaution burden (B) against expected loss (P × L) and optimal social care.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1107,
+      "slug": "gale-shapley-deferred-acceptance-gap",
+      "chunk": 101,
+      "section": "CM",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+      "title": "Gale–Shapley Matching: The Proposing Side's Asymptotic Advantage",
+      "question": "In a 1,000-slot random matching market (like medical residencies), why do proposers average their ~7th choice while receivers average their ~134th?",
+      "hook": "Pittel's theorem on Gale–Shapley deferred acceptance proves that with n random preference",
+      "key_stat": "Pittel's theorem on Gale–Shapley deferred acceptance proves that with n random preference lists, proposers average rank H_n ≈ ln(n) + 0.58 (just 7.5 for n=1,000!), while receivers average n / ln(n) (~145!) — a 19× rank asymmetry purely from who proposes!",
+      "blurb": "Exact asymptotic rank calculator for Gale–Shapley deferred acceptance showing the dramatic proposer-optimal vs. receiver-pessimal gap.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1108,
+      "slug": "keynesian-open-economy-fiscal-multiplier",
+      "chunk": 101,
+      "section": "CM",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+      "title": "Open-Economy Fiscal Multiplier: Where Stimulus Leaks Out",
+      "question": "If households spend 80% of every extra dollar (MPC = 0.8), why does a small open economy get a 1.4× fiscal multiplier instead of 5.0×?",
+      "hook": "Closed-economy textbook math says k = 1/(1−0.8) = 5.0×. Add a 25% marginal tax rate and 30%",
+      "key_stat": "Closed-economy textbook math says k = 1/(1−0.8) = 5.0×. Add a 25% marginal tax rate and 30% import propensity, and every round leaks 70% into savings, taxes, and foreign factories — collapsing the multiplier to exact 1.43×!",
+      "blurb": "Open-economy Keynesian multiplier calculator decomposing spending leakages across saving, marginal taxation, and import propensity.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1109,
+      "slug": "approval-voting-vs-plurality-center-squeeze",
+      "chunk": 101,
+      "section": "CM",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+      "title": "The Center-Squeeze Effect: Why Plurality Crushes Consensus Moderates",
+      "question": "If 100% of voters rank a moderate candidate first or second, how can that consensus candidate still finish LAST under standard plurality voting?",
+      "hook": "When Left (38%) and Right (37%) flank a Moderate (25%), plurality eliminates the Moderate",
+      "key_stat": "When Left (38%) and Right (37%) flank a Moderate (25%), plurality eliminates the Moderate in 3rd place — even though Moderate beats BOTH rivals in head-to-head races and wins 62%–100% under Approval Voting!",
+      "blurb": "1D ideological spectrum calculator comparing Plurality first-choice votes against Approval Voting scores when flank candidates squeeze the center.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1110,
+      "slug": "staggered-senate-wave-inertia-turnover",
+      "chunk": 101,
+      "section": "CM",
+      "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+      "title": "Staggered-Term Legislatures: How 1/3 Renewal Dampens Electoral Waves",
+      "question": "If an upper house (like the US Senate or India's Rajya Sabha) renews only 1/3 of seats every 2 years, how many elections does a 65% landslide take to win a majority?",
+      "hook": "Starting from a 30% minority, winning a massive 65% landslide of contested seats only lifts",
+      "key_stat": "Starting from a 30% minority, winning a massive 65% landslide of contested seats only lifts a staggered 1/3-renewal chamber to 41.7% after Election 1, 49.4% after Election 2, and 54.6% after Election 3 — taking 6 full years to flip control!",
+      "blurb": "Discrete-time turnover calculator for staggered upper houses (1/3 or 1/2 renewal per cycle) showing seat lag under sustained electoral waves.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "AU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
       "tab_labels": [
         "Overview",
         "Calculator",

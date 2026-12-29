@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1107,
+    "slug": "gale-shapley-deferred-acceptance-gap",
+    "title": "Gale–Shapley Matching: The Proposing Side's Asymptotic Advantage",
+    "question": "In a 1,000-slot random matching market (like medical residencies), why do proposers average their ~7th choice while receivers average their ~134th?",
+    "parent": "VidhiAtlas",
+    "section": "CM",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tiny club (n=10)",
+      "n": 10
+    },
+    {
+      "name": "Department (n=50)",
+      "n": 50
+    },
+    {
+      "name": "City schools (n=200)",
+      "n": 200
+    },
+    {
+      "name": "State match (n=1000)",
+      "n": 1000
+    },
+    {
+      "name": "National (n=5000)",
+      "n": 5000
+    },
+    {
+      "name": "Mega match (n=20000)",
+      "n": 20000
+    }
+  ]
+}

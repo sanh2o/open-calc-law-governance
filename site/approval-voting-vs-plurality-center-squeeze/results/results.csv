@@ -1,0 +1,7 @@
+name,leftPct,midPct,crossApprove,rightPct,pluralityMidLead,approvalMid,approvalMidLead,squeezed
+"Classic squeeze (38/25/37)",38,25,70,37,-13,77.5,30.75,1
+"Polarized (42/16/42)",42,16,50,42,-26,58,12,1
+"Wide center (30/40/30)",30,40,60,30,10,76,34,0
+"Asymmetric (45/25/30)",45,25,80,30,-20,85,30,1
+"Zero cross-approval",38,25,0,37,-13,25,-13,0
+"High consensus",36,28,90,36,-8,92.8,44.199999999999996,1

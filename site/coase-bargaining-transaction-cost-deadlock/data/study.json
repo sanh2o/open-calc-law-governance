@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1103,
+    "slug": "coase-bargaining-transaction-cost-deadlock",
+    "title": "Coase Theorem vs. Transaction Costs: When Private Bargains Collapse",
+    "question": "If factory smoke causes $100k in harm and a scrubber costs $40k, how fast do legal and negotiation fees kill the private deal?",
+    "parent": "VidhiAtlas",
+    "section": "CM",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 neighbor (ranch)",
+      "harm": 100,
+      "abate": 40,
+      "parties": 1,
+      "feePerParty": 5
+    },
+    {
+      "name": "5 neighbors",
+      "harm": 100,
+      "abate": 40,
+      "parties": 5,
+      "feePerParty": 6
+    },
+    {
+      "name": "12 neighbors (deadlock)",
+      "harm": 100,
+      "abate": 40,
+      "parties": 12,
+      "feePerParty": 6
+    },
+    {
+      "name": "50 urban flats",
+      "harm": 200,
+      "abate": 80,
+      "parties": 50,
+      "feePerParty": 4
+    },
+    {
+      "name": "Cheap filter",
+      "harm": 120,
+      "abate": 20,
+      "parties": 8,
+      "feePerParty": 5
+    },
+    {
+      "name": "Expensive filter",
+      "harm": 50,
+      "abate": 70,
+      "parties": 2,
+      "feePerParty": 5
+    }
+  ]
+}

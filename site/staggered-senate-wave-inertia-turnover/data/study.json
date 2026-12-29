@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1110,
+    "slug": "staggered-senate-wave-inertia-turnover",
+    "title": "Staggered-Term Legislatures: How 1/3 Renewal Dampens Electoral Waves",
+    "question": "If an upper house (like the US Senate or India's Rajya Sabha) renews only 1/3 of seats every 2 years, how many elections does a 65% landslide take to win a majority?",
+    "parent": "VidhiAtlas",
+    "section": "CM",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "AU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1/3 Senate · 65% wave",
+      "startPct": 30,
+      "wavePct": 65,
+      "renewFrac": 33.3,
+      "cycles": 2
+    },
+    {
+      "name": "1/3 Senate · 1st cycle",
+      "startPct": 30,
+      "wavePct": 65,
+      "renewFrac": 33.3,
+      "cycles": 1
+    },
+    {
+      "name": "1/3 Senate · 3 cycles",
+      "startPct": 30,
+      "wavePct": 65,
+      "renewFrac": 33.3,
+      "cycles": 3
+    },
+    {
+      "name": "1/2 Renewal · 1st cycle",
+      "startPct": 30,
+      "wavePct": 65,
+      "renewFrac": 50,
+      "cycles": 1
+    },
+    {
+      "name": "Full House · 1st cycle",
+      "startPct": 30,
+      "wavePct": 65,
+      "renewFrac": 100,
+      "cycles": 1
+    },
+    {
+      "name": "Mild 55% wave · 3 cyc",
+      "startPct": 35,
+      "wavePct": 55,
+      "renewFrac": 33.3,
+      "cycles": 3
+    }
+  ]
+}

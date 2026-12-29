@@ -1,0 +1,7 @@
+name,myNet,othersNet,totalWithMe,buildWith,pivotal,clarkeTax,myUtility
+"Pivotal supporter",80,-50,30,1,1,50,30
+"Non-pivotal fan",80,40,120,1,0,0,80
+"Pivotal blocker",-90,60,-30,0,1,60,-60
+"Non-pivotal critic",-40,-70,-110,0,0,0,0
+"Knife-edge pass",51,-50,1,1,1,50,1
+"Strong consensus",120,180,300,1,0,0,120

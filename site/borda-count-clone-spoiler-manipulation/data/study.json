@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1101,
+    "slug": "borda-count-clone-spoiler-manipulation",
+    "title": "Borda Count Clone Manipulation: How Losing Decoys Steal Elections",
+    "question": "How can a candidate who loses a 2-way majority vote win a Borda count simply by running identical losing clones?",
+    "parent": "VidhiAtlas",
+    "section": "CM",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "55/45 · 0 clones",
+      "aShare": 55,
+      "clones": 0
+    },
+    {
+      "name": "55/45 · 1 clone",
+      "aShare": 55,
+      "clones": 1
+    },
+    {
+      "name": "55/45 · 2 clones",
+      "aShare": 55,
+      "clones": 2
+    },
+    {
+      "name": "60/40 · 2 clones",
+      "aShare": 60,
+      "clones": 2
+    },
+    {
+      "name": "65/35 · 4 clones",
+      "aShare": 65,
+      "clones": 4
+    },
+    {
+      "name": "70/30 · 5 clones",
+      "aShare": 70,
+      "clones": 5
+    }
+  ]
+}

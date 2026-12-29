@@ -1,0 +1,7 @@
+name,harm,abate,parties,feePerParty,grossSurplus,txCost,netSurplus,dealOccurs,maxParties
+"1 neighbor (ranch)",100,40,1,5,60,5,55,1,12
+"5 neighbors",100,40,5,6,60,30,30,1,10
+"12 neighbors (deadlock)",100,40,12,6,60,72,-12,0,10
+"50 urban flats",200,80,50,4,120,200,-80,0,30
+"Cheap filter",120,20,8,5,100,40,60,1,20
+"Expensive filter",50,70,2,5,-20,10,-30,0,0

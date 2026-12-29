@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1108,
+    "slug": "keynesian-open-economy-fiscal-multiplier",
+    "title": "Open-Economy Fiscal Multiplier: Where Stimulus Leaks Out",
+    "question": "If households spend 80% of every extra dollar (MPC = 0.8), why does a small open economy get a 1.4× fiscal multiplier instead of 5.0×?",
+    "parent": "KarKaaran",
+    "section": "CM",
+    "section_name": "Law, Public Choice, Auctions & Regulatory Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Textbook closed (t=0,m=0)",
+      "mpc": 80,
+      "taxRate": 0,
+      "mpm": 0
+    },
+    {
+      "name": "Large economy (US-like)",
+      "mpc": 75,
+      "taxRate": 25,
+      "mpm": 15
+    },
+    {
+      "name": "Mid-open (India-like)",
+      "mpc": 70,
+      "taxRate": 20,
+      "mpm": 22
+    },
+    {
+      "name": "Small open (EU/SG-like)",
+      "mpc": 80,
+      "taxRate": 25,
+      "mpm": 30
+    },
+    {
+      "name": "High-saving slump",
+      "mpc": 50,
+      "taxRate": 25,
+      "mpm": 20
+    },
+    {
+      "name": "Entrepot trade hub",
+      "mpc": 75,
+      "taxRate": 15,
+      "mpm": 55
+    }
+  ]
+}
