@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1305,
+    "slug": "merger-upward-pricing-pressure-upp-diversion",
+    "title": "Merger Upward Pricing Pressure (UPP): Why Promised Synergies Rarely Prevent Price Hikes",
+    "question": "When two direct rivals merge, how large must their claimed cost efficiencies be to offset the incentive to raise prices?",
+    "parent": "FinanceAtlas",
+    "section": "DG",
+    "section_name": "Law, Governance, Antitrust & Electoral Math V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "GB"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Grocery chains (20% m)",
+      "divPct": 15,
+      "marginPct": 20,
+      "effPct": 5
+    },
+    {
+      "name": "Consumer brands (45% m)",
+      "divPct": 20,
+      "marginPct": 45,
+      "effPct": 5
+    },
+    {
+      "name": "Software rivals (60% m)",
+      "divPct": 25,
+      "marginPct": 60,
+      "effPct": 5
+    },
+    {
+      "name": "Close SaaS duopoly (75% m)",
+      "divPct": 35,
+      "marginPct": 75,
+      "effPct": 10
+    },
+    {
+      "name": "Synergy-neutral deal",
+      "divPct": 12,
+      "marginPct": 30,
+      "effPct": 6
+    },
+    {
+      "name": "Low-diversion telecom",
+      "divPct": 8,
+      "marginPct": 50,
+      "effPct": 5
+    }
+  ]
+}

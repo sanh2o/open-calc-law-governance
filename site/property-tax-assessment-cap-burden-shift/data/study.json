@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1308,
+    "slug": "property-tax-assessment-cap-burden-shift",
+    "title": "Property Tax Assessment Caps: How a 2% Cap Shifts 3× the Tax Burden onto New Buyers",
+    "question": "When property tax assessments are capped at 2% a year while home prices climb 6.5%, how wide does the tax gap grow between next-door neighbors?",
+    "parent": "MahaRealtyCrawl",
+    "section": "DG",
+    "section_name": "Law, Governance, Antitrust & Electoral Math V",
+    "places": [
+      "US",
+      "CA",
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "5-yr owner · 6.5% mkt",
+      "buyPriceK": 400,
+      "growthPct": 6.5,
+      "capPct": 2.0,
+      "tenureYrs": 5
+    },
+    {
+      "name": "15-yr owner · 6.5% mkt",
+      "buyPriceK": 400,
+      "growthPct": 6.5,
+      "capPct": 2.0,
+      "tenureYrs": 15
+    },
+    {
+      "name": "25-yr Prop 13 (6.5% mkt)",
+      "buyPriceK": 400,
+      "growthPct": 6.5,
+      "capPct": 2.0,
+      "tenureYrs": 25
+    },
+    {
+      "name": "35-yr coastal boom (7.5%)",
+      "buyPriceK": 300,
+      "growthPct": 7.5,
+      "capPct": 2.0,
+      "tenureYrs": 35
+    },
+    {
+      "name": "Florida 3% SOH · 20 yr",
+      "buyPriceK": 350,
+      "growthPct": 6.0,
+      "capPct": 3.0,
+      "tenureYrs": 20
+    },
+    {
+      "name": "Uncapped market roll",
+      "buyPriceK": 400,
+      "growthPct": 6.5,
+      "capPct": 6.5,
+      "tenureYrs": 25
+    }
+  ]
+}

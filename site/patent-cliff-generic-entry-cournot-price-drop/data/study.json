@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1301,
+    "slug": "patent-cliff-generic-entry-cournot-price-drop",
+    "title": "Patent-Cliff Generic Entry: Why the 1st Generic Barely Cuts Price, While the 6th Crushes It",
+    "question": "How many generic manufacturers must enter after a drug patent expires before Cournot competition collapses monopoly pricing?",
+    "parent": "VidhiAtlas",
+    "section": "DG",
+    "section_name": "Law, Governance, Antitrust & Electoral Math V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Patent monopoly (N=1)",
+      "wtp": 200,
+      "margCost": 8,
+      "firms": 1
+    },
+    {
+      "name": "180-day duopoly (N=2)",
+      "wtp": 200,
+      "margCost": 8,
+      "firms": 2
+    },
+    {
+      "name": "3 firms (2 generics)",
+      "wtp": 200,
+      "margCost": 8,
+      "firms": 3
+    },
+    {
+      "name": "6 firms (5 generics)",
+      "wtp": 200,
+      "margCost": 8,
+      "firms": 6
+    },
+    {
+      "name": "15 firms (commodity)",
+      "wtp": 200,
+      "margCost": 8,
+      "firms": 15
+    },
+    {
+      "name": "High-cost biologic (N=4)",
+      "wtp": 500,
+      "margCost": 80,
+      "firms": 4
+    }
+  ]
+}

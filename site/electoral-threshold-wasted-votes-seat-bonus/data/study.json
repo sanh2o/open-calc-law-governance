@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1306,
+    "slug": "electoral-threshold-wasted-votes-seat-bonus",
+    "title": "The 5% Electoral Threshold Bonus: How Excluded Minor Parties Manufacture Majorities",
+    "question": "In a proportional-representation parliament, how many votes must fall below the legal exclusion threshold before a 33% plurality wins an outright majority of seats?",
+    "parent": "VidhiAtlas",
+    "section": "DG",
+    "section_name": "Law, Governance, Antitrust & Electoral Math V",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Netherlands (0.67% bar)",
+      "votePct": 24,
+      "wastedPct": 2,
+      "seats": 150
+    },
+    {
+      "name": "Israel (3.25% bar)",
+      "votePct": 28,
+      "wastedPct": 9,
+      "seats": 120
+    },
+    {
+      "name": "Germany 2013 (5% · 15.7%)",
+      "votePct": 41.5,
+      "wastedPct": 15.7,
+      "seats": 631
+    },
+    {
+      "name": "Poland 1993 (5%/8% · 34%)",
+      "votePct": 20.4,
+      "wastedPct": 34.4,
+      "seats": 460
+    },
+    {
+      "name": "High 10% bar (35% waste)",
+      "votePct": 32.5,
+      "wastedPct": 35.0,
+      "seats": 550
+    },
+    {
+      "name": "Extreme 45% wasted",
+      "votePct": 34.3,
+      "wastedPct": 45.3,
+      "seats": 550
+    }
+  ]
+}

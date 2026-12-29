@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1304,
+    "slug": "cbam-carbon-border-tariff-emissions-wedge",
+    "title": "EU CBAM Border Levy Math: How Coal-Steel Carbon Adds a 25% Implicit Tariff",
+    "question": "When the EU phases out free carbon allowances, how big an implicit tariff does the Carbon Border Adjustment Mechanism slap on imported steel and aluminum?",
+    "parent": "KarKaaran",
+    "section": "DG",
+    "section_name": "Law, Governance, Antitrust & Electoral Math V",
+    "places": [
+      "EU",
+      "IN",
+      "CN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Blast-furnace steel (2034)",
+      "eImp": 2.2,
+      "pEu": 80,
+      "pDom": 0,
+      "cifEur": 700
+    },
+    {
+      "name": "Scrap EAF steel (2034)",
+      "eImp": 0.4,
+      "pEu": 80,
+      "pDom": 0,
+      "cifEur": 700
+    },
+    {
+      "name": "Coal aluminum (8.5 tCO2)",
+      "eImp": 8.5,
+      "pEu": 80,
+      "pDom": 0,
+      "cifEur": 2400
+    },
+    {
+      "name": "Hydro aluminum (2.0 tCO2)",
+      "eImp": 2.0,
+      "pEu": 80,
+      "pDom": 0,
+      "cifEur": 2400
+    },
+    {
+      "name": "Cement clinker (0.85 t)",
+      "eImp": 0.85,
+      "pEu": 80,
+      "pDom": 0,
+      "cifEur": 120
+    },
+    {
+      "name": "Home €50 ETS credit",
+      "eImp": 2.2,
+      "pEu": 80,
+      "pDom": 50,
+      "cifEur": 700
+    }
+  ]
+}

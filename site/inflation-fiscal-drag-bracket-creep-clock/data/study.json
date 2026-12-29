@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1302,
+    "slug": "inflation-fiscal-drag-bracket-creep-clock",
+    "title": "Fiscal Drag & Bracket Creep: How Frozen Tax Thresholds Silently Hike Your Real Rate",
+    "question": "If your salary only keeps pace with inflation while income-tax brackets stay frozen, how much extra real tax do you pay after 15 years?",
+    "parent": "KarKaaran",
+    "section": "DG",
+    "section_name": "Law, Governance, Antitrust & Electoral Math V",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low 2% · 10 yr freeze",
+      "realIncome": 75000,
+      "inflPct": 2.0,
+      "years": 10,
+      "topRatePct": 40
+    },
+    {
+      "name": "4% infl · 15 yr freeze",
+      "realIncome": 75000,
+      "inflPct": 4.0,
+      "years": 15,
+      "topRatePct": 40
+    },
+    {
+      "name": "6% infl · 10 yr freeze",
+      "realIncome": 75000,
+      "inflPct": 6.0,
+      "years": 10,
+      "topRatePct": 40
+    },
+    {
+      "name": "UK 6-yr 5% stealth freeze",
+      "realIncome": 60000,
+      "inflPct": 5.0,
+      "years": 6,
+      "topRatePct": 40
+    },
+    {
+      "name": "Emerging 8% · 12 yr",
+      "realIncome": 55000,
+      "inflPct": 8.0,
+      "years": 12,
+      "topRatePct": 35
+    },
+    {
+      "name": "High earner · 4% · 15 yr",
+      "realIncome": 150000,
+      "inflPct": 4.0,
+      "years": 15,
+      "topRatePct": 45
+    }
+  ]
+}

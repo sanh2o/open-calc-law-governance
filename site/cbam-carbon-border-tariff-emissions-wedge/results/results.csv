@@ -1,0 +1,7 @@
+name,eImp,pEu,pDom,cifEur,priceGap,levyEurPerT,adValoremPct,landedEurPerT,homeCreditSaved
+"Blast-furnace steel (2034)",2.2,80,0,700,80,176,25.142857142857146,876,0
+"Scrap EAF steel (2034)",0.4,80,0,700,80,32,4.571428571428571,732,0
+"Coal aluminum (8.5 tCO2)",8.5,80,0,2400,80,680,28.333333333333332,3080,0
+"Hydro aluminum (2.0 tCO2)",2,80,0,2400,80,160,6.666666666666667,2560,0
+"Cement clinker (0.85 t)",0.85,80,0,120,80,68,56.666666666666664,188,0
+"Home €50 ETS credit",2.2,80,50,700,30,66,9.428571428571429,766,110.00000000000001

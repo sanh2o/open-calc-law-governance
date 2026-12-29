@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1307,
+    "slug": "customs-de-minimis-parcel-tariff-split-cliff",
+    "title": "The $800 De Minimis Tariff Cliff: Why Air-Mailing Single Parcels Beats Container Ships",
+    "question": "At what tariff rate does splitting an ocean container into duty-free direct-to-door air parcels become cheaper than formal customs entry?",
+    "parent": "KarKaaran",
+    "section": "DG",
+    "section_name": "Law, Governance, Antitrust & Electoral Math V",
+    "places": [
+      "US",
+      "CN",
+      "EU",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "$40 shirt · 25% tariff",
+      "unitVal": 40,
+      "tariffPct": 25,
+      "seaShip": 1.2,
+      "airShip": 6.5
+    },
+    {
+      "name": "$40 shirt · 8% tariff",
+      "unitVal": 40,
+      "tariffPct": 8,
+      "seaShip": 1.2,
+      "airShip": 6.5
+    },
+    {
+      "name": "$15 gadget · 25% tariff",
+      "unitVal": 15,
+      "tariffPct": 25,
+      "seaShip": 0.6,
+      "airShip": 4.5
+    },
+    {
+      "name": "$120 shoes · 30% tariff",
+      "unitVal": 120,
+      "tariffPct": 30,
+      "seaShip": 2.5,
+      "airShip": 11.0
+    },
+    {
+      "name": "$80 electronics · 45% sec301",
+      "unitVal": 80,
+      "tariffPct": 45,
+      "seaShip": 1.5,
+      "airShip": 7.5
+    },
+    {
+      "name": "Heavy $60 appliance",
+      "unitVal": 60,
+      "tariffPct": 20,
+      "seaShip": 4.0,
+      "airShip": 24.0
+    }
+  ]
+}

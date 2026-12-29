@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1310,
+    "slug": "building-setback-perimeter-lot-yield-loss",
+    "title": "Building Setback Geometry: How 3-Meter Margins Erase 76% of a Small Urban Plot",
+    "question": "Why do uniform municipal setback rules leave narrow urban plots nearly unbuildable while rewarding developers who consolidate adjacent lots?",
+    "parent": "ExecutableStandards",
+    "section": "DG",
+    "section_name": "Law, Governance, Antitrust & Electoral Math V",
+    "places": [
+      "IN",
+      "US",
+      "JP",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Narrow 10×20m · 3m/4m",
+      "lotW": 10,
+      "lotD": 20,
+      "sideSet": 3.0,
+      "frSet": 4.0
+    },
+    {
+      "name": "Mid 15×25m · 3m/4m",
+      "lotW": 15,
+      "lotD": 25,
+      "sideSet": 3.0,
+      "frSet": 4.0
+    },
+    {
+      "name": "Large 30×40m · 3m/4m",
+      "lotW": 30,
+      "lotD": 40,
+      "sideSet": 3.0,
+      "frSet": 4.0
+    },
+    {
+      "name": "Rowhouse 8×20m · 0m side",
+      "lotW": 8,
+      "lotD": 20,
+      "sideSet": 0.0,
+      "frSet": 3.0
+    },
+    {
+      "name": "Tokyo 9×18m · 0.5m/1.5m",
+      "lotW": 9,
+      "lotD": 18,
+      "sideSet": 0.5,
+      "frSet": 1.5
+    },
+    {
+      "name": "Suburban 18×30m · 4.5m/6m",
+      "lotW": 18,
+      "lotD": 30,
+      "sideSet": 4.5,
+      "frSet": 6.0
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1303,
+    "slug": "trademark-eveready-survey-control-noise",
+    "title": "Trademark Confusion Surveys: Why Control Noise Ruins Small-Sample Litigation Evidence",
+    "question": "When a trademark infringement survey reports 32% raw consumer confusion, why do federal courts still throw it out?",
+    "parent": "VidhiAtlas",
+    "section": "DG",
+    "section_name": "Law, Governance, Antitrust & Electoral Math V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Typical 200-cell borderline",
+      "testPct": 32,
+      "ctrlPct": 14,
+      "cellN": 200,
+      "barPct": 15
+    },
+    {
+      "name": "Small 150-cell noisy ctrl",
+      "testPct": 36,
+      "ctrlPct": 22,
+      "cellN": 150,
+      "barPct": 15
+    },
+    {
+      "name": "Strong mark 400-cell",
+      "testPct": 42,
+      "ctrlPct": 12,
+      "cellN": 400,
+      "barPct": 15
+    },
+    {
+      "name": "Mega-sample 1500-cell",
+      "testPct": 32,
+      "ctrlPct": 14,
+      "cellN": 1500,
+      "barPct": 15
+    },
+    {
+      "name": "Weak infringement (10%)",
+      "testPct": 21,
+      "ctrlPct": 11,
+      "cellN": 300,
+      "barPct": 15
+    },
+    {
+      "name": "Strict 20% bar · 500-cell",
+      "testPct": 45,
+      "ctrlPct": 15,
+      "cellN": 500,
+      "barPct": 20
+    }
+  ]
+}

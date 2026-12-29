@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1309,
+    "slug": "jury-unanimity-hung-jury-binomial-cliff",
+    "title": "Unanimous vs. 10-of-12 Juries: Why Requiring 12-of-12 Consensus Multiplies Hung Juries",
+    "question": "If each juror independently favors conviction at 85%, how much does switching from a 10-of-12 rule to 12-of-12 unanimity raise the chance of a hung jury?",
+    "parent": "VidhiAtlas",
+    "section": "DG",
+    "section_name": "Law, Governance, Antitrust & Electoral Math V",
+    "places": [
+      "US",
+      "GB",
+      "CA",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "12/12 Unanimous · 85% q",
+      "panelN": 12,
+      "quorumK": 12,
+      "jurorQ": 85
+    },
+    {
+      "name": "10/12 Majority · 85% q",
+      "panelN": 12,
+      "quorumK": 10,
+      "jurorQ": 85
+    },
+    {
+      "name": "9/12 Civil · 85% q",
+      "panelN": 12,
+      "quorumK": 9,
+      "jurorQ": 85
+    },
+    {
+      "name": "6/6 Unanimous · 85% q",
+      "panelN": 6,
+      "quorumK": 6,
+      "jurorQ": 85
+    },
+    {
+      "name": "12/12 Strong proof · 95% q",
+      "panelN": 12,
+      "quorumK": 12,
+      "jurorQ": 95
+    },
+    {
+      "name": "12/12 Close case · 60% q",
+      "panelN": 12,
+      "quorumK": 12,
+      "jurorQ": 60
+    }
+  ]
+}

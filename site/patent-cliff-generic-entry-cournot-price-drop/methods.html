@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Patent-Cliff Generic Entry: Why the 1st Generic Barely Cuts Price, While the 6th Crushes It</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1301</div>
+  <h1>How Patent-Cliff Generic Entry: Why the 1st Generic Barely Cuts Price, While the 6th Crushes It is computed</h1>
+  <p class="thesis">Applies the classic symmetric linear-demand Cournot oligopoly equilibrium P(N) = (a + N·c)/(N + 1) to quantify price erosion and consumer surplus expansion as generic rivals enter after patent expiry.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">P(N) = (a + N·c) / (N + 1)  |  Drop = 1 − P(N) / P(1)  |  CS(N) / CS(1) = [2N / (N + 1)]²</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>US FDA Office of Generic Drugs (2019); Reiffen &amp; Ward (2005):</strong> Generic Competition and Drug Prices; Generic Drug Industry Dynamics, Review of Economics and Statistics.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes symmetric marginal costs and quantity competition; branded loyalty and pharmacy benefit manager (PBM) rebates can keep originator prices sticky.</li><li>Does not model pay-for-delay settlements or authorized-generic entry dynamics.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Patent Cliff", "brandSub": "Generic Entry", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

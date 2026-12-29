@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · The 5% Electoral Threshold Bonus: How Excluded Minor Parties Manufacture Majorities</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1306</div>
+  <h1>How The 5% Electoral Threshold Bonus: How Excluded Minor Parties Manufacture Majorities is computed</h1>
+  <p class="thesis">Applies exact pure-proportional seat renormalization S = v / (1 − W) after excluding ballots cast for parties below the statutory electoral threshold.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">S_i = v_i / (1 − W)  |  Seat Multiplier = 1 / (1 − W)  |  Majority Vote Floor = 50% · (1 − W)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Taagepera, R. &amp; Shugart, M. S. (1989); Lijphart, A. (1994):</strong> Seats and Votes: The Effects and Determinants of Electoral Systems; Electoral Systems and Party Systems, Oxford University Press.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Pure renormalization omits additional rounding bias from D&#x27;Hondt divisors or small district magnitudes.</li><li>Assumes qualifying parties sum to 1 − W with no single-seat constituency exemptions (such as Germany&#x27;s Grundmandatsklausel).</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Seat Bonus", "brandSub": "PR Threshold", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

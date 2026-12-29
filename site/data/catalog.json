@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-law-governance",
   "theme": "Law, tax & governance",
-  "title": "Law, Tax & Governance Studies (80)",
-  "count": 80,
+  "title": "Law, Tax & Governance Studies (90)",
+  "count": 90,
   "studies": [
     {
       "num": 165,
@@ -2106,6 +2106,276 @@
         "US",
         "IN",
         "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1301,
+      "slug": "patent-cliff-generic-entry-cournot-price-drop",
+      "chunk": 121,
+      "section": "DG",
+      "section_name": "Law, Governance, Antitrust & Electoral Math V",
+      "title": "Patent-Cliff Generic Entry: Why the 1st Generic Barely Cuts Price, While the 6th Crushes It",
+      "question": "How many generic manufacturers must enter after a drug patent expires before Cournot competition collapses monopoly pricing?",
+      "hook": "Under symmetric Cournot competition (demand intercept $200, marginal cost $8), a single",
+      "key_stat": "Under symmetric Cournot competition (demand intercept $200, marginal cost $8), a single generic entrant cuts the $104 monopoly price only 30.8% to $72.00 — whereas 6 total competitors drive it down 65.9% to $35.43, and 15 competitors slash it 80.8% to $20.00!",
+      "blurb": "Cournot oligopoly generic-entry calculator quantifying post-patent price erosion, consumer surplus expansion, and sole-generic exclusivity markups.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1302,
+      "slug": "inflation-fiscal-drag-bracket-creep-clock",
+      "chunk": 121,
+      "section": "DG",
+      "section_name": "Law, Governance, Antitrust & Electoral Math V",
+      "title": "Fiscal Drag & Bracket Creep: How Frozen Tax Thresholds Silently Hike Your Real Rate",
+      "question": "If your salary only keeps pace with inflation while income-tax brackets stay frozen, how much extra real tax do you pay after 15 years?",
+      "hook": "Freezing progressive tax thresholds ($15k exemption, $50k top bracket at 20%/40%) during 15",
+      "key_stat": "Freezing progressive tax thresholds ($15k exemption, $50k top bracket at 20%/40%) during 15 years of 4% inflation erodes their real purchasing power by 44.5% — silently lifting a $75,000 earner's effective tax rate from 22.7% to 30.4% (+7.7 percentage points) with zero statutory tax hike!",
+      "blurb": "Exact fiscal-drag calculator measuring real threshold erosion, stealth effective-tax-rate creep, and real take-home pay loss under unindexed tax brackets.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1303,
+      "slug": "trademark-eveready-survey-control-noise",
+      "chunk": 121,
+      "section": "DG",
+      "section_name": "Law, Governance, Antitrust & Electoral Math V",
+      "title": "Trademark Confusion Surveys: Why Control Noise Ruins Small-Sample Litigation Evidence",
+      "question": "When a trademark infringement survey reports 32% raw consumer confusion, why do federal courts still throw it out?",
+      "hook": "In a standard 200-per-cell Eveready survey showing 32% raw confusion against a 14%",
+      "key_stat": "In a standard 200-per-cell Eveready survey showing 32% raw confusion against a 14% control-group noise floor, net confusion is 18.0% — yet the 95% confidence margin (±8.1 pp) pushes the lower bound down to 9.9%, failing the 15% Lanham Act judicial bar unless cell size scales past 1,500!",
+      "blurb": "Lanham Act Eveready/Squirt survey calculator computing control-adjusted net confusion, two-proportion standard error, 95% lower confidence bound, and judicial threshold clearance.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1304,
+      "slug": "cbam-carbon-border-tariff-emissions-wedge",
+      "chunk": 121,
+      "section": "DG",
+      "section_name": "Law, Governance, Antitrust & Electoral Math V",
+      "title": "EU CBAM Border Levy Math: How Coal-Steel Carbon Adds a 25% Implicit Tariff",
+      "question": "When the EU phases out free carbon allowances, how big an implicit tariff does the Carbon Border Adjustment Mechanism slap on imported steel and aluminum?",
+      "hook": "At an €80/tCO₂ EU ETS price with 0% free allocation, blast-furnace steel at 2.2 tCO₂/tonne",
+      "key_stat": "At an €80/tCO₂ EU ETS price with 0% free allocation, blast-furnace steel at 2.2 tCO₂/tonne from a €0 carbon-price exporter pays €176/tonne at the EU border — a 25.1% ad-valorem tariff equivalent, versus just €32/tonne (4.6%) for recycled electric-arc steel at 0.4 tCO₂/t!",
+      "blurb": "EU Regulation 2023/956 CBAM calculator computing chargeable embedded emissions, carbon-price gap deductions, border levy (€/t), and ad-valorem tariff equivalent.",
+      "parent": "KarKaaran",
+      "places": [
+        "EU",
+        "IN",
+        "CN",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1305,
+      "slug": "merger-upward-pricing-pressure-upp-diversion",
+      "chunk": 121,
+      "section": "DG",
+      "section_name": "Law, Governance, Antitrust & Electoral Math V",
+      "title": "Merger Upward Pricing Pressure (UPP): Why Promised Synergies Rarely Prevent Price Hikes",
+      "question": "When two direct rivals merge, how large must their claimed cost efficiencies be to offset the incentive to raise prices?",
+      "hook": "Under the Farrell–Shapiro UPP antitrust screen, merging two 60%-gross-margin rivals with a",
+      "key_stat": "Under the Farrell–Shapiro UPP antitrust screen, merging two 60%-gross-margin rivals with a 25% customer diversion ratio generates a 15.0% GUPPI — requiring an implausible 37.5% marginal-cost efficiency cut just to stop the merged firm from hiking prices!",
+      "blurb": "Farrell–Shapiro Horizontal Merger Guidelines calculator computing GUPPI, net Upward Pricing Pressure, critical break-even cost efficiency, and linear-demand price rise.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "GB"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1306,
+      "slug": "electoral-threshold-wasted-votes-seat-bonus",
+      "chunk": 121,
+      "section": "DG",
+      "section_name": "Law, Governance, Antitrust & Electoral Math V",
+      "title": "The 5% Electoral Threshold Bonus: How Excluded Minor Parties Manufacture Majorities",
+      "question": "In a proportional-representation parliament, how many votes must fall below the legal exclusion threshold before a 33% plurality wins an outright majority of seats?",
+      "hook": "When minor parties below a high legal cutoff waste 35% of valid ballots (as in Turkey's",
+      "key_stat": "When minor parties below a high legal cutoff waste 35% of valid ballots (as in Turkey's 2002 10%-threshold election), every qualifying party receives a 1.54× seat multiplier — handing a party with just 32.5% of the popular vote an absolute 50.0% parliamentary majority (+17.5 pp bonus)!",
+      "blurb": "Proportional-representation threshold calculator quantifying seat-amplification multipliers, wasted-vote majority floors, and seat-vote distortion.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "EU",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1307,
+      "slug": "customs-de-minimis-parcel-tariff-split-cliff",
+      "chunk": 121,
+      "section": "DG",
+      "section_name": "Law, Governance, Antitrust & Electoral Math V",
+      "title": "The $800 De Minimis Tariff Cliff: Why Air-Mailing Single Parcels Beats Container Ships",
+      "question": "At what tariff rate does splitting an ocean container into duty-free direct-to-door air parcels become cheaper than formal customs entry?",
+      "hook": "On a $40 garment facing a 25% tariff plus $1.50 container customs brokerage ($11.50",
+      "key_stat": "On a $40 garment facing a 25% tariff plus $1.50 container customs brokerage ($11.50 compliance cost), shipping individual air packets under a duty-free de minimis ceiling ($6.50 air vs $1.20 ocean freight) saves $6.20 per unit — flipping trade from ships to cargo planes at just a 9.5% tariff!",
+      "blurb": "Section 321 / de minimis customs arbitrage calculator comparing container-ship formal entry against individual duty-free air parcels and break-even tariff thresholds.",
+      "parent": "KarKaaran",
+      "places": [
+        "US",
+        "CN",
+        "EU",
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1308,
+      "slug": "property-tax-assessment-cap-burden-shift",
+      "chunk": 121,
+      "section": "DG",
+      "section_name": "Law, Governance, Antitrust & Electoral Math V",
+      "title": "Property Tax Assessment Caps: How a 2% Cap Shifts 3× the Tax Burden onto New Buyers",
+      "question": "When property tax assessments are capped at 2% a year while home prices climb 6.5%, how wide does the tax gap grow between next-door neighbors?",
+      "hook": "Under a 2% annual assessment cap in a 6.5%-growth housing market, a 25-year resident pays",
+      "key_stat": "Under a 2% annual assessment cap in a 6.5%-growth housing market, a 25-year resident pays an effective property tax of just 0.34% on market value while a new buyer in an identical house next door pays 1.00% — a 2.94× tax multiple that penalizes downsizing!",
+      "blurb": "Acquisition-value property tax cap calculator (California Prop 13 / Florida Save Our Homes) measuring market-to-assessed divergence, effective tax rates, and moving lock-in penalties.",
+      "parent": "MahaRealtyCrawl",
+      "places": [
+        "US",
+        "CA",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1309,
+      "slug": "jury-unanimity-hung-jury-binomial-cliff",
+      "chunk": 121,
+      "section": "DG",
+      "section_name": "Law, Governance, Antitrust & Electoral Math V",
+      "title": "Unanimous vs. 10-of-12 Juries: Why Requiring 12-of-12 Consensus Multiplies Hung Juries",
+      "question": "If each juror independently favors conviction at 85%, how much does switching from a 10-of-12 rule to 12-of-12 unanimity raise the chance of a hung jury?",
+      "hook": "At 85% per-juror conviction support on a 12-person panel, 12-of-12 unanimity yields an",
+      "key_stat": "At 85% per-juror conviction support on a 12-person panel, 12-of-12 unanimity yields an 85.8% independent-vote holdout probability (only 14.2% instant conviction) — whereas a 10-of-12 supermajority cuts holdout odds more than threefold to 26.4%, showing why deliberation and Ramos v. Louisiana carry massive stakes!",
+      "blurb": "Exact binomial jury-verdict calculator comparing 12-of-12 unanimity against 10-of-12, 9-of-12, and 6-person unanimous panels across juror conviction probabilities.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "US",
+        "GB",
+        "CA",
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1310,
+      "slug": "building-setback-perimeter-lot-yield-loss",
+      "chunk": 121,
+      "section": "DG",
+      "section_name": "Law, Governance, Antitrust & Electoral Math V",
+      "title": "Building Setback Geometry: How 3-Meter Margins Erase 76% of a Small Urban Plot",
+      "question": "Why do uniform municipal setback rules leave narrow urban plots nearly unbuildable while rewarding developers who consolidate adjacent lots?",
+      "hook": "Applying 3 m side and 4 m front/rear setbacks erases 76.0% of a 10 m × 20 m urban plot",
+      "key_stat": "Applying 3 m side and 4 m front/rear setbacks erases 76.0% of a 10 m × 20 m urban plot (leaving just 48 m² buildable) — while merging two adjacent plots eliminates the dead interior side-yard wall and immediately boosts buildable footprint by +75.0% (+72 m²) with zero zoning change!",
+      "blurb": "Municipal building-code setback geometry calculator comparing buildable footprint yield, perimeter land loss, and two-lot consolidation windfalls.",
+      "parent": "ExecutableStandards",
+      "places": [
+        "IN",
+        "US",
+        "JP",
+        "GLOBAL"
       ],
       "tone": "teal",
       "status": "published",
