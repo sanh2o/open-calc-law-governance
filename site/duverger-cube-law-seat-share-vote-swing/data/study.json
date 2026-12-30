@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1605,
+    "slug": "duverger-cube-law-seat-share-vote-swing",
+    "title": "Cube Law of Elections: Why 55% of Votes Wins 65% of Seats Under Winner-Take-All",
+    "question": "In single-member district elections, how sharply does a modest 55%–45% national vote lead get magnified into a parliamentary landslide?",
+    "parent": "VidhiAtlas",
+    "section": "EK",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tie (50% Vote)",
+      "votePct": 50,
+      "exponent": 3
+    },
+    {
+      "name": "Narrow (52%)",
+      "votePct": 52,
+      "exponent": 3
+    },
+    {
+      "name": "Solid (55%)",
+      "votePct": 55,
+      "exponent": 3
+    },
+    {
+      "name": "Landslide (60%)",
+      "votePct": 60,
+      "exponent": 3
+    },
+    {
+      "name": "PR Rule (k=1, 55%)",
+      "votePct": 55,
+      "exponent": 1
+    },
+    {
+      "name": "Wave (k=4, 55%)",
+      "votePct": 55,
+      "exponent": 4
+    }
+  ]
+}

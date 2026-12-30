@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-law-governance",
   "theme": "Law, tax & governance",
-  "title": "Law, Tax & Governance Studies (110)",
-  "count": 110,
+  "title": "Law, Tax & Governance Studies (120)",
+  "count": 120,
   "studies": [
     {
       "num": 165,
@@ -2918,6 +2918,276 @@
         "GB"
       ],
       "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1601,
+      "slug": "spence-education-signaling-separating-cost",
+      "chunk": 151,
+      "section": "EK",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+      "title": "Spence Job-Market Signaling: How Much Diploma Cost Separates High From Low Types?",
+      "question": "If a degree teaches zero workplace skill, how many costly years of schooling still separate productive workers from imitators?",
+      "hook": "Separation only holds when faking costs more than the raise —",
+      "key_stat": "When high-skill output pays $100k vs. $60k (a $40k gap), with education cost $10k/yr (high) vs. $20k/yr (low), separating equilibrium requires e* between 2.0 and 4.0 years — burning $20k–$40k per worker purely to prove type!",
+      "blurb": "Exact Spence (1973) two-type separating equilibrium calculator finding the minimum and maximum credential length where high types signal and low types stay out.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "GB"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1602,
+      "slug": "harberger-self-assessed-property-tax-turnover",
+      "chunk": 151,
+      "section": "EK",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+      "title": "Harberger Self-Assessed Tax: Exact Optimal Tax Rate Balancing Honesty vs. Holdout",
+      "question": "If owners must name their own property price — pay tax τ on it AND sell to any buyer at that price — what tax rate maximizes honesty without causing constant forced sales?",
+      "hook": "Setting τ equal to annual turnover probability hits —",
+      "key_stat": "Under Posner & Weyl's Harberger (COST) rule, optimal tax rate τ equals annual sale probability p: when buyers arrive with value boost Δ = 40% and base p = 5%/yr, self-assessing honestly at τ = 5% shrinks under-reporting distortion while balancing investment!",
+      "blurb": "Interactive Harberger tax / COST (Common Ownership Self-Assessed Tax) calculator balancing strategic under-valuation against forced-turnover loss.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1603,
+      "slug": "nordhaus-optimal-patent-life-rd-elasticity",
+      "chunk": 151,
+      "section": "EK",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+      "title": "Nordhaus Optimal Patent Life: Why Easy-to-Find Inventions Deserve Shorter Monopolies",
+      "question": "What exact patent duration maximizes net social welfare by balancing extra R&D breakthroughs against years of monopoly deadweight loss?",
+      "hook": "Raising the R&D discovery elasticity cuts optimal life sharply —",
+      "key_stat": "Under Nordhaus (1969) with discount rate r = 6%, linear demand, and R&D elasticity β = 0.25, optimal patent life settles near 17.5 years — remarkably close to today's global 20-year statutory term!",
+      "blurb": "Interactive Nordhaus (1969) optimal patent-duration calculator trading marginal innovation gain against discounted monopoly deadweight loss.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1604,
+      "slug": "samuelson-public-good-sum-mrs-population",
+      "chunk": 151,
+      "section": "EK",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+      "title": "Samuelson Public Good Rule: Why Optimal Park & Defense Budgets Grow With Population",
+      "question": "If 10,000 citizens each enjoy a non-rival park, why does the optimal budget sum every person's willingness to pay instead of equating one buyer's value to cost?",
+      "hook": "Vertical summation multiplies optimal quantity directly by N —",
+      "key_stat": "Under Samuelson's (1954) exact rule Σ MRS_i = MC with individual willingness v(G) = a/G and cost $10/unit, raising city size from N = 100 to N = 1,000 multiplies optimal public good provision 10.0×!",
+      "blurb": "Interactive Samuelson (1954) public-good calculator comparing socially optimal Σ MRS = MC provision against single-person private purchase.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1605,
+      "slug": "duverger-cube-law-seat-share-vote-swing",
+      "chunk": 151,
+      "section": "EK",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+      "title": "Cube Law of Elections: Why 55% of Votes Wins 65% of Seats Under Winner-Take-All",
+      "question": "In single-member district elections, how sharply does a modest 55%–45% national vote lead get magnified into a parliamentary landslide?",
+      "hook": "Odds ratio cubed turns a 1.22 vote ratio into 1.82 seats —",
+      "key_stat": "Under the classic Cube Law (s / (1−s) = (v / (1−v))³), winning 55% of votes hands a party 64.6% of seats — and 60% of votes explodes into a massive 77.1% supermajority!",
+      "blurb": "Interactive seat-vote curve calculator comparing exponent-1 proportional representation against exponent-2, Cube Law (k=3), and hyper-amplified winner-take-all systems.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1606,
+      "slug": "baron-ferejohn-legislative-agenda-setter-share",
+      "chunk": 151,
+      "section": "EK",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+      "title": "Baron–Ferejohn Bargaining: Why the Agenda Setter Grabs Over Half of a Budget Bill",
+      "question": "If N legislators split $100 by majority vote and a random member gets to propose the bill each round, how much does the proposer keep for themselves?",
+      "hook": "Buying the cheapest (N−1)/2 votes leaves a giant prize —",
+      "key_stat": "In closed-rule Baron–Ferejohn (1989) bargaining with discount δ = 0.90, a 5-seat committee proposer offers just $18 to 2 allies and pockets $64 — even with 99 seats, the proposer still keeps $55.5!",
+      "blurb": "Exact stationary subgame-perfect equilibrium calculator for Baron–Ferejohn (1989) closed-rule legislative divide-the-dollar bargaining.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1607,
+      "slug": "rubinstein-alternating-offer-bargaining-split",
+      "chunk": 151,
+      "section": "EK",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+      "title": "Rubinstein Bargaining: Exact Advantage of Making the First Offer & Being More Patient",
+      "question": "If two parties take turns proposing how to split $100 with impatience discounts δ₁ and δ₂, what exact split is accepted immediately in round 1?",
+      "hook": "The unique subgame-perfect split clears instantly —",
+      "key_stat": "Under Rubinstein's (1982) exact formula x₁ = (1 − δ₂) / (1 − δ₁δ₂), equally patient rivals (δ = 0.90) split $52.63 vs. $47.37 (first-mover edge!) — yet if Player 2 has δ₂ = 0.95 vs. δ₁ = 0.80, Player 2 flips the table to $79.17!",
+      "blurb": "Exact Rubinstein (1982) infinite-horizon alternating-offers bargaining calculator separating patience advantage from first-mover advantage.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1608,
+      "slug": "nash-kalai-smorodinsky-bargaining-threat-pt",
+      "chunk": 151,
+      "section": "EK",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+      "title": "Nash vs. Kalai–Smorodinsky Bargaining: How Threat Points Split a Joint Surplus",
+      "question": "If walking away pays Partner A $40 and Partner B $10 out of a $100 joint deal, what exact split does Nash bargaining guarantee each partner?",
+      "hook": "Splitting the surplus above disagreement points —",
+      "key_stat": "When walk-away threat points are d₁ = $40 and d₂ = $10 on a $100 deal, the remaining $50 surplus splits cleanly 50/50 — giving Partner A $65 and Partner B $35, regardless of whether A seems 'twice as big'!",
+      "blurb": "Interactive Nash bargaining solution calculator comparing disagreement threat points against equal-split and proportional shares.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1609,
+      "slug": "mirrlees-top-marginal-income-tax-pareto-alpha",
+      "chunk": 151,
+      "section": "EK",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+      "title": "Saez–Mirrlees Top Tax Rate: Exact Revenue-Peak Formula From Pareto Tail α & Elasticity e",
+      "question": "What exact top marginal income-tax rate hits the peak of the Laffer curve for earners in a Pareto tail?",
+      "hook": "τ* = 1 / (1 + a · e) links inequality directly to taxes —",
+      "key_stat": "Under Saez's (2001) exact Mirrlees formula τ* = 1 / (1 + α·e), a US-style Pareto tail α = 1.5 with labor elasticity e = 0.25 puts the revenue-maximizing top rate at 72.7% — dropping straight to 57.1% if e rises to 0.50!",
+      "blurb": "Interactive Mirrlees–Saez optimal top marginal tax-rate calculator combining Pareto income tail parameter α and taxable-income elasticity e.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1610,
+      "slug": "rothschild-stiglitz-insurance-screening-deduct",
+      "chunk": 151,
+      "section": "EK",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+      "title": "Rothschild–Stiglitz Deductibles: Why Insurers Use Co-Pays to Separate Low-Risk Drivers",
+      "question": "If insurers cannot tell cautious drivers from reckless ones, why does every separating menu force safe drivers to accept a partial deductible?",
+      "hook": "Only a painful deductible keeps reckless drivers from switching —",
+      "key_stat": "When low-risk drivers crash with p = 10% vs. high-risk p = 40% on a $10k loss, offering high risks full coverage ($4,000) forces low risks down to partial coverage capped where reckless drivers break even — leaving safe drivers deliberately under-insured!",
+      "blurb": "Interactive Rothschild–Stiglitz (1976) insurance-screening model computing the incentive-compatible maximum coverage for safe drivers.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "EU"
+      ],
+      "tone": "sage",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

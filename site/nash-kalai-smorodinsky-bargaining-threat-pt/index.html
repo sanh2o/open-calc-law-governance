@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Nash vs. Kalai–Smorodinsky Bargaining: How Threat Points Split a Joint Surplus</title>
+<meta name="description" content="If walking away pays Partner A $40 and Partner B $10 out of a $100 joint deal, what exact split does Nash bargaining guarantee each partner?">
+<meta property="og:title" content="Nash vs. Kalai–Smorodinsky Bargaining: How Threat Points Split a Joint Surplus">
+<meta property="og:description" content="If walking away pays Partner A $40 and Partner B $10 out of a $100 joint deal, what exact split does Nash bargaining guarantee each partner?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1608 · Law, Governance, Regulatory &amp; Institutional Math VIII · VidhiAtlas · GLOBAL · US · EU · IN</div>
+  <h1>If walking away pays Partner A $40 and Partner B $10 out of a $100 joint deal, what exact split does Nash bargaining guarantee each partner?</h1>
+  <p class="thesis" id="thesis">When walk-away threat points are d₁ = $40 and d₂ = $10 on a $100 deal, the remaining $50 surplus splits cleanly 50/50 — giving Partner A $65 and Partner B $35, regardless of whether A seems &#x27;twice as big&#x27;!</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Partner A equilibrium payoff ($) across BATNA threat points</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Every extra $1 of credible outside option (BATNA) buys you an extra $0.50 at the bargaining table!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Deal pie, threat points d₁ &amp; d₂, joint surplus, and Nash split</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>With transferable utility and symmetric bargaining weight, the split-the-difference rule is uniquely Pareto efficient, invariant to affine scaling, and independent of irrelevant alternatives.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style="margin:0;padding-left:18px"><li><strong>Fifty-cent rule:</strong> improving your walk-away option by $2 raises your equilibrium share by $1.</li><li><strong>Outside-option value:</strong> investments that raise BATNA pay off even when you never walk away.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "Nash Split", "brandSub": "Threat-Point Surplus", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenarios.map((sc) => ({ ...sc, ...compute(sc) }));
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const kpiCfg = [{"idx": 1, "key": "x1", "label": "Partner A ($)", "fmt": "n1", "suffix": "", "cls": "good"}, {"idx": 1, "key": "x2", "label": "Partner B ($)", "fmt": "n1", "suffix": "", "cls": "warn"}, {"idx": 1, "key": "surplus", "label": "Joint Surplus", "fmt": "n0", "suffix": "", "cls": ""}, {"idx": 1, "key": "share1Pct", "label": "A Share of Deal", "fmt": "n0", "suffix": "%", "cls": ""}];
+document.getElementById('kpis').innerHTML = kpiCfg.map((k) => {
+  const r = rows[k.idx];
+  const val = fmtVal(r[k.key], k.fmt) + (k.suffix || '');
+  return `<div class="kpi ${k.cls || ''}"><b>${val}</b><span>${k.label}</span></div>`;
+}).join('');
+const chartKey = "x1";
+const chartFmt = "n1";
+const chartSuffix = "";
+const vals = rows.map((r) => Number(r[chartKey]) || 0);
+const loV = Math.min(0, ...vals);
+const hiV = Math.max(1e-6, ...vals) * 1.15;
+const W = 680, H = 230, sy = scale(loV, hiV, 184, 26), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 42, y1: y0, x2: W - 18, y2: y0, stroke: COL.line2 }, g);
+const stepX = (W - 76) / rows.length;
+const barW = Math.min(54, stepX * 0.56);
+rows.forEach((r, i) => {
+  const v = Number(r[chartKey]) || 0;
+  const x = 48 + i * stepX + (stepX - barW) / 2;
+  const top = v >= 0 ? sy(v) : y0;
+  const h = Math.max(3, Math.abs(sy(v) - y0));
+  const fill = v < 0 ? COL.terra : (i === rows.length - 1 ? COL.ochre : COL.teal);
+  svg('rect', { x, y: top, width: barW, height: h, rx: 3, fill }, g);
+  const shortLbl = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+  text(g, x + barW / 2, 206, shortLbl, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + barW / 2, v >= 0 ? top - 5 : top + h + 12, fmtVal(v, chartFmt) + chartSuffix, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+const cols = [["Scenario", "name", "str", false, ""], ["d\u2081 BATNA", "d1", "n0", true, ""], ["d\u2082 BATNA", "d2", "n0", true, ""], ["Surplus", "surplus", "n0", true, ""], ["A Gets", "x1", "n1", true, ""]];
+document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([h, , , isN]) => `<th${isN ? ' class="n"' : ''}>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + cols.map(([, key, kind, isN, suf]) => `<td${isN ? ' class="n"' : ''}>${fmtVal(r[key], kind)}${suf || ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+</body></html>

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1601,
+    "slug": "spence-education-signaling-separating-cost",
+    "title": "Spence Job-Market Signaling: How Much Diploma Cost Separates High From Low Types?",
+    "question": "If a degree teaches zero workplace skill, how many costly years of schooling still separate productive workers from imitators?",
+    "parent": "VidhiAtlas",
+    "section": "EK",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Base ($40k gap)",
+      "gapK": 40,
+      "cHigh": 10,
+      "cLow": 20
+    },
+    {
+      "name": "Big Gap ($80k)",
+      "gapK": 80,
+      "cHigh": 10,
+      "cLow": 20
+    },
+    {
+      "name": "Tiny Gap ($20k)",
+      "gapK": 20,
+      "cHigh": 10,
+      "cLow": 20
+    },
+    {
+      "name": "Easy Degree ($15k)",
+      "gapK": 40,
+      "cHigh": 10,
+      "cLow": 15
+    },
+    {
+      "name": "Steep Filter ($30k)",
+      "gapK": 40,
+      "cHigh": 8,
+      "cLow": 30
+    },
+    {
+      "name": "Weak Gap ($12k/$15k)",
+      "gapK": 40,
+      "cHigh": 12,
+      "cLow": 15
+    }
+  ]
+}

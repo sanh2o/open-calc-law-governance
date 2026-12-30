@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Rothschild–Stiglitz Deductibles: Why Insurers Use Co-Pays to Separate Low-Risk Drivers</title>
+<meta name="description" content="Size the Rothschild–Stiglitz screening deductible">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1610 · Law, Governance, Regulatory &amp; Institutional Math VIII</div>
+  <h1>Size the Rothschild–Stiglitz screening deductible</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+    <div class="ctl"><label>Scenario preset</label><select id="preset"></select></div>
+    <div class="ctl"><label>Low-risk crash prob (%) <span class="v" id="l-pLowPct"></span></label><input id="r-pLowPct" type="range" min="2" max="35" step="1" value="10"></div>
+<div class="ctl"><label>High-risk crash prob (%) <span class="v" id="l-pHighPct"></span></label><input id="r-pHighPct" type="range" min="15" max="75" step="1" value="40"></div>
+<div class="ctl"><label>Loss size ($k) <span class="v" id="l-lossK"></span></label><input id="r-lossK" type="range" min="2" max="80" step="2" value="10"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Low-risk deductible (%) vs. high-risk probability (%)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "Screening Deduct", "brandSub": "Rothschild\u2013Stiglitz", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math &middot; URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const controls = [{"id": "pLowPct", "label": "Low-risk crash prob (%)", "min": 2, "max": 35, "step": 1, "value": 10, "unit": "%"}, {"id": "pHighPct", "label": "High-risk crash prob (%)", "min": 15, "max": 75, "step": 1, "value": 40, "unit": "%"}, {"id": "lossK", "label": "Loss size ($k)", "min": 2, "max": 80, "step": 2, "value": 10, "unit": "k"}];
+const calcKpis = [{"key": "maxCoverPct", "label": "Safe Cover Cap", "fmt": "n1", "suffix": "%", "cls": "good"}, {"key": "deductPct", "label": "Deductible Share", "fmt": "n1", "suffix": "%", "cls": "bad"}, {"key": "lowPremK", "label": "Safe Premium", "fmt": "n2", "suffix": "k", "cls": ""}, {"key": "highPremK", "label": "Risky Premium", "fmt": "n2", "suffix": "k", "cls": "warn"}];
+const sweep = {"param": "pHighPct", "label": "High-risk prob (%)", "n": 24, "out_key": "deductPct", "out_fmt": "n1", "out_suffix": "%"};
+const presetEl = document.getElementById('preset');
+data.scenarios.forEach((sc, idx) => {
+  const opt = document.createElement('option');
+  opt.value = String(idx);
+  opt.textContent = sc.name;
+  presetEl.appendChild(opt);
+});
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const params = new URLSearchParams(location.search);
+if (params.has('preset') && [...presetEl.options].some((o) => o.value === params.get('preset'))) {
+  presetEl.value = params.get('preset');
+}
+function applyPreset(idx) {
+  const sc = data.scenarios[Number(idx)] || data.scenarios[0];
+  controls.forEach((c) => {
+    const el = document.getElementById('r-' + c.id);
+    if (el && sc[c.id] != null) el.value = String(sc[c.id]);
+  });
+}
+applyPreset(presetEl.value);
+controls.forEach((c) => {
+  const el = document.getElementById('r-' + c.id);
+  const key = 'r-' + c.id;
+  if (params.has(key) && Number.isFinite(Number(params.get(key)))) {
+    const num = Number(params.get(key));
+    el.value = String(Math.min(Number(el.max), Math.max(Number(el.min), num)));
+  }
+});
+function readInputs() {
+  const obj = {};
+  controls.forEach((c) => {
+    const el = document.getElementById('r-' + c.id);
+    obj[c.id] = Number(el.value);
+    document.getElementById('l-' + c.id).textContent = `${el.value}${c.unit || ''}`;
+  });
+  return obj;
+}
+function render() {
+  const inp = readInputs();
+  const out = compute(inp);
+  document.getElementById('ck').innerHTML = calcKpis.map((k) => {
+    const v = fmtVal(out[k.key], k.fmt) + (k.suffix || '');
+    return `<div class="kpi ${k.cls || ''}"><b>${v}</b><span>${k.label}</span></div>`;
+  }).join('');
+  document.getElementById('cc-note').textContent = `Sweeping ${sweep.label} while holding other sliders at current values. Red marker = your active setting.`;
+  const cDef = controls.find((c) => c.id === sweep.param) || controls[0];
+  const lo = Number(cDef.min), hi = Number(cDef.max), steps = sweep.n || 24;
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const xv = lo + (hi - lo) * (i / steps);
+    const o = compute({ ...inp, [cDef.id]: xv });
+    const yv = Number(o[sweep.out_key]);
+    pts.push([xv, isFinite(yv) ? yv : 0]);
+  }
+  const curY = Number(out[sweep.out_key]) || 0;
+  const ys = pts.map((p) => p[1]).concat([curY]);
+  const yMin = Math.min(0, ...ys), yMax = Math.max(1e-6, ...ys) * 1.12;
+  const host = clear(document.getElementById('cc'));
+  const W = 560, H = 205, sx = scale(lo, hi, 56, W - 24), sy = scale(yMin, yMax, H - 30, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 56, y1: sy(0), x2: W - 24, y2: sy(0), stroke: COL.line2 }, g);
+  svg('line', { x1: 56, y1: 20, x2: 56, y2: H - 30, stroke: COL.line }, g);
+  const dPath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(' ');
+  svg('path', { d: dPath, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(inp[cDef.id]), cy: sy(curY), r: 5.5, fill: COL.terra, stroke: '#fff', 'stroke-width': 1.5 }, g);
+  text(g, 56, H - 10, `${lo}${cDef.unit || ''}`, { 'font-size': 10, fill: COL.muted });
+  text(g, W - 24, H - 10, `${hi}${cDef.unit || ''}`, { 'text-anchor': 'end', 'font-size': 10, fill: COL.muted });
+  text(g, W / 2, H - 10, sweep.label, { 'text-anchor': 'middle', 'font-size': 10, fill: COL.ink2 });
+  text(g, 50, 26, fmtVal(yMax, sweep.out_fmt) + (sweep.out_suffix || ''), { 'text-anchor': 'end', 'font-size': 9.5, fill: COL.muted });
+  text(g, 50, H - 30, fmtVal(yMin, sweep.out_fmt) + (sweep.out_suffix || ''), { 'text-anchor': 'end', 'font-size': 9.5, fill: COL.muted });
+}
+function syncUrl() {
+  const qs = new URLSearchParams();
+  qs.set('preset', presetEl.value);
+  controls.forEach((c) => qs.set('r-' + c.id, document.getElementById('r-' + c.id).value));
+  history.replaceState(null, '', `?${qs.toString()}`);
+}
+presetEl.addEventListener('change', () => { applyPreset(presetEl.value); render(); syncUrl(); });
+controls.forEach((c) => {
+  const el = document.getElementById('r-' + c.id);
+  el.addEventListener('input', () => { render(); syncUrl(); });
+  el.addEventListener('change', () => { render(); syncUrl(); });
+});
+render();
+</script>
+</body></html>

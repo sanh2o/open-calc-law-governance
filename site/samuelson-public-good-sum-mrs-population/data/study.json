@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1604,
+    "slug": "samuelson-public-good-sum-mrs-population",
+    "title": "Samuelson Public Good Rule: Why Optimal Park & Defense Budgets Grow With Population",
+    "question": "If 10,000 citizens each enjoy a non-rival park, why does the optimal budget sum every person's willingness to pay instead of equating one buyer's value to cost?",
+    "parent": "KarKaaran",
+    "section": "EK",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Village (N=100)",
+      "popN": 100,
+      "indivVal": 2,
+      "unitCost": 10
+    },
+    {
+      "name": "Town (N=500)",
+      "popN": 500,
+      "indivVal": 2,
+      "unitCost": 10
+    },
+    {
+      "name": "Small City (1,000)",
+      "popN": 1000,
+      "indivVal": 2,
+      "unitCost": 10
+    },
+    {
+      "name": "Metro (10,000)",
+      "popN": 10000,
+      "indivVal": 2,
+      "unitCost": 10
+    },
+    {
+      "name": "High Value ($5/head)",
+      "popN": 1000,
+      "indivVal": 5,
+      "unitCost": 10
+    },
+    {
+      "name": "Costly Infra ($40)",
+      "popN": 1000,
+      "indivVal": 2,
+      "unitCost": 40
+    }
+  ]
+}

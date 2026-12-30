@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1610,
+    "slug": "rothschild-stiglitz-insurance-screening-deduct",
+    "title": "Rothschild–Stiglitz Deductibles: Why Insurers Use Co-Pays to Separate Low-Risk Drivers",
+    "question": "If insurers cannot tell cautious drivers from reckless ones, why does every separating menu force safe drivers to accept a partial deductible?",
+    "parent": "VidhiAtlas",
+    "section": "EK",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Gap 10% vs 40%",
+      "pLowPct": 10,
+      "pHighPct": 40,
+      "lossK": 10
+    },
+    {
+      "name": "Closer (15% vs 30%)",
+      "pLowPct": 15,
+      "pHighPct": 30,
+      "lossK": 10
+    },
+    {
+      "name": "Extreme (5% vs 50%)",
+      "pLowPct": 5,
+      "pHighPct": 50,
+      "lossK": 10
+    },
+    {
+      "name": "Tiny Gap (18% vs 22%)",
+      "pLowPct": 18,
+      "pHighPct": 22,
+      "lossK": 10
+    },
+    {
+      "name": "Catastrophic ($50k)",
+      "pLowPct": 10,
+      "pHighPct": 40,
+      "lossK": 50
+    },
+    {
+      "name": "Moderate (10% vs 25%)",
+      "pLowPct": 10,
+      "pHighPct": 25,
+      "lossK": 10
+    }
+  ]
+}

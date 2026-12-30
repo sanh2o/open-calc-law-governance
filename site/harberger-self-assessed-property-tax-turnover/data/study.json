@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1602,
+    "slug": "harberger-self-assessed-property-tax-turnover",
+    "title": "Harberger Self-Assessed Tax: Exact Optimal Tax Rate Balancing Honesty vs. Holdout",
+    "question": "If owners must name their own property price — pay tax τ on it AND sell to any buyer at that price — what tax rate maximizes honesty without causing constant forced sales?",
+    "parent": "KarKaaran",
+    "section": "EK",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low Tax (1%)",
+      "taxPct": 1,
+      "trueValM": 10,
+      "turnoverPct": 5
+    },
+    {
+      "name": "Moderate (3%)",
+      "taxPct": 3,
+      "trueValM": 10,
+      "turnoverPct": 5
+    },
+    {
+      "name": "Balanced (5%)",
+      "taxPct": 5,
+      "trueValM": 10,
+      "turnoverPct": 5
+    },
+    {
+      "name": "Aggressive (10%)",
+      "taxPct": 10,
+      "trueValM": 10,
+      "turnoverPct": 5
+    },
+    {
+      "name": "High Turnover (15%)",
+      "taxPct": 10,
+      "trueValM": 10,
+      "turnoverPct": 15
+    },
+    {
+      "name": "Prime Spectrum",
+      "taxPct": 8,
+      "trueValM": 50,
+      "turnoverPct": 8
+    }
+  ]
+}

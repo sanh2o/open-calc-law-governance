@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1609,
+    "slug": "mirrlees-top-marginal-income-tax-pareto-alpha",
+    "title": "Saez–Mirrlees Top Tax Rate: Exact Revenue-Peak Formula From Pareto Tail α & Elasticity e",
+    "question": "What exact top marginal income-tax rate hits the peak of the Laffer curve for earners in a Pareto tail?",
+    "parent": "KarKaaran",
+    "section": "EK",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Classic (α=1.5, e=0.25)",
+      "alpha": 1.5,
+      "elast": 0.25
+    },
+    {
+      "name": "Avoidance (e=0.50)",
+      "alpha": 1.5,
+      "elast": 0.5
+    },
+    {
+      "name": "Mobile (e=1.00)",
+      "alpha": 1.5,
+      "elast": 1.0
+    },
+    {
+      "name": "Fat Tail (α=1.2, e=0.25)",
+      "alpha": 1.2,
+      "elast": 0.25
+    },
+    {
+      "name": "Thin Tail (α=2.5, e=0.25)",
+      "alpha": 2.5,
+      "elast": 0.25
+    },
+    {
+      "name": "Inelastic (e=0.10)",
+      "alpha": 1.5,
+      "elast": 0.1
+    }
+  ]
+}

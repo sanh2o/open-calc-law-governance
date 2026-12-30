@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1603,
+    "slug": "nordhaus-optimal-patent-life-rd-elasticity",
+    "title": "Nordhaus Optimal Patent Life: Why Easy-to-Find Inventions Deserve Shorter Monopolies",
+    "question": "What exact patent duration maximizes net social welfare by balancing extra R&D breakthroughs against years of monopoly deadweight loss?",
+    "parent": "VidhiAtlas",
+    "section": "EK",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Hard R&D (β=0.10)",
+      "rdBeta": 0.1,
+      "discPct": 6,
+      "demandElast": 1.0
+    },
+    {
+      "name": "Classic (β=0.25)",
+      "rdBeta": 0.25,
+      "discPct": 6,
+      "demandElast": 1.0
+    },
+    {
+      "name": "Easy R&D (β=0.50)",
+      "rdBeta": 0.5,
+      "discPct": 6,
+      "demandElast": 1.0
+    },
+    {
+      "name": "High Discount (10%)",
+      "rdBeta": 0.25,
+      "discPct": 10,
+      "demandElast": 1.0
+    },
+    {
+      "name": "Inelastic Drug (0.5)",
+      "rdBeta": 0.25,
+      "discPct": 6,
+      "demandElast": 0.5
+    },
+    {
+      "name": "Elastic Gadget (2.0)",
+      "rdBeta": 0.25,
+      "discPct": 6,
+      "demandElast": 2.0
+    }
+  ]
+}

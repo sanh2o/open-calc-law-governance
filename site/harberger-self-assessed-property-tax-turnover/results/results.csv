@@ -1,0 +1,7 @@
+name,taxPct,trueValM,turnoverPct,bidValM,annualTaxK,sellProbPct,reportRatioPct
+"Low Tax (1%)",1,10,5,14,140,1.0000000000000009,140
+"Moderate (3%)",3,10,5,12,360,3.0000000000000004,120
+"Balanced (5%)",5,10,5,10,500,5,100
+"Aggressive (10%)",10,10,5,5,500,10,50
+"High Turnover (15%)",10,10,15,11.666666666666664,1166.6666666666665,10.000000000000005,116.66666666666666
+"Prime Spectrum",8,50,8,50,4000,8,100

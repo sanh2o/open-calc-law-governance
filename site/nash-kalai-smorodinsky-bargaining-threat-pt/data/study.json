@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1608,
+    "slug": "nash-kalai-smorodinsky-bargaining-threat-pt",
+    "title": "Nash vs. Kalai–Smorodinsky Bargaining: How Threat Points Split a Joint Surplus",
+    "question": "If walking away pays Partner A $40 and Partner B $10 out of a $100 joint deal, what exact split does Nash bargaining guarantee each partner?",
+    "parent": "VidhiAtlas",
+    "section": "EK",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Equal (0 / 0)",
+      "pie": 100,
+      "d1": 0,
+      "d2": 0
+    },
+    {
+      "name": "Strong BATNA (40/10)",
+      "pie": 100,
+      "d1": 40,
+      "d2": 10
+    },
+    {
+      "name": "Strong B (10 / 50)",
+      "pie": 100,
+      "d1": 10,
+      "d2": 50
+    },
+    {
+      "name": "Tiny Surplus (45/45)",
+      "pie": 100,
+      "d1": 45,
+      "d2": 45
+    },
+    {
+      "name": "Big Deal ($200, 40/10)",
+      "pie": 200,
+      "d1": 40,
+      "d2": 10
+    },
+    {
+      "name": "No Surplus (60/40)",
+      "pie": 100,
+      "d1": 60,
+      "d2": 40
+    }
+  ]
+}

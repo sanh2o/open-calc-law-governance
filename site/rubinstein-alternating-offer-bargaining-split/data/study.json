@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1607,
+    "slug": "rubinstein-alternating-offer-bargaining-split",
+    "title": "Rubinstein Bargaining: Exact Advantage of Making the First Offer & Being More Patient",
+    "question": "If two parties take turns proposing how to split $100 with impatience discounts δ₁ and δ₂, what exact split is accepted immediately in round 1?",
+    "parent": "VidhiAtlas",
+    "section": "EK",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Equal (0.90/0.90)",
+      "d1": 0.9,
+      "d2": 0.9
+    },
+    {
+      "name": "Very Patient (0.98)",
+      "d1": 0.98,
+      "d2": 0.98
+    },
+    {
+      "name": "P1 Impatient (0.8/0.95)",
+      "d1": 0.8,
+      "d2": 0.95
+    },
+    {
+      "name": "P2 Impatient (0.95/0.8)",
+      "d1": 0.95,
+      "d2": 0.8
+    },
+    {
+      "name": "Fast Shrink (0.5/0.5)",
+      "d1": 0.5,
+      "d2": 0.5
+    },
+    {
+      "name": "Stall Risk (0.6/0.9)",
+      "d1": 0.6,
+      "d2": 0.9
+    }
+  ]
+}
