@@ -1,0 +1,7 @@
+name,groupN,marginalVal,matchSubsidyPct,optimalG,nashG,provisionPct,freeRideGapPct
+"2 Neighbors",2,50,0,100,50,0.5,0.5
+"5-Home Cul-de-sac",5,50,0,250,50,0.2,0.8
+"20-Unit Building",20,50,0,1000,50,0.05,0.95
+"100-Home Ward",100,50,0,5000,50,0.01,0.99
+"100-Home (50% Match)",100,50,50,5000,100,0.02,0.98
+"100-Home (90% Match)",100,50,90,5000,500.0000000000001,0.10000000000000002,0.9

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1401,
+    "slug": "weitzman-prices-vs-quantities-slope-wedge",
+    "title": "Weitzman Prices vs. Quantities: Why Steep Damage Favors Caps While Flat Damage Favors Taxes",
+    "question": "When regulators are unsure how much pollution abatement really costs, by how much does a carbon tax beat a cap-and-trade permit market — or reverse into a catastrophic mistake?",
+    "parent": "VidhiAtlas",
+    "section": "DQ",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Carbon (Flat Dmg)",
+      "macSlope": 10,
+      "mdSlope": -2,
+      "costSigma": 8
+    },
+    {
+      "name": "Balanced Slopes",
+      "macSlope": 10,
+      "mdSlope": -10,
+      "costSigma": 8
+    },
+    {
+      "name": "NOx Smog (Steep)",
+      "macSlope": 10,
+      "mdSlope": -18,
+      "costSigma": 8
+    },
+    {
+      "name": "Toxic Cliff",
+      "macSlope": 10,
+      "mdSlope": -25,
+      "costSigma": 8
+    },
+    {
+      "name": "High Uncertainty",
+      "macSlope": 10,
+      "mdSlope": -2,
+      "costSigma": 14
+    },
+    {
+      "name": "Very Steep MAC",
+      "macSlope": 20,
+      "mdSlope": -4,
+      "costSigma": 10
+    }
+  ]
+}

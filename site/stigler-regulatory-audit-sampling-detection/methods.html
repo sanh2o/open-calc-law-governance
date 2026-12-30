@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Regulatory Audit Sample Sizing: How Many Inspections Guarantee 95% Detection?</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1408</div>
+  <h1>How Regulatory Audit Sample Sizing: How Many Inspections Guarantee 95% Detection? is computed</h1>
+  <p class="thesis">Exact infinite-population binomial zero-failure sample-size formula for regulatory compliance testing.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">P(≥1 catch) = 1 − (1 − p)^n   |   n_req = ⌈ln(1 − C) / ln(1 − p)⌉   |   Rule of 3 ≈ 3 / p</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Stigler, G. J. (1970), Journal of Political Economy:</strong> The Optimum Enforcement of Laws, 78(3), 526–536.</li><li><strong>ISO 2859-1 / ANSI Z1.4:</strong> Sampling procedures for inspection by attributes.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes perfectly accurate inspections; false negatives during fieldwork require dividing p by test sensitivity.</li><li>Simple random sampling ignores strategic concealment by repeat violators who game predictable schedules.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Audit Sampling", "brandSub": "95% Detection Rule", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

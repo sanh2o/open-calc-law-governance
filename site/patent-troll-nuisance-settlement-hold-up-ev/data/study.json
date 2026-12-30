@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1403,
+    "slug": "patent-troll-nuisance-settlement-hold-up-ev",
+    "title": "Patent-Troll Nuisance Settlements: Why Companies Pay $150k to Settle a 5%-Win Lawsuit",
+    "question": "If a weak patent assertion has only a 5% chance of winning $500k in court, why is it still financially rational for a defendant to settle for $150k?",
+    "parent": "VidhiAtlas",
+    "section": "DQ",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "GB"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Classic Nuisance",
+      "winProb": 0.05,
+      "damagesK": 500,
+      "defCostK": 400
+    },
+    {
+      "name": "Zero-Merit Bluff",
+      "winProb": 0.01,
+      "damagesK": 500,
+      "defCostK": 400
+    },
+    {
+      "name": "Startup Squeeze",
+      "winProb": 0.08,
+      "damagesK": 800,
+      "defCostK": 750
+    },
+    {
+      "name": "High-Stakes Trial",
+      "winProb": 0.25,
+      "damagesK": 5000,
+      "defCostK": 2500
+    },
+    {
+      "name": "Fee-Shifting (Loser)",
+      "winProb": 0.05,
+      "damagesK": 500,
+      "defCostK": 200
+    },
+    {
+      "name": "IPR Early Kill",
+      "winProb": 0.05,
+      "damagesK": 500,
+      "defCostK": 120
+    }
+  ]
+}

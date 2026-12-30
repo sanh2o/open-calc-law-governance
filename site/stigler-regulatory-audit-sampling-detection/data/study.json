@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1408,
+    "slug": "stigler-regulatory-audit-sampling-detection",
+    "title": "Regulatory Audit Sample Sizing: How Many Inspections Guarantee 95% Detection?",
+    "question": "If 5% of regulated factories quietly violate emissions or food-safety rules, how many random inspections must an agency run to be 95% sure it catches at least one?",
+    "parent": "ExecutableStandards",
+    "section": "DQ",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "10% Defect (95% Conf)",
+      "defectRatePct": 10,
+      "confidencePct": 95,
+      "budgetN": 30
+    },
+    {
+      "name": "5% Defect (95% Conf)",
+      "defectRatePct": 5,
+      "confidencePct": 95,
+      "budgetN": 59
+    },
+    {
+      "name": "2% Defect (95% Conf)",
+      "defectRatePct": 2,
+      "confidencePct": 95,
+      "budgetN": 100
+    },
+    {
+      "name": "1% Defect (95% Conf)",
+      "defectRatePct": 1,
+      "confidencePct": 95,
+      "budgetN": 100
+    },
+    {
+      "name": "5% Defect (99% Conf)",
+      "defectRatePct": 5,
+      "confidencePct": 99,
+      "budgetN": 59
+    },
+    {
+      "name": "0.5% Rare (95% Conf)",
+      "defectRatePct": 0.5,
+      "confidencePct": 95,
+      "budgetN": 200
+    }
+  ]
+}

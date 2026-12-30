@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1405,
+    "slug": "tiebout-jurisdiction-sorting-local-tax-exit",
+    "title": "Tiebout Foot-Voting Tax Exit: When a 1% Municipal Tax Hike Shrinks Net Revenue",
+    "question": "If mobile households and firms relocate whenever local taxes exceed public service benefits plus moving cost, when does raising city tax rates actually cause total tax revenue to DROP?",
+    "parent": "KarKaaran",
+    "section": "DQ",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CA",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sticky Core City",
+      "taxRatePct": 12,
+      "exitElasticity": 2.5,
+      "serviceReturn": 0.4
+    },
+    {
+      "name": "Competitive Suburb",
+      "taxRatePct": 18,
+      "exitElasticity": 6.0,
+      "serviceReturn": 0.3
+    },
+    {
+      "name": "High-Service Hub",
+      "taxRatePct": 22,
+      "exitElasticity": 4.0,
+      "serviceReturn": 0.8
+    },
+    {
+      "name": "Border Tax Haven",
+      "taxRatePct": 8,
+      "exitElasticity": 9.0,
+      "serviceReturn": 0.2
+    },
+    {
+      "name": "Over-Taxed City",
+      "taxRatePct": 25,
+      "exitElasticity": 6.0,
+      "serviceReturn": 0.2
+    },
+    {
+      "name": "Pure Benefit Fee",
+      "taxRatePct": 15,
+      "exitElasticity": 5.0,
+      "serviceReturn": 1.0
+    }
+  ]
+}

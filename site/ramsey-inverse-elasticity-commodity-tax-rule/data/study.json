@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1402,
+    "slug": "ramsey-inverse-elasticity-commodity-tax-rule",
+    "title": "Ramsey Optimal Commodity Tax: Why Taxing Salt Cuts Deadweight Loss Below Uniform VAT",
+    "question": "If a government must raise the same tax revenue from elastic luxuries and inelastic necessities, how much efficiency does the Ramsey inverse-elasticity rule save over a flat sales tax?",
+    "parent": "KarKaaran",
+    "section": "DQ",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "GB",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Salt vs Dining",
+      "eInelastic": 0.25,
+      "eElastic": 1.5,
+      "flatRatePct": 15
+    },
+    {
+      "name": "Fuel vs Travel",
+      "eInelastic": 0.4,
+      "eElastic": 1.6,
+      "flatRatePct": 18
+    },
+    {
+      "name": "Pharma vs Tech",
+      "eInelastic": 0.2,
+      "eElastic": 2.0,
+      "flatRatePct": 12
+    },
+    {
+      "name": "Moderate Gap",
+      "eInelastic": 0.6,
+      "eElastic": 1.2,
+      "flatRatePct": 15
+    },
+    {
+      "name": "Near Equal",
+      "eInelastic": 0.9,
+      "eElastic": 1.0,
+      "flatRatePct": 15
+    },
+    {
+      "name": "High VAT (25%)",
+      "eInelastic": 0.3,
+      "eElastic": 1.8,
+      "flatRatePct": 25
+    }
+  ]
+}

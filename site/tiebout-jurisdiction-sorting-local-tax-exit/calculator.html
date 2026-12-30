@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Tiebout Foot-Voting Tax Exit: When a 1% Municipal Tax Hike Shrinks Net Revenue</title>
+<meta name="description" content="Model municipal tax-base exodus and the local Laffer peak">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1405 · Law, Governance, Regulatory &amp; Institutional Math VI</div>
+  <h1>Model municipal tax-base exodus and the local Laffer peak</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+    <div class="ctl"><label>Scenario preset</label><select id="preset"></select></div>
+    <div class="ctl"><label>Local tax rate (%) <span class="v" id="l-taxRatePct"></span></label><input id="r-taxRatePct" type="range" min="2" max="40" step="1" value="18"></div>
+<div class="ctl"><label>Relocation elasticity η <span class="v" id="l-exitElasticity"></span></label><input id="r-exitElasticity" type="range" min="1" max="12" step="0.5" value="6"></div>
+<div class="ctl"><label>Public service value ratio <span class="v" id="l-serviceReturn"></span></label><input id="r-serviceReturn" type="range" min="0" max="1" step="0.1" value="0.3"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Municipal revenue index vs. local tax rate (%)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "Tiebout Exit", "brandSub": "Foot-Voting Tax Base", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math &middot; URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const controls = [{"id": "taxRatePct", "label": "Local tax rate (%)", "min": 2, "max": 40, "step": 1, "value": 18, "unit": "%"}, {"id": "exitElasticity", "label": "Relocation elasticity \u03b7", "min": 1, "max": 12, "step": 0.5, "value": 6, "unit": ""}, {"id": "serviceReturn", "label": "Public service value ratio", "min": 0, "max": 1, "step": 0.1, "value": 0.3, "unit": ""}];
+const calcKpis = [{"key": "revIndex", "label": "Revenue Index", "fmt": "n2", "suffix": "", "cls": "good"}, {"key": "retainedBase", "label": "Retained Tax Base", "fmt": "pct1", "suffix": "", "cls": "warn"}, {"key": "baseLossPct", "label": "Base Exodus", "fmt": "pct1", "suffix": "", "cls": "bad"}, {"key": "peakRatePct", "label": "Peak Rev Rate", "fmt": "n1", "suffix": "%", "cls": ""}];
+const sweep = {"param": "taxRatePct", "label": "Local tax rate (%)", "n": 24, "out_key": "revIndex", "out_fmt": "n2", "out_suffix": ""};
+const presetEl = document.getElementById('preset');
+data.scenarios.forEach((sc, idx) => {
+  const opt = document.createElement('option');
+  opt.value = String(idx);
+  opt.textContent = sc.name;
+  presetEl.appendChild(opt);
+});
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const params = new URLSearchParams(location.search);
+if (params.has('preset') && [...presetEl.options].some((o) => o.value === params.get('preset'))) {
+  presetEl.value = params.get('preset');
+}
+function applyPreset(idx) {
+  const sc = data.scenarios[Number(idx)] || data.scenarios[0];
+  controls.forEach((c) => {
+    const el = document.getElementById('r-' + c.id);
+    if (el && sc[c.id] != null) el.value = String(sc[c.id]);
+  });
+}
+applyPreset(presetEl.value);
+controls.forEach((c) => {
+  const el = document.getElementById('r-' + c.id);
+  const key = 'r-' + c.id;
+  if (params.has(key) && Number.isFinite(Number(params.get(key)))) {
+    const num = Number(params.get(key));
+    el.value = String(Math.min(Number(el.max), Math.max(Number(el.min), num)));
+  }
+});
+function readInputs() {
+  const obj = {};
+  controls.forEach((c) => {
+    const el = document.getElementById('r-' + c.id);
+    obj[c.id] = Number(el.value);
+    document.getElementById('l-' + c.id).textContent = `${el.value}${c.unit || ''}`;
+  });
+  return obj;
+}
+function render() {
+  const inp = readInputs();
+  const out = compute(inp);
+  document.getElementById('ck').innerHTML = calcKpis.map((k) => {
+    const v = fmtVal(out[k.key], k.fmt) + (k.suffix || '');
+    return `<div class="kpi ${k.cls || ''}"><b>${v}</b><span>${k.label}</span></div>`;
+  }).join('');
+  document.getElementById('cc-note').textContent = `Sweeping ${sweep.label} while holding other sliders at current values. Red marker = your active setting.`;
+  const cDef = controls.find((c) => c.id === sweep.param) || controls[0];
+  const lo = Number(cDef.min), hi = Number(cDef.max), steps = sweep.n || 24;
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const xv = lo + (hi - lo) * (i / steps);
+    const o = compute({ ...inp, [cDef.id]: xv });
+    const yv = Number(o[sweep.out_key]);
+    pts.push([xv, isFinite(yv) ? yv : 0]);
+  }
+  const curY = Number(out[sweep.out_key]) || 0;
+  const ys = pts.map((p) => p[1]).concat([curY]);
+  const yMin = Math.min(0, ...ys), yMax = Math.max(1e-6, ...ys) * 1.12;
+  const host = clear(document.getElementById('cc'));
+  const W = 560, H = 205, sx = scale(lo, hi, 56, W - 24), sy = scale(yMin, yMax, H - 30, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 56, y1: sy(0), x2: W - 24, y2: sy(0), stroke: COL.line2 }, g);
+  svg('line', { x1: 56, y1: 20, x2: 56, y2: H - 30, stroke: COL.line }, g);
+  const dPath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(' ');
+  svg('path', { d: dPath, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(inp[cDef.id]), cy: sy(curY), r: 5.5, fill: COL.terra, stroke: '#fff', 'stroke-width': 1.5 }, g);
+  text(g, 56, H - 10, `${lo}${cDef.unit || ''}`, { 'font-size': 10, fill: COL.muted });
+  text(g, W - 24, H - 10, `${hi}${cDef.unit || ''}`, { 'text-anchor': 'end', 'font-size': 10, fill: COL.muted });
+  text(g, W / 2, H - 10, sweep.label, { 'text-anchor': 'middle', 'font-size': 10, fill: COL.ink2 });
+  text(g, 50, 26, fmtVal(yMax, sweep.out_fmt) + (sweep.out_suffix || ''), { 'text-anchor': 'end', 'font-size': 9.5, fill: COL.muted });
+  text(g, 50, H - 30, fmtVal(yMin, sweep.out_fmt) + (sweep.out_suffix || ''), { 'text-anchor': 'end', 'font-size': 9.5, fill: COL.muted });
+}
+function syncUrl() {
+  const qs = new URLSearchParams();
+  qs.set('preset', presetEl.value);
+  controls.forEach((c) => qs.set('r-' + c.id, document.getElementById('r-' + c.id).value));
+  history.replaceState(null, '', `?${qs.toString()}`);
+}
+presetEl.addEventListener('change', () => { applyPreset(presetEl.value); render(); syncUrl(); });
+controls.forEach((c) => {
+  const el = document.getElementById('r-' + c.id);
+  el.addEventListener('input', () => { render(); syncUrl(); });
+  el.addEventListener('change', () => { render(); syncUrl(); });
+});
+render();
+</script>
+</body></html>

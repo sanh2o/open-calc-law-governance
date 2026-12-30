@@ -1,0 +1,7 @@
+name,cheatGain,detectProb,fine,expectedPenalty,netCheatEv,minFineNeeded,minDetectNeeded
+"Unmonitored Commons",40,0.05,100,5,35,800,0.4
+"Weak Peer Watch",40,0.15,150,22.5,17.5,266.6666666666667,0.26666666666666666
+"Exact Tipping Point",40,0.25,160,40,0,160,0.25
+"Strong Graduated",40,0.35,220,77,-37,114.28571428571429,0.18181818181818182
+"High-Value Timber",120,0.2,400,80,40,600,0.3
+"Community Canal",25,0.4,120,48,-23,62.5,0.20833333333333334

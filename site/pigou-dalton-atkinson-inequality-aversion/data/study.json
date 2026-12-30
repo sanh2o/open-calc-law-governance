@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1406,
+    "slug": "pigou-dalton-atkinson-inequality-aversion",
+    "title": "Atkinson Inequality Index: How Value Judgments Turn One Distribution Into 6% vs. 44% Loss",
+    "question": "If you hold a country's exact income distribution fixed, how much 'wasted welfare' does the Atkinson index report as society's inequality aversion ε rises from 0.5 to 3.0?",
+    "parent": "VidhiAtlas",
+    "section": "DQ",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low Aversion (ε=0.5)",
+      "epsilon": 0.5,
+      "bottomSharePct": 5,
+      "topSharePct": 46
+    },
+    {
+      "name": "Balanced (ε=1.0)",
+      "epsilon": 1.0,
+      "bottomSharePct": 5,
+      "topSharePct": 46
+    },
+    {
+      "name": "Strong (ε=2.0)",
+      "epsilon": 2.0,
+      "bottomSharePct": 5,
+      "topSharePct": 46
+    },
+    {
+      "name": "Rawlsian (ε=3.0)",
+      "epsilon": 3.0,
+      "bottomSharePct": 5,
+      "topSharePct": 46
+    },
+    {
+      "name": "Nordic Shares (ε=1.5)",
+      "epsilon": 1.5,
+      "bottomSharePct": 9,
+      "topSharePct": 34
+    },
+    {
+      "name": "Polarized (ε=1.5)",
+      "epsilon": 1.5,
+      "bottomSharePct": 3,
+      "topSharePct": 55
+    }
+  ]
+}

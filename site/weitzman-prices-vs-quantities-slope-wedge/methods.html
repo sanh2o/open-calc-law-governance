@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Weitzman Prices vs. Quantities: Why Steep Damage Favors Caps While Flat Damage Favors Taxes</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1401</div>
+  <h1>How Weitzman Prices vs. Quantities: Why Steep Damage Favors Caps While Flat Damage Favors Taxes is computed</h1>
+  <p class="thesis">Exact second-order Taylor approximation of expected deadweight loss difference between a Pigouvian price instrument and a binding quantity cap.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Δ = E[W(tax) − W(cap)] = (σ² / (2·c²)) · (c + b)   where b &lt; 0,  tax_loss = σ²/(2c),  cap_loss = σ²|b|/(2c²)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Weitzman, M. L. (1974), Review of Economic Studies:</strong> Prices vs. Quantities, 41(4), 477–491.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes uncorrelated shocks between marginal benefit and marginal cost curves; strong correlation can flip the optimal rule.</li><li>Static one-period quadratic expansion ignores banking, borrowing, and dynamic innovation incentives.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Weitzman Rule", "brandSub": "Tax vs Cap Wedge", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

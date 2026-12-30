@@ -1,0 +1,7 @@
+name,winProb,damagesK,defCostK,maxSettleDef,minSettlePl,corridor,midpoint,nuisanceShare
+"Classic Nuisance",0.05,500,400,425,0,425,212.5,0.9411764705882353
+"Zero-Merit Bluff",0.01,500,400,405,0,405,202.5,0.9876543209876543
+"Startup Squeeze",0.08,800,750,814,0,814,407,0.9213759213759214
+"High-Stakes Trial",0.25,5000,2500,3750,625,3125,2187.5,0.6666666666666666
+"Fee-Shifting (Loser)",0.05,500,200,225,0,225,112.5,0.8888888888888888
+"IPR Early Kill",0.05,500,120,145,0,145,72.5,0.8275862068965517

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1409,
+    "slug": "lindahl-voluntary-public-good-free-ride-gap",
+    "title": "Public-Good Free-Rider Collapse: Why 100 People Provide 1% of the Optimal Park Budget",
+    "question": "If N neighbors share a non-excludable public good (streetlights, levees, open-source code) with logarithmic utility, how badly does voluntary contribution fall short as group size N explodes?",
+    "parent": "KarKaaran",
+    "section": "DQ",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "2 Neighbors",
+      "groupN": 2,
+      "marginalVal": 50,
+      "matchSubsidyPct": 0
+    },
+    {
+      "name": "5-Home Cul-de-sac",
+      "groupN": 5,
+      "marginalVal": 50,
+      "matchSubsidyPct": 0
+    },
+    {
+      "name": "20-Unit Building",
+      "groupN": 20,
+      "marginalVal": 50,
+      "matchSubsidyPct": 0
+    },
+    {
+      "name": "100-Home Ward",
+      "groupN": 100,
+      "marginalVal": 50,
+      "matchSubsidyPct": 0
+    },
+    {
+      "name": "100-Home (50% Match)",
+      "groupN": 100,
+      "marginalVal": 50,
+      "matchSubsidyPct": 50
+    },
+    {
+      "name": "100-Home (90% Match)",
+      "groupN": 100,
+      "marginalVal": 50,
+      "matchSubsidyPct": 90
+    }
+  ]
+}

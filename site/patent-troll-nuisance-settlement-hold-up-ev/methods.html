@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Patent-Troll Nuisance Settlements: Why Companies Pay $150k to Settle a 5%-Win Lawsuit</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1403</div>
+  <h1>How Patent-Troll Nuisance Settlements: Why Companies Pay $150k to Settle a 5%-Win Lawsuit is computed</h1>
+  <p class="thesis">Standard risk-neutral Bebchuk/Shavell asymmetric litigation bargaining model assuming plaintiff assertion cost equals 25% of defendant discovery cost.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">S_max = p·D + C_def  |  S_min = max(0, p·D − 0.25·C_def)  |  nuisanceShare = C_def / S_max</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Rosenberg, D. &amp; Shavell, S. (1985), Int. Rev. Law &amp; Econ.:</strong> A Model in Which Suits Are Brought for Their Nuisance Value, 5(1), 3–13.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes one-shot risk-neutral players; ignores repeat-player reputation deterrence and counterclaims.</li><li>Plaintiff fee share (0.25×) is illustrative and varies widely with contingency arrangements.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Nuisance Suit", "brandSub": "Hold-Up EV Corridor", "repo": "https://github.com/sanh2o/open-calc-law-governance", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

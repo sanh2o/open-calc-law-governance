@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-law-governance",
   "theme": "Law, tax & governance",
-  "title": "Law, Tax & Governance Studies (90)",
-  "count": 90,
+  "title": "Law, Tax & Governance Studies (100)",
+  "count": 100,
   "studies": [
     {
       "num": 165,
@@ -2380,6 +2380,276 @@
       "tone": "teal",
       "status": "published",
       "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1401,
+      "slug": "weitzman-prices-vs-quantities-slope-wedge",
+      "chunk": 131,
+      "section": "DQ",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+      "title": "Weitzman Prices vs. Quantities: Why Steep Damage Favors Caps While Flat Damage Favors Taxes",
+      "question": "When regulators are unsure how much pollution abatement really costs, by how much does a carbon tax beat a cap-and-trade permit market — or reverse into a catastrophic mistake?",
+      "hook": "Weitzman's 1974 wedge Δ = (σ²/2C''²)(C''+B'') flips sign strictly where",
+      "key_stat": "Weitzman's (1974) exact quadratic welfare advantage Δ = (σ² / 2·c²)·(c + b) shows taxes beat caps whenever marginal abatement cost slope c exceeds marginal damage slope |b|: at c = 10, b = −2, σ = 8, a carbon tax saves 2.56 welfare units per period — whereas for a toxic threshold (b = −25), caps win massively by +4.80 units!",
+      "blurb": "Exact Weitzman (1974) comparative-advantage calculator comparing Pigouvian tax vs. cap-and-trade welfare loss under marginal abatement cost uncertainty.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1402,
+      "slug": "ramsey-inverse-elasticity-commodity-tax-rule",
+      "chunk": 131,
+      "section": "DQ",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+      "title": "Ramsey Optimal Commodity Tax: Why Taxing Salt Cuts Deadweight Loss Below Uniform VAT",
+      "question": "If a government must raise the same tax revenue from elastic luxuries and inelastic necessities, how much efficiency does the Ramsey inverse-elasticity rule save over a flat sales tax?",
+      "hook": "Ramsey optimal rates satisfy t_i/(1+t_i) = λ/|ε_i|, cutting total",
+      "key_stat": "Under Ramsey's inverse-elasticity rule t_i / (1 + t_i) = λ / |ε_i|, taxing an inelastic necessity (|ε| = 0.25) at 6× the rate of an elastic luxury (|ε| = 1.5) raises identical revenue while slashing deadweight-loss inefficiency by 51% compared with a flat uniform VAT — revealing the brutal equity-vs-efficiency clash of tax policy!",
+      "blurb": "Exact two-good Ramsey optimal commodity-tax calculator comparing deadweight loss between inverse-elasticity rates and a revenue-neutral uniform VAT.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "GB",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1403,
+      "slug": "patent-troll-nuisance-settlement-hold-up-ev",
+      "chunk": 131,
+      "section": "DQ",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+      "title": "Patent-Troll Nuisance Settlements: Why Companies Pay $150k to Settle a 5%-Win Lawsuit",
+      "question": "If a weak patent assertion has only a 5% chance of winning $500k in court, why is it still financially rational for a defendant to settle for $150k?",
+      "hook": "Asymmetric defense fees turn low-merit suits into positive-EV hold-ups",
+      "key_stat": "Because defendants face $400k+ in discovery costs even to win, a defendant's rational maximum settlement is p·D + C_def = $425k — while a contingency-fee plaintiff accepts as little as $25k! At a 5% win chance, settling for $150k beats fighting in court by $275k in expected cash.",
+      "blurb": "Asymmetric litigation-cost settlement corridor calculator quantifying expected defense cost, plaintiff walk-away value, and nuisance-suit hold-up surplus.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "GB"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1404,
+      "slug": "myerson-satterthwaite-bilateral-trade-impasse",
+      "chunk": 131,
+      "section": "DQ",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+      "title": "Myerson–Satterthwaite Impossibility: Why Private Info Kills 25% of Profitable Deals",
+      "question": "If a seller values an asset uniformly between $0 and $100 and a buyer values it between $0 and $100, why can NO bargaining mechanism ever complete all profitable trades?",
+      "hook": "Chatterjee–Samuelson double auctions lose exactly 1/6 (16.7%) of",
+      "key_stat": "Under uniform [0, 100] private valuations, the optimal Myerson–Satterthwaite double auction only trades when Buyer ≥ Seller + 25 — leaving 43.75% (7/16) of all mutually profitable deals dead on the table and destroying exactly 15.625% (5/32) of total possible gains from trade!",
+      "blurb": "Exact Myerson–Satterthwaite bilateral-bargaining efficiency calculator showing deadweight trade loss across valuation overlap and buyer–seller spread.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1405,
+      "slug": "tiebout-jurisdiction-sorting-local-tax-exit",
+      "chunk": 131,
+      "section": "DQ",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+      "title": "Tiebout Foot-Voting Tax Exit: When a 1% Municipal Tax Hike Shrinks Net Revenue",
+      "question": "If mobile households and firms relocate whenever local taxes exceed public service benefits plus moving cost, when does raising city tax rates actually cause total tax revenue to DROP?",
+      "hook": "At moving elasticity η, the revenue-maximizing municipal tax hits",
+      "key_stat": "When relocating across municipal borders carries elasticity η, local revenue peaks at t* = 1/η: in a metro where tax-base elasticity hits η = 6.0 (high-mobility suburbs), any property/wage tax above 16.7% triggers net foot-voting exodus — shrinking revenue even as statutory rates rise!",
+      "blurb": "Local fiscal-competition and Tiebout sorting calculator modeling mobile tax-base shrinkage, moving-cost friction, and net municipal revenue.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CA",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1406,
+      "slug": "pigou-dalton-atkinson-inequality-aversion",
+      "chunk": 131,
+      "section": "DQ",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+      "title": "Atkinson Inequality Index: How Value Judgments Turn One Distribution Into 6% vs. 44% Loss",
+      "question": "If you hold a country's exact income distribution fixed, how much 'wasted welfare' does the Atkinson index report as society's inequality aversion ε rises from 0.5 to 3.0?",
+      "hook": "Atkinson's equally distributed equivalent income drops sharply as",
+      "key_stat": "For the exact same 5-quintile income shares [5%, 10%, 15%, 24%, 46%], an Atkinson aversion of ε = 0.5 sees only a 13.7% welfare loss — whereas ε = 2.0 (strong concern for the poorest fifth) sees a massive 38.7% loss, proving society's 'inequality metric' encodes ethics, not just data!",
+      "blurb": "Exact Atkinson inequality index A(ε) and equally distributed equivalent income calculator across 5 income quintiles and inequality-aversion parameter ε.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1407,
+      "slug": "ostrom-common-pool-sanction-cooperation-tip",
+      "chunk": 131,
+      "section": "DQ",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+      "title": "Ostrom Common-Pool Cooperation: How a Tiny Fine Turns Tragedy Into Self-Governance",
+      "question": "In a shared fishery, aquifer, or irrigation canal, what exact monitoring probability and graduated sanction flips rational over-extractors into stable cooperators?",
+      "hook": "Defection turns unprofitable the instant p_detect × fine exceeds",
+      "key_stat": "Over-extracting a shared aquifer yields an extra +$40/season gain — yet you don't need police on every well: with just a 25% peer-monitoring detection rate (p = 0.25), a modest graduated fine of $160 drives expected poaching payoff negative, stabilizing Ostrom self-governance without privatization!",
+      "blurb": "Ostrom common-pool-resource game calculator solving the exact monitoring probability and graduated-sanction cliff preventing tragedy of the commons.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "NP",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1408,
+      "slug": "stigler-regulatory-audit-sampling-detection",
+      "chunk": 131,
+      "section": "DQ",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+      "title": "Regulatory Audit Sample Sizing: How Many Inspections Guarantee 95% Detection?",
+      "question": "If 5% of regulated factories quietly violate emissions or food-safety rules, how many random inspections must an agency run to be 95% sure it catches at least one?",
+      "hook": "The Rule of Three says n ≈ ln(1−C)/ln(1−p): catching a 5%",
+      "key_stat": "Under exact binomial sampling n = ⌈ln(1 − C) / ln(1 − p)⌉, catching a 5% non-compliance rate with 95% confidence requires exactly 59 random inspections (independent of whether there are 500 or 50,000 factories!) — while catching a rare 1% violator explodes to 299 inspections!",
+      "blurb": "Exact regulatory compliance audit sample-sizing calculator comparing binomial detection odds, Rule-of-Three scaling, and missed-violation risk.",
+      "parent": "ExecutableStandards",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1409,
+      "slug": "lindahl-voluntary-public-good-free-ride-gap",
+      "chunk": 131,
+      "section": "DQ",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+      "title": "Public-Good Free-Rider Collapse: Why 100 People Provide 1% of the Optimal Park Budget",
+      "question": "If N neighbors share a non-excludable public good (streetlights, levees, open-source code) with logarithmic utility, how badly does voluntary contribution fall short as group size N explodes?",
+      "hook": "In a symmetric Nash public-good game, voluntary provision stays",
+      "key_stat": "When N citizens share a public good under symmetric log utility u = a·ln(G) + (w − g_i), the Samuelson/Lindahl social optimum scales linearly as G* = N·a — while voluntary Nash contributions freeze permanently at G_Nash = a! At N = 100, free-riding leaves the community with just 1.0% of the optimal public good!",
+      "blurb": "Exact Samuelson–Lindahl vs. Nash voluntary-contribution calculator quantifying free-rider underprovision share across group size N.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1410,
+      "slug": "tullock-rent-seeking-contest-dissipation-pct",
+      "chunk": 131,
+      "section": "DQ",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+      "title": "Tullock Rent-Seeking Contests: Why Lobbyists Burn 90% of a $100M Monopoly Prize",
+      "question": "When N competing firms lobby or bid non-refundably for a $100M license or tariff exemption, what fraction of the prize gets completely wasted in rent-seeking spend?",
+      "hook": "In a symmetric Tullock contest, total lobbying spend equals",
+      "key_stat": "Under Tullock's exact contest success function p_i = x_i^r / Σ x_j^r, total socially wasted rent-seeking spend is D = r·(N − 1)/N of the prize: with N = 10 firms and proportional lottery odds (r = 1), lobbyists burn exactly 90% of the $100M prize just fighting over who gets it — leaving zero net gain when r > N/(N−1)!",
+      "blurb": "Exact symmetric Tullock rent-seeking contest calculator measuring equilibrium lobbying spend, total prize dissipation %, and expected net profit per bidder.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
       "tab_labels": [
         "Overview",
         "Calculator",

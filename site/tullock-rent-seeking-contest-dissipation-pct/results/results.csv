@@ -1,0 +1,7 @@
+name,biddersN,decisivenessR,prizeM,dissipation,totalSpendM,perFirmSpendM,netProfitPerFirmM
+"Duopoly (N=2, r=1)",2,1,100,0.5,50,25,25
+"4 Firms (N=4, r=1)",4,1,100,0.75,75,18.75,6.25
+"10 Firms (N=10, r=1)",10,1,100,0.9,90,9,1
+"Winner-Take-All (r=1.5)",3,1.5,100,1,100,33.333333333333336,0
+"Noisy Lottery (r=0.5)",10,0.5,100,0.45,45,4.5,5.5
+"Over-Dissipation Edge",10,1.1,100,0.99,99,9.9,0.1

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1404,
+    "slug": "myerson-satterthwaite-bilateral-trade-impasse",
+    "title": "Myerson–Satterthwaite Impossibility: Why Private Info Kills 25% of Profitable Deals",
+    "question": "If a seller values an asset uniformly between $0 and $100 and a buyer values it between $0 and $100, why can NO bargaining mechanism ever complete all profitable trades?",
+    "parent": "VidhiAtlas",
+    "section": "DQ",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Equal [0,100] Range",
+      "buyerShift": 0,
+      "wedgeFrac": 0.25,
+      "scaleK": 100
+    },
+    {
+      "name": "Strong Synergy (+20)",
+      "buyerShift": 20,
+      "wedgeFrac": 0.25,
+      "scaleK": 100
+    },
+    {
+      "name": "Weak Synergy (−10)",
+      "buyerShift": -10,
+      "wedgeFrac": 0.25,
+      "scaleK": 100
+    },
+    {
+      "name": "High Wedge (35%)",
+      "buyerShift": 0,
+      "wedgeFrac": 0.35,
+      "scaleK": 100
+    },
+    {
+      "name": "Low Info Friction",
+      "buyerShift": 0,
+      "wedgeFrac": 0.1,
+      "scaleK": 100
+    },
+    {
+      "name": "No Private Friction",
+      "buyerShift": 0,
+      "wedgeFrac": 0,
+      "scaleK": 100
+    }
+  ]
+}

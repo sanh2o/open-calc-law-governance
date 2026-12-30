@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1410,
+    "slug": "tullock-rent-seeking-contest-dissipation-pct",
+    "title": "Tullock Rent-Seeking Contests: Why Lobbyists Burn 90% of a $100M Monopoly Prize",
+    "question": "When N competing firms lobby or bid non-refundably for a $100M license or tariff exemption, what fraction of the prize gets completely wasted in rent-seeking spend?",
+    "parent": "VidhiAtlas",
+    "section": "DQ",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Duopoly (N=2, r=1)",
+      "biddersN": 2,
+      "decisivenessR": 1.0,
+      "prizeM": 100
+    },
+    {
+      "name": "4 Firms (N=4, r=1)",
+      "biddersN": 4,
+      "decisivenessR": 1.0,
+      "prizeM": 100
+    },
+    {
+      "name": "10 Firms (N=10, r=1)",
+      "biddersN": 10,
+      "decisivenessR": 1.0,
+      "prizeM": 100
+    },
+    {
+      "name": "Winner-Take-All (r=1.5)",
+      "biddersN": 3,
+      "decisivenessR": 1.5,
+      "prizeM": 100
+    },
+    {
+      "name": "Noisy Lottery (r=0.5)",
+      "biddersN": 10,
+      "decisivenessR": 0.5,
+      "prizeM": 100
+    },
+    {
+      "name": "Over-Dissipation Edge",
+      "biddersN": 10,
+      "decisivenessR": 1.1,
+      "prizeM": 100
+    }
+  ]
+}

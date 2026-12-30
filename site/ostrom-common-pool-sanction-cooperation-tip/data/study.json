@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1407,
+    "slug": "ostrom-common-pool-sanction-cooperation-tip",
+    "title": "Ostrom Common-Pool Cooperation: How a Tiny Fine Turns Tragedy Into Self-Governance",
+    "question": "In a shared fishery, aquifer, or irrigation canal, what exact monitoring probability and graduated sanction flips rational over-extractors into stable cooperators?",
+    "parent": "VidhiAtlas",
+    "section": "DQ",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "NP",
+      "US"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Unmonitored Commons",
+      "cheatGain": 40,
+      "detectProb": 0.05,
+      "fine": 100
+    },
+    {
+      "name": "Weak Peer Watch",
+      "cheatGain": 40,
+      "detectProb": 0.15,
+      "fine": 150
+    },
+    {
+      "name": "Exact Tipping Point",
+      "cheatGain": 40,
+      "detectProb": 0.25,
+      "fine": 160
+    },
+    {
+      "name": "Strong Graduated",
+      "cheatGain": 40,
+      "detectProb": 0.35,
+      "fine": 220
+    },
+    {
+      "name": "High-Value Timber",
+      "cheatGain": 120,
+      "detectProb": 0.2,
+      "fine": 400
+    },
+    {
+      "name": "Community Canal",
+      "cheatGain": 25,
+      "detectProb": 0.4,
+      "fine": 120
+    }
+  ]
+}
