@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1503,
+    "slug": "arrow-pratt-risk-aversion-certainty-equiv",
+    "title": "Arrow–Pratt Risk Premium: Exact Price of Uncertainty Under CRRA Utility",
+    "question": "How much guaranteed money will a household give up to avoid a coin-flip gamble — and why does the answer explode with risk aversion γ?",
+    "parent": "FinanceAtlas",
+    "section": "EA",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Risk Neutral (γ=0)",
+      "gamma": 0,
+      "shockPct": 20
+    },
+    {
+      "name": "Log Utility (γ=1)",
+      "gamma": 1,
+      "shockPct": 20
+    },
+    {
+      "name": "Moderate (γ=2)",
+      "gamma": 2,
+      "shockPct": 20
+    },
+    {
+      "name": "Cautious (γ=5)",
+      "gamma": 5,
+      "shockPct": 20
+    },
+    {
+      "name": "Very Averse (γ=10)",
+      "gamma": 10,
+      "shockPct": 20
+    },
+    {
+      "name": "Big Gamble (±40%, γ=3)",
+      "gamma": 3,
+      "shockPct": 40
+    }
+  ]
+}

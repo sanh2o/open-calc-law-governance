@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1509,
+    "slug": "gilbert-shapiro-patent-breadth-vs-length",
+    "title": "Gilbert–Shapiro Patent Design: Why Infinite Narrow Patents Can Beat Short Broad Monopolies",
+    "question": "To pay an inventor $100M in discounted profit, is it less harmful to society to grant a broad 5-year monopoly or a narrow 40-year patent?",
+    "parent": "VidhiAtlas",
+    "section": "EA",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "5-Yr Broad",
+      "years": 5,
+      "targetPv": 100,
+      "discPct": 5
+    },
+    {
+      "name": "10-Yr Medium",
+      "years": 10,
+      "targetPv": 100,
+      "discPct": 5
+    },
+    {
+      "name": "20-Yr Standard",
+      "years": 20,
+      "targetPv": 100,
+      "discPct": 5
+    },
+    {
+      "name": "40-Yr Narrow",
+      "years": 40,
+      "targetPv": 100,
+      "discPct": 5
+    },
+    {
+      "name": "80-Yr Ultra-Narrow",
+      "years": 80,
+      "targetPv": 100,
+      "discPct": 5
+    },
+    {
+      "name": "High Discount (10%)",
+      "years": 20,
+      "targetPv": 100,
+      "discPct": 10
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1505,
+    "slug": "akerlof-lemons-adverse-selection-unravel",
+    "title": "Akerlof's Market for Lemons: When Asymmetric Quality Collapses Trade to Zero",
+    "question": "If buyers value every used car 20% higher than sellers do, how can hidden defects still kill 100% of honest trades?",
+    "parent": "VidhiAtlas",
+    "section": "EA",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Typical (1.2×)",
+      "buyerMult": 1.2,
+      "minQual": 0
+    },
+    {
+      "name": "Strong Demand (1.5×)",
+      "buyerMult": 1.5,
+      "minQual": 0
+    },
+    {
+      "name": "Unravel Cliff (1.9×)",
+      "buyerMult": 1.9,
+      "minQual": 0
+    },
+    {
+      "name": "Trade Works (2.1×)",
+      "buyerMult": 2.1,
+      "minQual": 0
+    },
+    {
+      "name": "Warranty Floor (4k)",
+      "buyerMult": 1.5,
+      "minQual": 4
+    },
+    {
+      "name": "Certified Floor (6k)",
+      "buyerMult": 1.5,
+      "minQual": 6
+    }
+  ]
+}

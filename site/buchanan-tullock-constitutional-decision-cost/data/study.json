@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1506,
+    "slug": "buchanan-tullock-constitutional-decision-cost",
+    "title": "Buchanan–Tullock Calculus of Consent: Why Constitutions Rarely Pick 50% or 100% Rules",
+    "question": "Why do legislatures use simple majority for budgets, 2/3 supermajority for amendments, and unanimity for juries?",
+    "parent": "VidhiAtlas",
+    "section": "EA",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Simple Maj (51%)",
+      "thresholdPct": 51,
+      "stakesE": 100,
+      "delayD": 25
+    },
+    {
+      "name": "Optimal (62%)",
+      "thresholdPct": 62,
+      "stakesE": 100,
+      "delayD": 25
+    },
+    {
+      "name": "Supermaj (67%)",
+      "thresholdPct": 67,
+      "stakesE": 100,
+      "delayD": 25
+    },
+    {
+      "name": "High Gridlock (85%)",
+      "thresholdPct": 85,
+      "stakesE": 100,
+      "delayD": 25
+    },
+    {
+      "name": "Routine Bill (Low E)",
+      "thresholdPct": 51,
+      "stakesE": 40,
+      "delayD": 35
+    },
+    {
+      "name": "Rights Amend (High E)",
+      "thresholdPct": 75,
+      "stakesE": 200,
+      "delayD": 20
+    }
+  ]
+}

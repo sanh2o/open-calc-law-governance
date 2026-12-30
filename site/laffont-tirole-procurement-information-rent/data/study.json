@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1507,
+    "slug": "laffont-tirole-procurement-information-rent",
+    "title": "Laffont–Tirole Procurement: The Hidden Information Rent in Fixed-Price vs. Cost-Plus Contracts",
+    "question": "When a government buys a bridge without knowing the contractor's true efficiency, why must it either pay fat profit margins OR accept lazy cost overruns?",
+    "parent": "KarKaaran",
+    "section": "EA",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "High-Power (Fixed)",
+      "costShare": 0.0,
+      "costGapM": 20,
+      "lambdaTax": 0.3
+    },
+    {
+      "name": "Balanced Menu",
+      "costShare": 0.4,
+      "costGapM": 20,
+      "lambdaTax": 0.3
+    },
+    {
+      "name": "Cost-Plus (Full)",
+      "costShare": 1.0,
+      "costGapM": 20,
+      "lambdaTax": 0.3
+    },
+    {
+      "name": "Tiny Gap ($5M)",
+      "costShare": 0.4,
+      "costGapM": 5,
+      "lambdaTax": 0.3
+    },
+    {
+      "name": "Huge Gap ($50M)",
+      "costShare": 0.4,
+      "costGapM": 50,
+      "lambdaTax": 0.3
+    },
+    {
+      "name": "High Tax Burden",
+      "costShare": 0.4,
+      "costGapM": 20,
+      "lambdaTax": 0.5
+    }
+  ]
+}

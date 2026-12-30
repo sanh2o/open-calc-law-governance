@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1510,
+    "slug": "averch-johnson-rate-of-return-gold-plating",
+    "title": "Averch–Johnson Effect: Why Rate-of-Return Caps Make Utilities Overbuild Capital",
+    "question": "If regulators allow a power utility to earn 10% on its asset base when capital only costs 7%, how severely does it overbuild poles and wires?",
+    "parent": "KarKaaran",
+    "section": "EA",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "No Wedge (s=r=7%)",
+      "costCapPct": 7,
+      "allowedPct": 7,
+      "alphaCap": 0.5
+    },
+    {
+      "name": "Tight Cap (+1 pp)",
+      "costCapPct": 7,
+      "allowedPct": 8,
+      "alphaCap": 0.5
+    },
+    {
+      "name": "Typical (+3 pp)",
+      "costCapPct": 7,
+      "allowedPct": 10,
+      "alphaCap": 0.5
+    },
+    {
+      "name": "Generous (+5 pp)",
+      "costCapPct": 7,
+      "allowedPct": 12,
+      "alphaCap": 0.5
+    },
+    {
+      "name": "Low Rate (4% vs 9%)",
+      "costCapPct": 4,
+      "allowedPct": 9,
+      "alphaCap": 0.5
+    },
+    {
+      "name": "Capital-Heavy (α=0.7)",
+      "costCapPct": 7,
+      "allowedPct": 10,
+      "alphaCap": 0.7
+    }
+  ]
+}

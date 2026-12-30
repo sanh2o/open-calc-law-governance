@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-law-governance",
   "theme": "Law, tax & governance",
-  "title": "Law, Tax & Governance Studies (100)",
-  "count": 100,
+  "title": "Law, Tax & Governance Studies (110)",
+  "count": 110,
   "studies": [
     {
       "num": 165,
@@ -2648,6 +2648,276 @@
         "EU"
       ],
       "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1501,
+      "slug": "stiglitz-weiss-credit-rationing-adverse-rate",
+      "chunk": 141,
+      "section": "EA",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+      "title": "Stiglitz–Weiss Credit Rationing: Why Raising Interest Rates Can Shrink a Bank's Profit",
+      "question": "If borrowers are lining up for loans, why do banks ration credit instead of raising the interest rate until demand equals supply?",
+      "hook": "Higher interest rates drive safe borrowers out first —",
+      "key_stat": "When safe projects (p = 0.90) yield 18% while risky projects (p = 0.50) yield 32.4%, raising the loan rate past 18% drops bank expected return sharply as safe borrowers exit — causing equilibrium credit rationing.",
+      "blurb": "Stiglitz–Weiss (1981) adverse-selection model showing how bank expected return peaks and turns downward as interest rates screen out safe borrowers.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1502,
+      "slug": "boiteux-peak-load-utility-capacity-tariff",
+      "chunk": 141,
+      "section": "EA",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+      "title": "Boiteux Peak-Load Pricing: Why Peak Electricity Should Pay 100% of the Power Plant",
+      "question": "If a city builds a power station solely to survive 4 hot afternoon hours, how should peak vs. off-peak tariffs split the fixed capacity bill?",
+      "hook": "Off-peak users cause zero new megawatts of concrete —",
+      "key_stat": "Under Boiteux–Steiner peak-load pricing with energy cost $40/MWh and annualized capacity cost $120k/MW across 1,000 peak hours/yr, peak power should cost $160/MWh while off-peak pays just $40/MWh — a 4.0× ratio!",
+      "blurb": "Exact Boiteux (1949) and Steiner (1957) peak-load utility tariff calculator separating marginal energy cost from capacity expansion cost.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EU",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1503,
+      "slug": "arrow-pratt-risk-aversion-certainty-equiv",
+      "chunk": 141,
+      "section": "EA",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+      "title": "Arrow–Pratt Risk Premium: Exact Price of Uncertainty Under CRRA Utility",
+      "question": "How much guaranteed money will a household give up to avoid a coin-flip gamble — and why does the answer explode with risk aversion γ?",
+      "hook": "The Arrow–Pratt approximation π ≈ ½·γ·σ²/W predicts insurance demand —",
+      "key_stat": "For a ±20% wealth coin flip (σ/W = 0.20), exact CRRA utility at γ = 1 charges a 2.02% risk premium, at γ = 2 charges 4.00%, at γ = 5 charges 9.06%, and at γ = 10 burns 13.84% of total wealth just to sleep safely!",
+      "blurb": "Exact Arrow–Pratt risk premium and certainty-equivalent calculator comparing exact CRRA utility against the local quadratic approximation.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1504,
+      "slug": "rawls-veil-of-ignorance-maximin-vs-util",
+      "chunk": 141,
+      "section": "EA",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+      "title": "Rawls' Veil of Ignorance: How Much Total GDP Would Society Trade to Protect the Bottom 10%?",
+      "question": "If you didn't know which income decile you'd be born into, when would you pick a smaller fairer society over a richer unequal one?",
+      "hook": "Under utilitarianism, the mean wins every time —",
+      "key_stat": "When Policy A pays everyone $45k vs. Policy B paying $15k to the bottom half and $105k to the top half ($60k mean!), Rawlsian maximin prefers A — and behind a veil of ignorance, CRRA γ ≥ 2 agrees with A despite $15k lower GDP/head!",
+      "blurb": "Compares utilitarian mean, Rawlsian maximin, and Harsanyi veil-of-ignorance expected utility across unequal policy allocations.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1505,
+      "slug": "akerlof-lemons-adverse-selection-unravel",
+      "chunk": 141,
+      "section": "EA",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+      "title": "Akerlof's Market for Lemons: When Asymmetric Quality Collapses Trade to Zero",
+      "question": "If buyers value every used car 20% higher than sellers do, how can hidden defects still kill 100% of honest trades?",
+      "hook": "Buyers can only pay the average value of cars left on the lot —",
+      "key_stat": "When car quality is uniform on [0, $10k] and buyers value quality at 1.2× seller cost, the market still unravels completely because 1.2 × (v/2) = 0.6v < v — leaving ONLY lemons traded unless buyer premium exceeds 2.0×!",
+      "blurb": "Exact Akerlof (1970) adverse-selection fixed-point solver showing the sharp 2.0× buyer-valuation cliff where uniform quality markets unravel.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1506,
+      "slug": "buchanan-tullock-constitutional-decision-cost",
+      "chunk": 141,
+      "section": "EA",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+      "title": "Buchanan–Tullock Calculus of Consent: Why Constitutions Rarely Pick 50% or 100% Rules",
+      "question": "Why do legislatures use simple majority for budgets, 2/3 supermajority for amendments, and unanimity for juries?",
+      "hook": "Raising the voting threshold lowers external harm —",
+      "key_stat": "Minimizing external cost E(k) = e₀·(1−k/N)^1.6 plus negotiation delay D(k) = d₀·(k/(N+1−k)) puts an optimal 100-seat chamber at k* = 62 votes (62% supermajority) for high-stakes rules!",
+      "blurb": "Buchanan–Tullock (1962) optimal voting-threshold calculator balancing minority external harm against supermajority bargaining delay.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1507,
+      "slug": "laffont-tirole-procurement-information-rent",
+      "chunk": 141,
+      "section": "EA",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+      "title": "Laffont–Tirole Procurement: The Hidden Information Rent in Fixed-Price vs. Cost-Plus Contracts",
+      "question": "When a government buys a bridge without knowing the contractor's true efficiency, why must it either pay fat profit margins OR accept lazy cost overruns?",
+      "hook": "Fixed-price contracts maximize effort —",
+      "key_stat": "When efficient contractors cost $20M less than inefficient ones and society taxes carry λ = 30% deadweight cost, Laffont–Tirole's optimal menu trades $20M information rent against lower effort cost-sharing — slashing total taxpayer distortion!",
+      "blurb": "Laffont–Tirole (1986) optimal procurement model quantifying the trade-off between contractor information rent and effort distortion.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1508,
+      "slug": "demsetz-franchise-bidding-natural-monopoly",
+      "chunk": 141,
+      "section": "EA",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+      "title": "Demsetz Franchise Bidding: Turning a Natural Monopoly Into Competitive Price Discovery",
+      "question": "If only one utility pipe can fit under a street, how many auction bidders does it take to crush monopoly prices down near cost?",
+      "hook": "Replace competition IN the market with competition FOR the market —",
+      "key_stat": "When firms have uniform private cost estimates spanning $40–$80/MWh, 1 sole bidder charges monopoly $80 — while 3 bidders drive the winning bid to $60.0/MWh (50% rent captured), 10 bidders drop it to $47.3/MWh (82% captured), and 20 bidders reach $43.8/MWh (90.5% captured)!",
+      "blurb": "Exact uniform order-statistic model of Demsetz (1968) franchise bidding showing how winning monopoly-service tariffs converge to minimum cost.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "FR",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1509,
+      "slug": "gilbert-shapiro-patent-breadth-vs-length",
+      "chunk": 141,
+      "section": "EA",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+      "title": "Gilbert–Shapiro Patent Design: Why Infinite Narrow Patents Can Beat Short Broad Monopolies",
+      "question": "To pay an inventor $100M in discounted profit, is it less harmful to society to grant a broad 5-year monopoly or a narrow 40-year patent?",
+      "hook": "Deadweight loss rises quadratically with price markup —",
+      "key_stat": "To deliver identical reward with linear demand (r = 5%), a 5-year broad patent imposes 3.9× the total discounted deadweight loss (and 15.3× the annual loss flow) of a 40-year narrow patent — illustrating Gilbert & Shapiro's (1990) classic infinite-life result!",
+      "blurb": "Gilbert–Shapiro (1990) optimal patent design calculator trading statutory duration against breadth-driven price markup for fixed inventor reward.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1510,
+      "slug": "averch-johnson-rate-of-return-gold-plating",
+      "chunk": 141,
+      "section": "EA",
+      "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+      "title": "Averch–Johnson Effect: Why Rate-of-Return Caps Make Utilities Overbuild Capital",
+      "question": "If regulators allow a power utility to earn 10% on its asset base when capital only costs 7%, how severely does it overbuild poles and wires?",
+      "hook": "Guaranteed return above cost turns every extra machine into pure profit —",
+      "key_stat": "When cost of capital r = 7% and allowed return s = 10% (3 pp wedge), a Cobb–Douglas utility inflates its capital-to-labor ratio by 1.43× — burning excess steel and concrete purely to fatten its regulated rate base!",
+      "blurb": "Averch–Johnson (1962) regulatory rate-of-return distortion calculator computing capital-to-labor gold-plating under Cobb–Douglas production.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "GB"
+      ],
+      "tone": "plum",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

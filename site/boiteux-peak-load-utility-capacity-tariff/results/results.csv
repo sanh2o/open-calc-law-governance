@@ -1,0 +1,7 @@
+name,energyCost,capCostK,peakHours,peakPrice,offPeakPrice,capAdder,ratio
+"Sharp Summer Peak",40,120,1000,160,40,120,4
+"Short AC Spike",40,120,400,340,40,300,8.5
+"Broad Day Peak",40,120,2500,88,40,48,2.2
+"High Gas Cost",90,120,1000,210,90,120,2.3333333333333335
+"Cheap Solar Peaker",25,60,1000,85,25,60,3.4
+"Nuclear Baseload",20,300,2000,170,20,150,8.5

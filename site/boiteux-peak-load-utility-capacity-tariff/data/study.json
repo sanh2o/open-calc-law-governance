@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1502,
+    "slug": "boiteux-peak-load-utility-capacity-tariff",
+    "title": "Boiteux Peak-Load Pricing: Why Peak Electricity Should Pay 100% of the Power Plant",
+    "question": "If a city builds a power station solely to survive 4 hot afternoon hours, how should peak vs. off-peak tariffs split the fixed capacity bill?",
+    "parent": "KarKaaran",
+    "section": "EA",
+    "section_name": "Law, Governance, Regulatory & Institutional Math VII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sharp Summer Peak",
+      "energyCost": 40,
+      "capCostK": 120,
+      "peakHours": 1000
+    },
+    {
+      "name": "Short AC Spike",
+      "energyCost": 40,
+      "capCostK": 120,
+      "peakHours": 400
+    },
+    {
+      "name": "Broad Day Peak",
+      "energyCost": 40,
+      "capCostK": 120,
+      "peakHours": 2500
+    },
+    {
+      "name": "High Gas Cost",
+      "energyCost": 90,
+      "capCostK": 120,
+      "peakHours": 1000
+    },
+    {
+      "name": "Cheap Solar Peaker",
+      "energyCost": 25,
+      "capCostK": 60,
+      "peakHours": 1000
+    },
+    {
+      "name": "Nuclear Baseload",
+      "energyCost": 20,
+      "capCostK": 300,
+      "peakHours": 2000
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+name,buyerMult,minQual,maxTraded,tradedSharePct,eqPrice,deadweightPct
+"Typical (1.2×)",1.2,0,0,0,0,100
+"Strong Demand (1.5×)",1.5,0,0,0,0,100
+"Unravel Cliff (1.9×)",1.9,0,0,0,0,100
+"Trade Works (2.1×)",2.1,0,10,100,10.5,0
+"Warranty Floor (4k)",1.5,4,10,100,10.5,0
+"Certified Floor (6k)",1.5,6,10,100,12,0
