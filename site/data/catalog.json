@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-law-governance",
   "theme": "Law, tax & governance",
-  "title": "Law, Tax & Governance Studies (120)",
-  "count": 120,
+  "title": "Law, Tax & Governance Studies (130)",
+  "count": 130,
   "studies": [
     {
       "num": 165,
@@ -3188,6 +3188,276 @@
         "EU"
       ],
       "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1701,
+      "slug": "clarke-groves-vcg-pivotal-externality-tax",
+      "chunk": 161,
+      "section": "EU",
+      "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+      "title": "Clarke–Groves VCG Tax: Exact Price of Pivoting a Public Vote",
+      "question": "If a city builds a bridge whenever total willingness to pay beats cost, how much Clarke tax forces every voter to tell the exact truth?",
+      "hook": "You pay only the exact harm your ballot inflicts on everyone else —",
+      "key_stat": "When others' net value for a bridge is −$40 and you report +$70, your ballot flips the outcome from NO to YES — triggering an exact $40 Clarke pivotal tax while leaving you +$30 net gain!",
+      "blurb": "Exact Clarke–Groves VCG pivotal-tax calculator showing truth-telling incentives and zero-tax non-pivotal voters.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1702,
+      "slug": "learned-hand-formula-negligence-bpl-tort",
+      "chunk": 161,
+      "section": "EU",
+      "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+      "title": "Learned Hand Formula (B < P·L): Exact Negligence Line in Tort Law",
+      "question": "If a $150 safety guard stops a 1% chance of a $25,000 injury, is skipping that guard legally negligent?",
+      "hook": "Compare precaution cost B against expected loss P · L —",
+      "key_stat": "When injury probability P = 1.0% and loss L = $25,000 (expected harm P·L = $250), skipping a $150 safety latch fails the Hand test (B < P·L) by $100 — making the operator liable for negligence!",
+      "blurb": "Interactive Learned Hand (1947) economic negligence formula comparing precaution burden B against expected accident loss P·L.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1703,
+      "slug": "laakso-taagepera-effective-number-of-parties",
+      "chunk": 161,
+      "section": "EU",
+      "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+      "title": "Effective Number of Parties (ENP): Exact Coalition Count From Vote Shares",
+      "question": "If 10 parties appear on a ballot yet two giants hold 45% each, how many 'effective' parties really exist in parliament?",
+      "hook": "ENP = 1 / Σ p_i² is the inverse Herfindahl index —",
+      "key_stat": "When two giant parties split 45%/45% and eight tiny rivals hold 1.25% each, raw count is 10 — yet Laakso–Taagepera effective number of parties collapses straight to 2.46!",
+      "blurb": "Exact Laakso–Taagepera (1979) effective number of parties (ENP) calculator comparing raw ballot clutter against true power concentration.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EU",
+        "US"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1704,
+      "slug": "gallagher-least-squares-electoral-disprop",
+      "chunk": 161,
+      "section": "EU",
+      "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+      "title": "Gallagher Index (LSq): Measuring Exact Vote-to-Seat Distortion in Elections",
+      "question": "When a party wins 40% of votes but takes 55% of seats, how sharply does the Gallagher Least Squares index penalize that jump?",
+      "hook": "LSq = √(½ · Σ (V_i − S_i)²) scores 0 to 100 —",
+      "key_stat": "Under Gallagher's (1991) index, a clean proportional system (2 pp drift) scores LSq = 1.7 (LH = 2.0) — whereas a winner-take-all swing turning 40% votes into 55% seats spikes distortion straight to LSq = 13.0 (LH = 15.0)!",
+      "blurb": "Exact Gallagher (1991) least-squares electoral disproportionality calculator comparing PR vs. majoritarian chambers.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "IN",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1705,
+      "slug": "droop-vs-hare-stv-electoral-quota-seat-gap",
+      "chunk": 161,
+      "section": "EU",
+      "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+      "title": "Droop vs. Hare Quota: Why Adding +1 Shrinks the Votes Needed to Win a Seat",
+      "question": "In a 5-seat ranked-choice district with 100,000 ballots, how many fewer votes does Droop require per seat than Hare?",
+      "hook": "Droop = ⌊V / (S + 1)⌋ + 1 vs. Hare = V / S —",
+      "key_stat": "Across 100,000 ballots for 5 seats, the Hare quota demands 20,000 votes (20.0%) — whereas the Droop quota drops to just 16,667 votes (16.7%), saving 3,333 ballots per winner and leaving fewer wasted remainders!",
+      "blurb": "Exact Droop vs. Hare STV electoral-quota calculator quantifying vote savings and largest-seat safety margin across district magnitude S.",
+      "parent": "VidhiAtlas",
+      "places": [
+        "GLOBAL",
+        "IE",
+        "AU",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1706,
+      "slug": "harberger-triangle-quadratic-tax-deadweight",
+      "chunk": 161,
+      "section": "EU",
+      "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+      "title": "Harberger Triangle: Why Doubling a Sales Tax Quadruples Economic Waste",
+      "question": "If a 10% tax creates $1M of deadweight loss from skipped trades, how much waste does raising it to 20% create?",
+      "hook": "DWL = ½ · ε · τ² · P·Q explodes with τ² —",
+      "key_stat": "Under Harberger's (1964) exact triangle formula (ε = 1.0, base market $100M), a 10% tax wastes $0.5M — doubling the tax to 20% quadruples deadweight loss straight to $2.0M (and 30% hits $4.5M, 9× worse!)",
+      "blurb": "Exact Harberger deadweight-loss triangle calculator proving quadratic tax excess burden across rate τ and elasticity ε.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1707,
+      "slug": "atkinson-inequality-index-aversion-epsilon",
+      "chunk": 161,
+      "section": "EU",
+      "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+      "title": "Atkinson Inequality Index: Pricing the Exact Cost of Unequal Incomes",
+      "question": "If two households earn $20k and $80k (mean $50k), what identical income would society trade them for depending on fairness aversion ε?",
+      "hook": "A(ε) = 1 − (Equally Distributed Income / Mean) —",
+      "key_stat": "For a ($20k, $80k) society with mean $50k, switching inequality aversion ε from 0.5 (mild) to 2.0 (strong) drops equally distributed equivalent income from $45.0k down to $32.0k — leaping Atkinson A from 0.10 to 0.36!",
+      "blurb": "Exact Atkinson (1970) welfare-based inequality index calculator revealing the hidden fairness weight ε inside inequality numbers.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1708,
+      "slug": "theil-entropy-index-between-within-decomp",
+      "chunk": 161,
+      "section": "EU",
+      "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+      "title": "Theil Entropy Index: Splitting Inequality Into Between-Group vs. Within-Group",
+      "question": "If you double the income gap between two equal-sized regions, how cleanly does Theil's T entropy separate 'between' from 'within' inequality?",
+      "hook": "Exact additive identity T_total = T_between + T_within —",
+      "key_stat": "Under Theil's (1967) T index, Gini refuses to add cleanly across regions — yet with rich region mean 3× poor region mean (zero internal gap), Theil puts exact 100% (0.131 nats) straight into between-group inequality!",
+      "blurb": "Exact Theil-T entropy decomposition calculator splitting total income inequality cleanly into between-region and within-region shares.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1709,
+      "slug": "kakwani-tax-progressivity-concentration-gap",
+      "chunk": 161,
+      "section": "EU",
+      "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+      "title": "Kakwani Tax Progressivity: Measuring Whether a Tax Truly Shifts Burden Rich-ward",
+      "question": "If pre-tax income Gini is 0.40, how does subtracting tax concentration C_T − G instantly expose progressive vs. regressive taxes?",
+      "hook": "Exact index K = C_tax − Gini_pre —",
+      "key_stat": "When pre-tax Gini is 0.40, a flat proportional tax gives C_T = 0.40 (Kakwani K = 0.00)! A steep progressive income tax (C_T = 0.62) hits K = +0.22, while a regressive excise (C_T = 0.25) sinks to K = −0.15!",
+      "blurb": "Exact Kakwani (1977) tax progressivity calculator measuring redistribution shift K = C_T − G and post-tax Reynolds–Smolensky effect.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "GB"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1710,
+      "slug": "taylor-rule-central-bank-inflation-rate-gap",
+      "chunk": 161,
+      "section": "EU",
+      "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+      "title": "Taylor Rule (1993): Exact Central Bank Interest Rate From Inflation & Jobs",
+      "question": "If inflation surges +2 pp above target, why must a central bank hike rates +3 pp instead of +2 pp?",
+      "hook": "The Taylor principle requires slope > 1.0 on inflation —",
+      "key_stat": "Under John Taylor's (1993) classic formula (r* = 2%, π* = 2%), jumping inflation from 2.0% → 4.0% (+2 pp) hikes nominal policy rate by +3.0 pp (4.0% → 7.0%), pushing the REAL interest rate up +1.0 pp to cool demand!",
+      "blurb": "Exact Taylor (1993) monetary-policy rule calculator illustrating why nominal hikes must exceed inflation spikes.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

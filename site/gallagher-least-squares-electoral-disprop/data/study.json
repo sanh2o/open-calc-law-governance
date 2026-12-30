@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1704,
+    "slug": "gallagher-least-squares-electoral-disprop",
+    "title": "Gallagher Index (LSq): Measuring Exact Vote-to-Seat Distortion in Elections",
+    "question": "When a party wins 40% of votes but takes 55% of seats, how sharply does the Gallagher Least Squares index penalize that jump?",
+    "parent": "VidhiAtlas",
+    "section": "EU",
+    "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Exact PR (0 pp)",
+      "winGapPp": 0,
+      "secGapPp": 0
+    },
+    {
+      "name": "Dutch PR (2 pp)",
+      "winGapPp": 2,
+      "secGapPp": -1
+    },
+    {
+      "name": "Mixed MMP (5 pp)",
+      "winGapPp": 5,
+      "secGapPp": -2
+    },
+    {
+      "name": "UK FPTP (15 pp)",
+      "winGapPp": 15,
+      "secGapPp": -7
+    },
+    {
+      "name": "Big Wave (22 pp)",
+      "winGapPp": 22,
+      "secGapPp": -10
+    },
+    {
+      "name": "Single-Seat (50 pp)",
+      "winGapPp": 50,
+      "secGapPp": -50
+    }
+  ]
+}

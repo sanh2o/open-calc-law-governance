@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1708,
+    "slug": "theil-entropy-index-between-within-decomp",
+    "title": "Theil Entropy Index: Splitting Inequality Into Between-Group vs. Within-Group",
+    "question": "If you double the income gap between two equal-sized regions, how cleanly does Theil's T entropy separate 'between' from 'within' inequality?",
+    "parent": "KarKaaran",
+    "section": "EU",
+    "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Equal Regions (1×)",
+      "meanRatio": 1.0,
+      "withinGap": 0.0
+    },
+    {
+      "name": "Moderate (1.5×)",
+      "meanRatio": 1.5,
+      "withinGap": 0.1
+    },
+    {
+      "name": "Pure Between (3×)",
+      "meanRatio": 3.0,
+      "withinGap": 0.0
+    },
+    {
+      "name": "Mixed (3×, w=0.15)",
+      "meanRatio": 3.0,
+      "withinGap": 0.15
+    },
+    {
+      "name": "Local Dominates (1.2×)",
+      "meanRatio": 1.2,
+      "withinGap": 0.3
+    },
+    {
+      "name": "Extreme Divide (8×)",
+      "meanRatio": 8.0,
+      "withinGap": 0.1
+    }
+  ]
+}

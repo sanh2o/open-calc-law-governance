@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1701,
+    "slug": "clarke-groves-vcg-pivotal-externality-tax",
+    "title": "Clarke–Groves VCG Tax: Exact Price of Pivoting a Public Vote",
+    "question": "If a city builds a bridge whenever total willingness to pay beats cost, how much Clarke tax forces every voter to tell the exact truth?",
+    "parent": "VidhiAtlas",
+    "section": "EU",
+    "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Non-Pivotal (+20, +50)",
+      "myVal": 20,
+      "othersNet": 50
+    },
+    {
+      "name": "Tiny Swing (+10, −5)",
+      "myVal": 10,
+      "othersNet": -5
+    },
+    {
+      "name": "Strong Pivot (+70, −40)",
+      "myVal": 70,
+      "othersNet": -40
+    },
+    {
+      "name": "Blocked NO (−60, +45)",
+      "myVal": -60,
+      "othersNet": 45
+    },
+    {
+      "name": "Weak NO (−10, +45)",
+      "myVal": -10,
+      "othersNet": 45
+    },
+    {
+      "name": "Exact Tie (+40, −40)",
+      "myVal": 40,
+      "othersNet": -40
+    }
+  ]
+}

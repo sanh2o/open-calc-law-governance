@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1703,
+    "slug": "laakso-taagepera-effective-number-of-parties",
+    "title": "Effective Number of Parties (ENP): Exact Coalition Count From Vote Shares",
+    "question": "If 10 parties appear on a ballot yet two giants hold 45% each, how many 'effective' parties really exist in parliament?",
+    "parent": "VidhiAtlas",
+    "section": "EU",
+    "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "One-Party (85% top)",
+      "top1Pct": 85,
+      "top2Pct": 10,
+      "othersN": 5
+    },
+    {
+      "name": "Dominant (60/25%)",
+      "top1Pct": 60,
+      "top2Pct": 25,
+      "othersN": 6
+    },
+    {
+      "name": "Classic Two (45/45)",
+      "top1Pct": 45,
+      "top2Pct": 45,
+      "othersN": 8
+    },
+    {
+      "name": "Three-Way (35/30/20)",
+      "top1Pct": 35,
+      "top2Pct": 30,
+      "othersN": 6
+    },
+    {
+      "name": "Fragmented (22/20)",
+      "top1Pct": 22,
+      "top2Pct": 20,
+      "othersN": 10
+    },
+    {
+      "name": "Pure Even (10×10%)",
+      "top1Pct": 10,
+      "top2Pct": 10,
+      "othersN": 8
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1706,
+    "slug": "harberger-triangle-quadratic-tax-deadweight",
+    "title": "Harberger Triangle: Why Doubling a Sales Tax Quadruples Economic Waste",
+    "question": "If a 10% tax creates $1M of deadweight loss from skipped trades, how much waste does raising it to 20% create?",
+    "parent": "KarKaaran",
+    "section": "EU",
+    "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tiny 5% (ε=1)",
+      "taxPct": 5,
+      "elast": 1.0,
+      "marketM": 100
+    },
+    {
+      "name": "Base 10% (ε=1)",
+      "taxPct": 10,
+      "elast": 1.0,
+      "marketM": 100
+    },
+    {
+      "name": "Double 20% (ε=1)",
+      "taxPct": 20,
+      "elast": 1.0,
+      "marketM": 100
+    },
+    {
+      "name": "Heavy 30% (ε=1)",
+      "taxPct": 30,
+      "elast": 1.0,
+      "marketM": 100
+    },
+    {
+      "name": "Inelastic Fuel (0.3)",
+      "taxPct": 20,
+      "elast": 0.3,
+      "marketM": 100
+    },
+    {
+      "name": "Elastic Luxury (2.0)",
+      "taxPct": 20,
+      "elast": 2.0,
+      "marketM": 100
+    }
+  ]
+}

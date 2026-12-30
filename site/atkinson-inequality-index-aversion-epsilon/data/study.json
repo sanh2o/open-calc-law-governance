@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1707,
+    "slug": "atkinson-inequality-index-aversion-epsilon",
+    "title": "Atkinson Inequality Index: Pricing the Exact Cost of Unequal Incomes",
+    "question": "If two households earn $20k and $80k (mean $50k), what identical income would society trade them for depending on fairness aversion ε?",
+    "parent": "KarKaaran",
+    "section": "EU",
+    "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Neutral (ε=0.0)",
+      "eps": 0.0,
+      "lowK": 20,
+      "highK": 80
+    },
+    {
+      "name": "Mild (ε=0.5)",
+      "eps": 0.5,
+      "lowK": 20,
+      "highK": 80
+    },
+    {
+      "name": "Log Util (ε=1.0)",
+      "eps": 1.0,
+      "lowK": 20,
+      "highK": 80
+    },
+    {
+      "name": "Strong (ε=2.0)",
+      "eps": 2.0,
+      "lowK": 20,
+      "highK": 80
+    },
+    {
+      "name": "Steep (ε=4.0)",
+      "eps": 4.0,
+      "lowK": 20,
+      "highK": 80
+    },
+    {
+      "name": "Equal (50/50, ε=2)",
+      "eps": 2.0,
+      "lowK": 50,
+      "highK": 50
+    }
+  ]
+}

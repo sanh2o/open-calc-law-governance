@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1709,
+    "slug": "kakwani-tax-progressivity-concentration-gap",
+    "title": "Kakwani Tax Progressivity: Measuring Whether a Tax Truly Shifts Burden Rich-ward",
+    "question": "If pre-tax income Gini is 0.40, how does subtracting tax concentration C_T − G instantly expose progressive vs. regressive taxes?",
+    "parent": "KarKaaran",
+    "section": "EU",
+    "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "GB"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Regressive Excise",
+      "giniPre": 0.4,
+      "concTax": 0.25,
+      "avgTaxPct": 15
+    },
+    {
+      "name": "Flat VAT (0.40)",
+      "giniPre": 0.4,
+      "concTax": 0.4,
+      "avgTaxPct": 15
+    },
+    {
+      "name": "Mild Income Tax",
+      "giniPre": 0.4,
+      "concTax": 0.5,
+      "avgTaxPct": 15
+    },
+    {
+      "name": "Progressive PIT",
+      "giniPre": 0.4,
+      "concTax": 0.62,
+      "avgTaxPct": 15
+    },
+    {
+      "name": "Top-Heavy Wealth",
+      "giniPre": 0.4,
+      "concTax": 0.78,
+      "avgTaxPct": 15
+    },
+    {
+      "name": "High-Rate PIT (30%)",
+      "giniPre": 0.4,
+      "concTax": 0.62,
+      "avgTaxPct": 30
+    }
+  ]
+}

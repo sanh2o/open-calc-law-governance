@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1710,
+    "slug": "taylor-rule-central-bank-inflation-rate-gap",
+    "title": "Taylor Rule (1993): Exact Central Bank Interest Rate From Inflation & Jobs",
+    "question": "If inflation surges +2 pp above target, why must a central bank hike rates +3 pp instead of +2 pp?",
+    "parent": "FinanceAtlas",
+    "section": "EU",
+    "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "On Target (2%, 0)",
+      "inflPct": 2.0,
+      "outGapPct": 0.0,
+      "rStarPct": 2.0
+    },
+    {
+      "name": "Recession (1%, −4)",
+      "inflPct": 1.0,
+      "outGapPct": -4.0,
+      "rStarPct": 2.0
+    },
+    {
+      "name": "Warming (4%, 0)",
+      "inflPct": 4.0,
+      "outGapPct": 0.0,
+      "rStarPct": 2.0
+    },
+    {
+      "name": "Overheat (5%, +2)",
+      "inflPct": 5.0,
+      "outGapPct": 2.0,
+      "rStarPct": 2.0
+    },
+    {
+      "name": "Stagflation (6%, −2)",
+      "inflPct": 6.0,
+      "outGapPct": -2.0,
+      "rStarPct": 2.0
+    },
+    {
+      "name": "Low r* (2%, 0, r*=0.5)",
+      "inflPct": 2.0,
+      "outGapPct": 0.0,
+      "rStarPct": 0.5
+    }
+  ]
+}

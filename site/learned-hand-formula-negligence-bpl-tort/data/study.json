@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1702,
+    "slug": "learned-hand-formula-negligence-bpl-tort",
+    "title": "Learned Hand Formula (B < P·L): Exact Negligence Line in Tort Law",
+    "question": "If a $150 safety guard stops a 1% chance of a $25,000 injury, is skipping that guard legally negligent?",
+    "parent": "VidhiAtlas",
+    "section": "EU",
+    "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cheap Guard ($150)",
+      "burden": 150,
+      "probPct": 1.0,
+      "loss": 25000
+    },
+    {
+      "name": "Exact Breakeven",
+      "burden": 250,
+      "probPct": 1.0,
+      "loss": 25000
+    },
+    {
+      "name": "Costly Fix ($1,000)",
+      "burden": 1000,
+      "probPct": 1.0,
+      "loss": 25000
+    },
+    {
+      "name": "Rare Catastrophe",
+      "burden": 5000,
+      "probPct": 0.1,
+      "loss": 10000000
+    },
+    {
+      "name": "Common Minor",
+      "burden": 100,
+      "probPct": 20.0,
+      "loss": 400
+    },
+    {
+      "name": "Low Risk ($500)",
+      "burden": 500,
+      "probPct": 0.2,
+      "loss": 100000
+    }
+  ]
+}

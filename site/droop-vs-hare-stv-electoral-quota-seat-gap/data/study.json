@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1705,
+    "slug": "droop-vs-hare-stv-electoral-quota-seat-gap",
+    "title": "Droop vs. Hare Quota: Why Adding +1 Shrinks the Votes Needed to Win a Seat",
+    "question": "In a 5-seat ranked-choice district with 100,000 ballots, how many fewer votes does Droop require per seat than Hare?",
+    "parent": "VidhiAtlas",
+    "section": "EU",
+    "section_name": "Law, Governance, Regulatory & Institutional Math IX",
+    "places": [
+      "GLOBAL",
+      "IE",
+      "AU",
+      "IN"
+    ],
+    "hub": "open-calc-law-governance",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 Seat (Winner-All)",
+      "votes": 100000,
+      "seats": 1
+    },
+    {
+      "name": "3 Seats (Tight)",
+      "votes": 100000,
+      "seats": 3
+    },
+    {
+      "name": "5 Seats (Irish Dáil)",
+      "votes": 100000,
+      "seats": 5
+    },
+    {
+      "name": "10 Seats (Medium)",
+      "votes": 100000,
+      "seats": 10
+    },
+    {
+      "name": "20 Seats (Large)",
+      "votes": 100000,
+      "seats": 20
+    },
+    {
+      "name": "100 Seats (Nat PR)",
+      "votes": 100000,
+      "seats": 100
+    }
+  ]
+}

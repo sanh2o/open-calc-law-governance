@@ -1,0 +1,7 @@
+name,myVal,othersNet,totalNet,pivotal,clarkeTax,myPayoff
+"Non-Pivotal (+20, +50)",20,50,70,0,0,20
+"Tiny Swing (+10, −5)",10,-5,5,1,5,5
+"Strong Pivot (+70, −40)",70,-40,30,1,40,30
+"Blocked NO (−60, +45)",-60,45,-15,1,45,-45
+"Weak NO (−10, +45)",-10,45,35,0,0,-10
+"Exact Tie (+40, −40)",40,-40,0,1,40,0
